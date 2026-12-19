@@ -189,7 +189,6 @@
       printMarkup(markup);
     });
     modal.querySelector('[data-action="pdf"]').addEventListener('click', () => {
-      document.dispatchEvent(new CustomEvent('lanotte:calculation', {detail:{action:'pdf_download'}}));
       generate(opts);
     });
     modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
@@ -577,6 +576,7 @@
     const filename = (opts.filename || 'calcolo') + '_' +
                      new Date().toISOString().slice(0,10) + '.pdf';
     doc.save(filename);
+    document.dispatchEvent(new CustomEvent('lanotte:calculation', {detail:{action:'pdf_download'}}));
   }
 
   // Espone pubblicamente

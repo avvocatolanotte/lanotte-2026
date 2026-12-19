@@ -69,6 +69,8 @@
       return null;
     }
     const clone = source.cloneNode(true);
+    // Pulsanti e inviti della pagina non fanno parte del prospetto: un'emoji in un pulsante bloccava il PDF (19/12/2026).
+    clone.querySelectorAll('button, a.btn, a[data-lanotte-event], .lanotte-calc-invito').forEach(function(e){ e.remove(); });
     clone.style.display = 'block';
     return clone;
   }
@@ -427,6 +429,7 @@
     pageFooter();
     const filename = (title || 'prospetto-calcolo-danno-biologico').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     doc.save((filename || 'prospetto-calcolo-danno-biologico') + '.pdf');
+    document.dispatchEvent(new CustomEvent('lanotte:calculation', {detail:{action:'pdf_download'}}));
   }
 
   // Caratteri per jsPDF, con le stesse regole di lanotte-pdf.js (B31, B36, B39): i caratteri standard coprono solo WinAnsi; un
@@ -590,6 +593,7 @@
 
       const filename = titleText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'report';
       doc.save(filename + '.pdf');
+      document.dispatchEvent(new CustomEvent('lanotte:calculation', {detail:{action:'pdf_download'}}));
     });
   }
 
@@ -619,7 +623,6 @@
       printNode(clone);
     });
     modal.querySelector('[data-action="pdf"]').addEventListener('click', () => {
-      document.dispatchEvent(new CustomEvent('lanotte:calculation', {detail:{action:'pdf_download'}}));
       downloadPdf(clone, title);
     });
     modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });

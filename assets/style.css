@@ -478,6 +478,14 @@ footer.site-footer{background:var(--navy-dark);color:#cbd5e1;padding:72px 0 0}
 .lanotte-calc-seo-faq summary{cursor:pointer;padding:14px 16px;font-weight:700;color:var(--navy)}
 .lanotte-calc-seo-faq details p{padding:0 16px 16px;margin:0}
 .lanotte-calcolatore-embed{background:#fafaf7}
+/* Caselle accanto al loro testo: nei campi la regola generale degli input le allargava a tutta la riga. */
+.lanotte-calcolatore-embed label input[type="checkbox"],.lanotte-calcolatore-embed label input[type="radio"]{width:auto!important;flex:0 0 auto}
+.lanotte-campo-errore{display:block;margin-top:6px;font-size:13px;line-height:1.4;font-weight:600;color:#b42318;letter-spacing:0;text-transform:none}
+.lanotte-calcolatore-embed input[aria-invalid="true"]{border-color:#b42318!important}
+.lanotte-risultato-sospeso{opacity:.3}
+.lanotte-calc-invito{margin-top:18px;padding:14px 16px;border:1px solid var(--gold);border-radius:4px;font-size:14px;line-height:1.55;color:inherit;text-align:left}
+.lanotte-calc-invito p{margin:0 0 8px;color:inherit}
+.lanotte-calc-invito a{display:inline-block;margin:0 18px 0 0;padding:8px 0;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .lanotte-calc-conversion{max-width:920px;margin:0 auto;padding:30px 24px;display:flex;align-items:center;justify-content:space-between;gap:28px;background:var(--navy);color:#fff;border-top:4px solid var(--gold)}
 .lanotte-calc-conversion h2{font-family:var(--serif);font-size:28px;color:#fff;margin:3px 0 8px}
 .lanotte-calc-conversion p{max-width:590px;margin:0;color:#dbe3ee;line-height:1.6}

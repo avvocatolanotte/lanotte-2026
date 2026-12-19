@@ -180,6 +180,8 @@ function lanotte_render_calcolatore($slug) {
         if (!$count) $html = $status_div . "\n\n" . $html;
     }
     $html = lanotte_calcolatore_contatti_misurati($html, $slug);
+    // Controllo dei campi, misura del calcolo riuscito e invito al contatto: un solo file per tutti, incorporato come gli altri.
+    $html .= "\n" . '<script src="' . LANOTTE_THEME_URI . '/assets/js/lanotte-calcolo.js"></script>';
     $html = lanotte_inline_calcolatore_theme_scripts($html);
     // Archivio ISTAT unico (inc/istat-cron.php): file del tema più i mesi presi dall'ISTAT. Il file resta la riserva.
     if (strpos($html, 'istat-foi.json') !== false) {

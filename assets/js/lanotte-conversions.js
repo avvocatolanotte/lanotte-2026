@@ -13,6 +13,14 @@
  * I collegamenti espliciti che non sono un canale (calc_contact e preventivo_marchio verso /contatti/, calc_service)
  * tengono il loro nome: portano alla pagina del modulo, il contatto si conta quando il modulo parte.
  *
+ *   richiesta_consulenza  clic su un pulsante del sito verso /contatti/ (intenzione, non contatto)
+ *
+ * Calcolatori (evento «lanotte:calculation», dal 19/12/2026 ognuno distinto):
+ *   calculation_complete  calcolo riuscito, una volta per pagina (lanotte-calcolo.js); prima partiva all'apertura dell'anteprima
+ *   preview_open          apertura dell'anteprima
+ *   pdf_download          PDF generato e salvato, non il solo clic
+ *   report_print          stampa dall'anteprima
+ *
  * Perché, misurato il 17/10/2026: lo stesso clic su WhatsApp usciva fino a quattro volte — contatto_whatsapp (snippet 10
  * di Code Snippets), contact_whatsapp o calc_whatsapp (qui), contact_click (footer.php), contact_link_click (Site Kit
  * dalla 1.186) — e due erano eventi chiave. Le condivisioni degli articoli contavano come contatti.
@@ -72,6 +80,13 @@
     return null;
   }
 
+  /** Pulsante (non voce di menu) che porta alla pagina Contatti dello stesso sito, da un'altra pagina. */
+  function versoContatti(link) {
+    if (!/(^|\s)(btn|md-cta)(\s|$)/.test(link.className || '')) return false;
+    if (link.hostname !== window.location.hostname || window.location.pathname.indexOf('/contatti') === 0) return false;
+    return /^\/contatti\/?$/.test(link.pathname);
+  }
+
   document.addEventListener('click', function (event) {
     filtraSiteKit();
     var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
@@ -87,6 +102,8 @@
     } else if (link.getAttribute('data-lanotte-event')) {
       delete params.pulsante;
       track(link.getAttribute('data-lanotte-event'), params);
+    } else if (versoContatti(link)) {
+      track('richiesta_consulenza', params);
     }
   });
 
@@ -95,6 +112,9 @@
     var params = {page_path: window.location.pathname};
     var id = event && event.detail && event.detail.contactFormId;
     if (id) params.form_id = String(id);
+    // Da quale calcolatore o pagina di servizio arriva la richiesta: solo l'argomento dell'indirizzo, mai i dati del modulo.
+    var argomento = new URLSearchParams(window.location.search).get('argomento') || '';
+    if (/^[a-z0-9-]{1,60}$/.test(argomento)) params.argomento = argomento;
     track('contatto_modulo', params);
   });
 
@@ -120,9 +140,6 @@
     if (!action) return;
     var params = parametri(null);
     track(action, params);
-    if (action === 'preview_open') {
-      track('calculation_complete', params);
-    }
   });
 
   document.addEventListener('DOMContentLoaded', function () {
