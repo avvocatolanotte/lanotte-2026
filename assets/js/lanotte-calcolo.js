@@ -79,7 +79,7 @@
       if (min !== null && n < min) return min === 0 ? 'Il valore non può essere negativo.' : 'Il valore minimo è ' + numero(min) + '.';
       if (max !== null && n > max) return 'Il valore massimo è ' + numero(max) + '.';
       if (Math.abs(n) > MASSIMO) return 'Valore fuori scala: controlli le cifre inserite.';
-      if (INTERI.test(c.id) && n % 1 !== 0) return 'Inserisca un numero intero.';
+      if ((INTERI.test(c.id) || c.closest('.qe-riga')) && n % 1 !== 0) return 'Inserisca un numero intero.';
       var decimali = Math.max(2, (String(c.step).split('.')[1] || '').length);
       if (Number(n.toFixed(decimali)) !== n) return 'Al massimo ' + decimali + ' cifre decimali.';
       return '';
@@ -208,7 +208,7 @@
       return;
     }
     var calcolo = b.id === 'calcBtn' || /^\s*calcola/.test(b.getAttribute('onclick') || '');
-    var uscita = b.tagName === 'A' || /anteprima|stampa|pdf/i.test(b.textContent) && !b.closest('.lph-modal, .lpv-modal');
+    var uscita = b.tagName === 'A' || /anteprima|stampa|pdf|copi(a|i) il testo/i.test(b.textContent) && !b.closest('.lph-modal, .lpv-modal');
     if (!calcolo && !uscita) return;
     ripulisciNascosti();
     // Un calcolo fermato, qui o dalla formula stessa, non lascia quello di prima: se riesce, il calcolatore lo rimostra.
