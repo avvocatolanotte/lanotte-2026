@@ -138,6 +138,15 @@ const UF_PROSPETTO = [
   [0, 20, 38], [21, 30, 36], [31, 40, 34], [41, 45, 32], [46, 50, 30], [51, 53, 28], [54, 56, 26], [57, 60, 24], [61, 63, 22],
   [64, 66, 20], [67, 69, 18], [70, 72, 16], [73, 75, 14], [76, 78, 12], [79, 82, 10], [83, 86, 8], [87, 92, 6], [93, 99, 4]
 ];
+/* Il prospetto vale per il 2026. Dal 1° gennaio 2027 il saggio legale è il 3,40% (D.M. 14 dicembre 2026, GU n. 291 del
+   15/12/2026), sopra il minimo del 2,5%: i coefficienti del 2027 li fissa un altro decreto, non ancora trovato il 19/12/2026.
+   Finché non si aggiorna il prospetto, dal 2027 il risultato porta questo avviso (a video, in stampa e nel PDF). */
+const UF_ANNO_PROSPETTO = 2026;
+function ufAvvisoPeriodo(oggi){
+  return oggi.getFullYear() > UF_ANNO_PROSPETTO
+    ? 'ATTENZIONE: questi valori riguardano atti, donazioni e successioni aperte fino al 31 dicembre 2026. Dal 1° gennaio 2027 il saggio legale è del 3,40% e si applicano i nuovi coefficienti fissati con decreto, che questo calcolatore non contiene ancora.'
+    : 'Valori per atti, donazioni e successioni aperte fino al 31 dicembre 2026: dal 1° gennaio 2027 il saggio legale sale al 3,40% (D.M. 14 dicembre 2026) e i coefficienti cambiano.';
+}
 function ufCoefficiente(eta){
   if (!Number.isInteger(eta) || eta < 0 || eta > 99) return null;
   const f = UF_PROSPETTO.find(r => eta >= r[0] && eta <= r[1]);
@@ -196,6 +205,7 @@ function calcolaUsufrutto(){
     if (n === 2) note.push('Con due titolari conta una sola età: ' + (accr ? 'quella del più giovane, perché il diritto passa all\'altro' : 'quella del meno giovane, perché il diritto cessa alla prima morte') + ' (art. 46, terzo comma, d.P.R. 131/1986).');
     if (document.getElementById('uf-diritto').value === 'abitazione') note.push('Uso e abitazione si valutano come l\'usufrutto (art. 48 d.P.R. 131/1986; art. 14 d.lgs. 346/1990). Il diritto di abitazione del coniuge superstite sulla casa familiare è previsto dall\'art. 540, secondo comma, c.c.');
     note.push('Nuda proprietà = piena proprietà meno il valore del diritto (art. 48 d.P.R. 131/1986).');
+    note.push(ufAvvisoPeriodo(new Date()));
   }
   document.getElementById('uf-note').textContent = note.join(' ');
   document.getElementById('uf-prospetto').innerHTML = UF_PROSPETTO.map(x => {

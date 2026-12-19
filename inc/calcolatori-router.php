@@ -284,12 +284,12 @@ function lanotte_calcolatori_pages_data() {
             ],
         ],
         'usufrutto-nuda-proprieta' => [
-            'title' => 'Calcolo usufrutto e nuda proprietà 2026 – coefficienti in vigore (gratuito)',
+            'title' => 'Calcolo usufrutto e nuda proprietà – coefficienti 2026 (gratuito)',
             'keyword' => 'calcolo usufrutto',
             'service' => 'Successioni ed eredità in tutta Italia',
             'intro' => 'Il calcolatore determina il valore fiscale dell\'usufrutto vitalizio, dell\'uso o dell\'abitazione e della nuda proprietà in base all\'età del titolare, con il prospetto dei coefficienti previsto per l\'imposta di registro e per l\'imposta di successione e donazione. Considera anche il diritto intestato a due persone, con o senza accrescimento.',
             'faq' => [
-                ['Il tasso legale del 2026 cambia il valore dell\'usufrutto?', 'No. Il tasso legale 2026 è dell\'1,6%, ma ai fini dell\'imposta di registro e dell\'imposta di successione e donazione non si può assumere un saggio inferiore al 2,5% (art. 46, comma 5-ter, d.P.R. 131/1986; art. 17, comma 1-ter, d.lgs. 346/1990): restano quindi i coefficienti calcolati al 2,5%.'],
+                ['Dal 2027 cambia il valore dell\'usufrutto?', 'Sì. Fino al 31 dicembre 2026 si usano i coefficienti calcolati al saggio minimo del 2,5% (art. 46, comma 5-ter, d.P.R. 131/1986; art. 17, comma 1-ter, d.lgs. 346/1990), perché il saggio legale 2026 è dell\'1,6%. Dal 1° gennaio 2027 il saggio legale è del 3,40% (D.M. 14 dicembre 2026, in Gazzetta Ufficiale n. 291 del 15 dicembre 2026), sopra quel minimo: i coefficienti si aggiornano con un altro decreto. Il calcolatore indica il periodo a cui si riferiscono i valori.'],
                 ['Come si calcola la nuda proprietà?', 'È la differenza tra il valore della piena proprietà e quello dell\'usufrutto, che si ottiene moltiplicando il valore della piena proprietà per il 2,5% e per il coefficiente della fascia di età dell\'usufruttuario (art. 48 d.P.R. 131/1986).'],
                 ['E se gli usufruttuari sono due?', 'Si considera l\'età del più giovane se l\'usufrutto passa al superstite (accrescimento), quella del meno giovane se cessa alla morte di uno qualsiasi dei due (art. 46, terzo comma, d.P.R. 131/1986).'],
             ],
