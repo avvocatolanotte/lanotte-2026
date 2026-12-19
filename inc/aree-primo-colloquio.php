@@ -14,7 +14,7 @@ function lanotte_area_primo_colloquio($slug) {
     $aree = [
         'lavoro' => [
             'termini' => [
-                'Licenziamento' => 'va impugnato per iscritto entro 60 giorni da quando si riceve la comunicazione; entro i 180 giorni successivi occorre depositare il ricorso o chiedere il tentativo di conciliazione o l’arbitrato (art. 6 L. 604/1966).',
+                'Licenziamento' => 'va impugnato per iscritto entro 60 giorni da quando si riceve la comunicazione; entro 180 giorni dall’invio di quella lettera (non dalla scadenza dei 60) occorre depositare il ricorso o comunicare al datore la richiesta di conciliazione o arbitrato (art. 6 L. 604/1966).',
                 'Contestazione disciplinare' => 'le sanzioni più gravi del rimprovero verbale non possono essere applicate prima di 5 giorni dalla contestazione scritta: è il tempo per preparare le difese (art. 7 L. 300/1970). I contratti collettivi possono prevedere termini diversi.',
                 'Differenze retributive e TFR' => 'si prescrivono in 5 anni (art. 2948 c.c.); nel lavoro privato, per i crediti non ancora prescritti al 18 luglio 2012, il termine decorre dalla fine del rapporto (Cass. civ., sez. lav., ord. 13 marzo 2024, n. 6773).',
             ],
@@ -23,7 +23,7 @@ function lanotte_area_primo_colloquio($slug) {
         ],
         'condominio' => [
             'termini' => [
-                'Delibera da contestare' => '30 giorni dalla deliberazione per chi era presente ed è dissenziente o astenuto, dalla comunicazione del verbale per chi era assente (art. 1137 c.c.).',
+                'Delibera da contestare' => 'se è annullabile, 30 giorni: dalla deliberazione per chi era presente ed è dissenziente o astenuto, dalla comunicazione del verbale per chi era assente (art. 1137 c.c.). Per le delibere nulle questo termine non vale; la distinzione va verificata sul verbale.',
                 'Mediazione' => 'nelle liti condominiali il tentativo va di regola esperito prima della causa (art. 5 D.Lgs. 28/2010): conviene muoversi nei primi giorni, non alla scadenza.',
                 'Pagamenti' => 'l’impugnazione non sospende da sola la delibera: serve un provvedimento del giudice (art. 1137 c.c.).',
             ],
@@ -32,7 +32,7 @@ function lanotte_area_primo_colloquio($slug) {
         ],
         'infortunistica-malasanita' => [
             'termini' => [
-                'Incidente stradale' => 'il diritto si prescrive in 2 anni, salvo il termine più lungo del reato (art. 2947 c.c.). La causa si può iniziare solo dopo 60 giorni dalla richiesta all’assicurazione, 90 se vi sono lesioni (art. 145 D.Lgs. 209/2005).',
+                'Incidente stradale' => 'il diritto si prescrive in 2 anni, salvo il termine più lungo del reato (art. 2947 c.c.). La causa si può iniziare solo dopo 60 giorni dalla richiesta di risarcimento all’assicurazione, 90 se vi sono lesioni; la richiesta deve avere i contenuti previsti dalla legge, la sola denuncia del sinistro può non bastare (artt. 145 e 148 D.Lgs. 209/2005).',
                 'Responsabilità sanitaria' => 'prima della causa occorre una consulenza tecnica preventiva davanti al giudice oppure la mediazione (art. 8 L. 24/2017).',
             ],
             'documenti' => ['constatazione amichevole o verbale delle autorità intervenute', 'referti del pronto soccorso, cartella clinica, certificati ed esami', 'fotografie, nomi e recapiti dei testimoni', 'ricevute delle spese e corrispondenza con l’assicurazione, comprese le offerte'],
