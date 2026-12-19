@@ -52,6 +52,10 @@ function lanotte_seo_map() {
             't' => 'Calcolatori Giuridici Gratuiti · Avvocato Barletta | ' . $brand,
             'd' => 'Calcolatori giuridici gratuiti: mantenimento, danni, interessi, scadenze, parcelle, successioni e contributo unificato. Studio Legale LANOTTE.',
         ],
+        'incorpora' => [
+            't' => 'Calcolatori legali da incorporare nel Suo sito | LANOTTE & Partners',
+            'd' => 'Calcolatori legali gratuiti da inserire nel proprio sito con poche righe di codice: indici e tassi sempre aggiornati, nessun cookie e nessuna pubblicità.',
+        ],
         'servizi-online' => [
             't' => 'Servizi Legali Online e Preventivo Scritto | ' . $brand,
             'd' => 'Servizi legali online con preventivo scritto personalizzato: consulenze, contratti, famiglia, impresa, penale, marchi e successioni.',
