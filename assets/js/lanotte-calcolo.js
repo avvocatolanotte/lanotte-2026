@@ -45,6 +45,8 @@
   };
   // Calcolatori con il pulsante «Calcola»: il risultato resta nascosto finché un calcolo non riesce.
   var DA_CALCOLARE = ['interessi-legali', 'interessi-moratori', 'istat-locazione', 'mantenimento-istat', 'svalutazione'];
+  // Campi che le formule leggono come numeri interi: un «20,5» veniva stampato così e calcolato come 20.
+  var INTERI = /(^|-)eta\d?$|^calc-(ip|itt|itp\d+|personalizz)$|^coesist-i\d$|^conc-(pre|post)$|^(od|pc)-custom$|^custom-giorni$|^sf-giorni$|^qe-n|^cm(Classi|Paesi)$/;
   var MASSIMO = 1e10;   // importi e quantità oltre i 10 miliardi: errore di battitura
 
   // Lo script arriva una volta per ogni calcolatore della pagina: ognuno prende il primo non ancora seguito.
@@ -54,7 +56,7 @@
   var slug = radice.getAttribute('data-calcolatore');
   var selettore = RISULTATO[slug];
   if (!selettore) return;
-  var agito = false, completato = false, attesa = null, toccati = [];
+  var agito = false, completato = false, attesa = null, toccati = [], cambiato = false;
 
   // Una sezione <details> chiusa ha ancora le misure dei suoi campi: va guardata a parte.
   function visibile(e) { return !!(e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('details:not([open])')); }
@@ -77,6 +79,7 @@
       if (min !== null && n < min) return min === 0 ? 'Il valore non può essere negativo.' : 'Il valore minimo è ' + numero(min) + '.';
       if (max !== null && n > max) return 'Il valore massimo è ' + numero(max) + '.';
       if (Math.abs(n) > MASSIMO) return 'Valore fuori scala: controlli le cifre inserite.';
+      if (INTERI.test(c.id) && n % 1 !== 0) return 'Inserisca un numero intero.';
       var decimali = Math.max(2, (String(c.step).split('.')[1] || '').length);
       if (Number(n.toFixed(decimali)) !== n) return 'Al massimo ' + decimali + ' cifre decimali.';
       return '';
@@ -179,7 +182,9 @@
 
   function suModifica(e) {
     var c = e.target;
-    if (!e.isTrusted || !c.matches || !c.matches('input, select')) return;
+    if (!c.matches || !c.matches('input, select, textarea')) return;
+    cambiato = true;
+    if (!e.isTrusted || c.matches('textarea')) return;
     if (c.type === 'text' || c.type === 'month' && c.closest('[id*="manu"]')) return;   // nomi e riferimenti non sono un calcolo
     if (toccati.indexOf(c) === -1) toccati.push(c);
     // Durante la digitazione non si rimprovera un numero a metà: l'errore compare all'uscita dal campo, e sparisce subito.
@@ -209,6 +214,13 @@
     // Un calcolo fermato, qui o dalla formula stessa, non lascia quello di prima: se riesce, il calcolatore lo rimostra.
     if (calcolo && DA_CALCOLARE.indexOf(slug) !== -1) ritira();
     var primo = controlla(true);
+    // Dati cambiati dopo il calcolo: l'anteprima non deve uscire con quelli di prima, quindi si ricalcola.
+    var rifai = radice.querySelector('#calcBtn');
+    if (!primo && uscita && cambiato && rifai && DA_CALCOLARE.indexOf(slug) !== -1) {
+      rifai.click();
+      if (!risultati().some(visibile)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    }
+    if (calcolo && !primo) cambiato = false;
     if (primo && slug !== 'aqp') {   // la verifica delle bollette ha già i suoi avvisi, campo per campo
       e.preventDefault(); e.stopImmediatePropagation();
       primo.focus();

@@ -437,7 +437,8 @@ function calcolaDataMesi(start, mesi, applicaFeriale) {
     let da = new Date(inizio);
     let extra = giorniFerialiTra(da, target);
     let safety = 0;
-    while (extra > 0 && safety < 10) {
+    // Fino a 31 passaggi per agosto: con il limite di 10 una pubblicazione dell'1, 2 o 3 febbraio dava una data di agosto.
+    while (extra > 0 && safety < 100) {
       da = new Date(target);
       target.setDate(target.getDate() + extra);
       sospesi += extra;

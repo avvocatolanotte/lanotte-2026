@@ -95,9 +95,7 @@
   // Archivio unico del sito (window.LANOTTE_FOI_URL, scritto dalla pagina); se non risponde o non è completo, il file del tema.
   async function leggiArchivio(url){
     // Dopo 6 secondi si passa al file del tema: il calcolatore non deve restare in attesa.
-    const res = await Promise.race([fetch(url), new Promise((_, no) => setTimeout(() => no(new Error('nessuna risposta in 6 secondi')), 6000))]);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
+    const json = await Promise.race([fetch(url).then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); }), new Promise((_, no) => setTimeout(() => no(new Error('nessuna risposta in 6 secondi')), 6000))]);
     if (!json || !json.indici || !Object.keys(json.indici).length || !json.indici_pubblicati || !Object.keys(json.indici_pubblicati).length) throw new Error('archivio ISTAT incompleto');
     return json;
   }
@@ -171,7 +169,7 @@
   function ultimoMeseUfficiale(){
     if (!DATA) return null;
     return Object.keys(DATA.indici)
-      .filter(k => DATA.flag[k] === 'ufficiale' || DATA.flag[k] === 'live' || DATA.flag[k] === 'manuale')
+      .filter(k => DATA.flag[k] === 'ufficiale' || DATA.flag[k] === 'live')
       .sort().slice(-1)[0];
   }
 
@@ -244,6 +242,7 @@
     const overrides = getOverrides();
     delete overrides[yyyymm];
     setOverrides(overrides);
+    if (DATA && DATA.flag[yyyymm] === 'manuale') { delete DATA.indici[yyyymm]; delete DATA.flag[yyyymm]; delete DATA.pubblicati[yyyymm]; }
   }
 
   // Per la visualizzazione: valore come pubblicato dall'ISTAT, con la base indicata

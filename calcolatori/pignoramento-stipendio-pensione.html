@@ -161,7 +161,7 @@ function calcolaPignoramento(){
   if (tipoReddito === 'conto') {
     const protetta = document.getElementById('pig-origine').value === 'stipendio' ? assegno * 3 : 0;
     const quotaConto = Math.max(0, netto - protetta);
-    document.getElementById('pig-quota').textContent=euro(quotaConto); document.getElementById('pig-base').textContent=euro(netto); document.getElementById('pig-soglia').textContent=euro(protetta); document.getElementById('pig-aliquota').textContent='Eccedenza disponibile'; document.getElementById('pig-residuo').textContent=euro(protetta); document.getElementById('pig-note').textContent='Somme già accreditate: simulazione della sola protezione collegata a stipendio o pensione. Saldo, provenienza e data degli accrediti vanno documentati.'; document.getElementById('pig-titolo').textContent='Conto corrente pignorabile'; return;
+    document.getElementById('pig-quota').textContent=euro(quotaConto); document.getElementById('pig-base').textContent=euro(netto); document.getElementById('pig-soglia').textContent=euro(protetta); document.getElementById('pig-aliquota').textContent='Eccedenza disponibile'; document.getElementById('pig-residuo').textContent=euro(Math.min(netto, protetta)); document.getElementById('pig-note').textContent='Somme già accreditate: simulazione della sola protezione collegata a stipendio o pensione. Saldo, provenienza e data degli accrediti vanno documentati.'; document.getElementById('pig-titolo').textContent='Conto corrente pignorabile'; return;
   }
 
   const soglia = tipoReddito === 'pensione' ? Math.max(1000, assegno * 2) : 0;
