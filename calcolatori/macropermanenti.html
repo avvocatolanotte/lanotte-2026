@@ -701,7 +701,7 @@ function aggiornaReport(){
   document.getElementById('print-fonte').textContent = tabella + ' · ' + fonte + valori;
   document.getElementById('print-documento').textContent = 'Documento n. ' + docCode;
   document.getElementById('print-data-generazione').textContent = 'Data calcolo: ' + now.toLocaleDateString('it-IT', {day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
-  document.getElementById('print-giorni-pesati').textContent = giorniPesati.toLocaleString('it-IT', {maximumFractionDigits:2}) + ' giorni';
+  document.getElementById('print-giorni-pesati').textContent = giorniPesati.toLocaleString('it-IT', {useGrouping:'always', maximumFractionDigits:2}) + ' giorni';
   document.getElementById('print-valore-giorno').textContent = fmt(usaTun ? ITT_TUN : ITT_MILANO);
   document.getElementById('print-tabella').textContent = tabella;
   document.getElementById('print-metodo').textContent = usaTun
@@ -857,7 +857,7 @@ const CAPIT_F=[
   0,0,0,0,0
 ];
 
-function fmt(n){ return '€ ' + n.toLocaleString('it-IT', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+function fmt(n){ return '€ ' + n.toLocaleString('it-IT', {useGrouping:'always', minimumFractionDigits: 2, maximumFractionDigits: 2}); }
 
 // TUN: applicazione diretta (circolazione e responsabilità sanitaria, sinistri successivi al 5/3/2025)
 // oppure parametro equitativo negli altri casi (Cass. civ., sez. III, 7/4/2026, n. 8630).

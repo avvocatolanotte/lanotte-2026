@@ -349,7 +349,7 @@
   document.getElementById('resetBtn').addEventListener('click', () => location.reload());
 
   let datiCalc = null;
-  const fmtEur = v => '€ ' + v.toLocaleString('it-IT', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmtEur = v => '€ ' + v.toLocaleString('it-IT', {useGrouping:'always', minimumFractionDigits:2, maximumFractionDigits:2});
   const fmtSignedEur = v => (v >= 0 ? '+' : '-') + fmtEur(Math.abs(v));
   // Variazione ISTAT a 1 decimale (metodo ufficiale); la quota applicata può averne di più (es. 75% di 3,4 = 2,55).
   const fmtPct = v => v.toLocaleString('it-IT', {minimumFractionDigits: 1, maximumFractionDigits: 3}) + '%';

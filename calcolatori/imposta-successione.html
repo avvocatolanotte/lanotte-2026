@@ -86,7 +86,7 @@
         </div>
 
         <div class="form-field imps-check">
-          <label><input type="checkbox" id="imps-handicap"> Beneficiario con disabilita grave (art. 3 c. 3 L. 104/1992)</label>
+          <label><input type="checkbox" id="imps-handicap"> Beneficiario con disabilità grave (art. 3 c. 3 L. 104/1992)</label>
           <p class="imps-help">Si applica la franchigia di 1.500.000 euro, qualunque sia il rapporto di parentela.</p>
         </div>
 
@@ -167,7 +167,7 @@
 <script src="../assets/js/lanotte-preview.js"></script>
 <script>
 function euro(value){
-  return new Intl.NumberFormat('it-IT', {style:'currency', currency:'EUR'}).format(Number(value) || 0);
+  return new Intl.NumberFormat('it-IT', {useGrouping:'always', style:'currency', currency:'EUR'}).format(Number(value) || 0);
 }
 function num(id){
   return parseFloat(String(document.getElementById(id).value || '0').replace(',', '.')) || 0;

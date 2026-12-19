@@ -139,7 +139,7 @@
 <script src="../assets/js/lanotte-preview.js"></script>
 <script>
 function euro(value){
-  return new Intl.NumberFormat('it-IT', {style:'currency', currency:'EUR'}).format(Number(value) || 0);
+  return new Intl.NumberFormat('it-IT', {useGrouping:'always', style:'currency', currency:'EUR'}).format(Number(value) || 0);
 }
 
 function num(id){

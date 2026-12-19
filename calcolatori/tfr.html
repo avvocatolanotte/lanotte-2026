@@ -259,7 +259,7 @@ const TFR_MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','lugli
 function tfrMeseTesto(y, m){ return TFR_MESI[m - 1] + ' ' + y; }
 
 /* ---- Interfaccia ---- */
-function tfrEuro(cent){ return new Intl.NumberFormat('it-IT', {style: 'currency', currency: 'EUR'}).format(Number(cent) / 100); }
+function tfrEuro(cent){ return new Intl.NumberFormat('it-IT', {useGrouping:'always', style: 'currency', currency: 'EUR'}).format(Number(cent) / 100); }
 function tfrPerc(micro){ return (Number(micro) / 1000000).toLocaleString('it-IT', {minimumFractionDigits: 6, maximumFractionDigits: 6}) + '%'; }
 // Importo in centesimi; null se il campo non è un numero non negativo (si legge per intero: «12,5» vale 12,50).
 function tfrCent(v){

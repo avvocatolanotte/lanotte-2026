@@ -453,7 +453,7 @@
   // Un solo arrotondamento monetario per schermo, confronto e report: i centesimi si ricavano dallo stesso
   // formattatore usato per mostrare gli importi (B35: toFixed arrotondava 100,925 a 100,92, lo schermo a 100,93).
   const centesimi = v => Math.round(Number(v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false})) * 100);
-  const fmtEur = v => '€ ' + (centesimi(v) / 100).toLocaleString('it-IT', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmtEur = v => '€ ' + (centesimi(v) / 100).toLocaleString('it-IT', {useGrouping:'always', minimumFractionDigits:2, maximumFractionDigits:2});
   const fmtMc  = v => v.toLocaleString('it-IT', {maximumFractionDigits:3}) + ' m³'; // tre decimali: i volumi per fascia sono frazionari
 
   let datiCalc = null;
@@ -591,7 +591,7 @@
   const fmtData = s => s.split('-').reverse().join('/');
   // Il testo inserito dall'utente si mostra come testo, mai come HTML.
   const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const fmtPct = p => p.toLocaleString('it-IT', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '%';
+  const fmtPct = p => p.toLocaleString('it-IT', {useGrouping:'always', minimumFractionDigits: 2, maximumFractionDigits: 2}) + '%';
   // Parametri (tariffe, moduli) scritti con tutte le cifre usate dal calcolo: 15 cifre significative tolgono solo
   // il rumore delle somme in virgola mobile (0,015 + 0,0179 = 0,0329), non le cifre inserite.
   const fmtEsatto = v => { const n = Number(Number(v).toPrecision(15)); let t = String(n); if (/e/i.test(t)) t = n.toLocaleString('en-US', {maximumFractionDigits: 20, useGrouping: false}); return t.replace('.', ','); };

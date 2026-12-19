@@ -275,8 +275,8 @@ function qeRiserva(d){
 /* ---- Interfaccia ---- */
 function qeVal(id){ const v = String(document.getElementById(id).value || '').replace(',', '.'); const n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
 function qeInt(id, max){ const n = parseInt(document.getElementById(id).value || '0', 10); return Math.min(max, Math.max(0, isFinite(n) ? n : 0)); }
-function qeEuro(v){ return new Intl.NumberFormat('it-IT', {style: 'currency', currency: 'EUR'}).format(v); }
-function qePerc(f){ return (qeNum(f) * 100).toLocaleString('it-IT', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '%'; }
+function qeEuro(v){ return new Intl.NumberFormat('it-IT', {useGrouping:'always', style: 'currency', currency: 'EUR'}).format(v); }
+function qePerc(f){ return (qeNum(f) * 100).toLocaleString('it-IT', {useGrouping:'always', minimumFractionDigits: 2, maximumFractionDigits: 2}) + '%'; }
 function qeElenco(norme){ const t = norme.join('; '); return /\.$/.test(t) ? t : t + '.'; }
 function qeEsc(s){ return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
 

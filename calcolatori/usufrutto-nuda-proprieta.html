@@ -158,7 +158,7 @@ function ufValori(valoreCent, eta){
 }
 
 /* ---- Interfaccia ---- */
-function ufEuro(cent){ return new Intl.NumberFormat('it-IT', {style: 'currency', currency: 'EUR'}).format(cent / 100); }
+function ufEuro(cent){ return new Intl.NumberFormat('it-IT', {useGrouping:'always', style: 'currency', currency: 'EUR'}).format(cent / 100); }
 function ufPerc(permille){ return (permille / 10).toLocaleString('it-IT', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%'; }
 // L'età si legge per intero (Number, non parseInt: «70.5» non diventa 70, «7e1» non diventa 7) e si valida prima dell'uso.
 function ufEta(id){ const v = String(document.getElementById(id).value || '').trim(); const n = v === '' ? NaN : Number(v); return Number.isInteger(n) && n >= 0 && n <= 99 ? n : NaN; }

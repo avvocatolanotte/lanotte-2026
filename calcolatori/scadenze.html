@@ -292,7 +292,7 @@
           <p style="font-size:11px;color:#cbd5e1;margin-top:18px;line-height:1.5;font-style:italic">📌 Verificare sempre il termine con il difensore. Il calcolatore non sostituisce la consultazione professionale e la verifica caso per caso.</p>
 
           <button type="button" onclick="apriAnteprimaReport()" class="btn" style="width:100%;justify-content:center;margin-top:18px;background:#fff;color:var(--navy);font-weight:700;padding:14px;border:1px solid var(--gold)">Anteprima report</button>
-          <a href="https://studiolegalelanotte.it/contatti/" class="btn" style="width:100%;justify-content:center;margin-top:18px;background:#fff;color:var(--navy);font-weight:700;padding:14px">📨 Richieda una verifica allo Studio</a>
+          <a href="https://studiolegalelanotte.it/contatti/" class="btn" style="width:100%;justify-content:center;margin-top:18px;background:#fff;color:var(--navy);font-weight:700;padding:14px">Richieda una verifica allo Studio</a>
         </div>
       </div>
     </div>
@@ -556,9 +556,9 @@ function calcola(){
     while (isFestivo(target, false)) target.setDate(target.getDate() - 1);
   }
 
-  document.getElementById('calc-data-finale').textContent = target.getDate() + '/' + (target.getMonth()+1).toString().padStart(2,'0') + '/' + target.getFullYear();
+  document.getElementById('calc-data-finale').textContent = target.getDate().toString().padStart(2,'0') + '/' + (target.getMonth()+1).toString().padStart(2,'0') + '/' + target.getFullYear();
   document.getElementById('calc-giorno-settimana').textContent = fmtData(target);
-  document.getElementById('calc-data-start').textContent = dataPartenza.getDate() + '/' + (dataPartenza.getMonth()+1).toString().padStart(2,'0') + '/' + dataPartenza.getFullYear();
+  document.getElementById('calc-data-start').textContent = dataPartenza.getDate().toString().padStart(2,'0') + '/' + (dataPartenza.getMonth()+1).toString().padStart(2,'0') + '/' + dataPartenza.getFullYear();
   document.getElementById('calc-termine').textContent = mesi > 0 ? '+ ' + mesi + ' mesi' : (direzione === 'avanti' ? '+ ' : '– ') + giorni + ' gg';
 
   if (giorniSospensione > 0) {

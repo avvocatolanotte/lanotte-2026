@@ -297,7 +297,7 @@
     const cop = LanotteInteressi.copertura('legali');
     if (tassoOggi) {
       status.className = 'data-status ok';
-      status.innerHTML = 'Tassi MEF caricati · Tasso vigente: <strong>' + tassoOggi.tasso + '%</strong> (' + tassoOggi.norma + ') · Aggiornati al: ' + meta.ultimo_aggiornamento_manuale;
+      status.innerHTML = 'Tassi MEF caricati · Tasso vigente: <strong>' + String(tassoOggi.tasso).replace('.', ',') + '%</strong> (' + tassoOggi.norma + ') · Aggiornati al: ' + meta.ultimo_aggiornamento_manuale;
     } else {
       // Nessun tasso per oggi: la tabella non è aggiornata. Si dice, invece di mostrare un tasso vecchio come vigente.
       status.className = 'data-status warn';
@@ -307,7 +307,7 @@
     // Popola storico
     const tStor = document.querySelector('#tabellaStorico tbody');
     elenco.forEach(t => {
-      tStor.innerHTML += '<tr><td>' + fmtDate(t.dal) + '</td><td>' + (t.al ? fmtDate(t.al) : 'in vigore') + '</td><td><strong>' + t.tasso + '%</strong></td><td style="font-size:12px;color:#64748b">' + t.norma + '</td></tr>';
+      tStor.innerHTML += '<tr><td>' + fmtDate(t.dal) + '</td><td>' + (t.al ? fmtDate(t.al) : 'in vigore') + '</td><td><strong>' + String(t.tasso).replace('.', ',') + '%</strong></td><td style="font-size:12px;color:#64748b">' + t.norma + '</td></tr>';
     });
   } catch(e) {
     status.className = 'data-status warn';
@@ -318,7 +318,7 @@
   document.getElementById('resetBtn').addEventListener('click', () => location.reload());
   let datiCalcolo = null;
 
-  function fmtEur(v){return '€ ' + v.toLocaleString('it-IT', {minimumFractionDigits:2, maximumFractionDigits:2});}
+  function fmtEur(v){return '€ ' + v.toLocaleString('it-IT', {useGrouping:'always', minimumFractionDigits:2, maximumFractionDigits:2});}
   function fmtDate(iso){const [y,m,d]=iso.split('-');return d+'/'+m+'/'+y;}
 
   function calcola(){
@@ -342,7 +342,7 @@
     const tb = document.querySelector('#tabellaDettaglio tbody'); tb.innerHTML='';
     const righeTab = [];
     r.dettaglio.forEach(d => {
-      const riga = [fmtDate(d.dal)+' → '+fmtDate(d.al), d.giorni, d.tasso+'%', d.norma, fmtEur(d.interesse)];
+      const riga = [fmtDate(d.dal)+' → '+fmtDate(d.al), d.giorni, String(d.tasso).replace('.', ',')+'%', d.norma, fmtEur(d.interesse)];
       righeTab.push(riga);
       tb.innerHTML += '<tr><td>'+riga[0]+'</td><td>'+riga[1]+'</td><td><strong>'+riga[2]+'</strong></td><td style="font-size:12px">'+riga[3]+'</td><td><strong>'+riga[4]+'</strong></td></tr>';
     });

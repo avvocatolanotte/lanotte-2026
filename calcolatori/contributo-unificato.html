@@ -264,11 +264,11 @@
           <div id="cu-esenzione" style="display:none;background:rgba(245,158,11,.12);border:1px solid #f59e0b;padding:14px;margin-top:16px;font-size:12px;color:#fde68a;line-height:1.5"></div>
 
           <div class="cu-actions" style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
-            <button type="button" onclick="LanottePreview.open({selector:'#cu-report', title:'Anteprima report'})" class="btn" style="width:100%;justify-content:center;background:#fff;color:var(--navy);font-weight:700;padding:14px">
+            <button type="button" onclick="apriAnteprimaReport()" class="btn" style="width:100%;justify-content:center;background:#fff;color:var(--navy);font-weight:700;padding:14px">
               <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:-2px"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
               Anteprima report
             </button>
-            <a href="https://studiolegalelanotte.it/contatti/" class="btn btn-ghost" style="width:100%;justify-content:center;padding:14px">📨 Contatti lo Studio</a>
+            <a href="https://studiolegalelanotte.it/contatti/" class="btn btn-ghost" style="width:100%;justify-content:center;padding:14px">Contatti lo Studio</a>
           </div>
         </div>
 
@@ -347,7 +347,7 @@
     fam_contenziosa:   { titolo: "Separazione o divorzio contenzioso",         fisso: 98,  forfait: 0, nota: "€ 98 per i procedimenti contenziosi dell'art. 473-bis.47 c.p.c. — art. 13, comma 1, lett. b). Anticipazione forfettaria di € 27 non dovuta: il giudizio è esente «da ogni altra tassa» (art. 19 L. 74/1987)." }
   };
 
-  function fmt(n){ return '€ ' + Number(n).toLocaleString('it-IT', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function fmt(n){ return '€ ' + Number(n).toLocaleString('it-IT', {useGrouping:'always', minimumFractionDigits: 2, maximumFractionDigits: 2}); }
   function el(id){ return document.getElementById(id); }
 
   function scaglionePerValore(v){
@@ -367,6 +367,8 @@
 
     // Il campo valore è disabilitato quando "indeterminabile" è selezionato.
     el('cu-valore').disabled = indet;
+    // Con un importo fisso il valore della causa non serve (lanotte-calcolo.js lo richiede negli altri casi).
+    el('cu-valore').dataset.facoltativo = tipo.fisso !== undefined ? '1' : '';
     el('cu-valore').style.opacity = indet ? '0.5' : '1';
 
     el('cu-titolo').textContent = tipo.titolo;
@@ -417,8 +419,9 @@
     var totale = cu + forfait;
 
     // ----- Intestazione report (dati pratica) -----
-    var cliente = (el('cu-cliente').value || '').trim();
-    var riferimento = (el('cu-riferimento').value || '').trim();
+    var pulito = function(t){ return t.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+    var cliente = pulito((el('cu-cliente').value || '').trim());
+    var riferimento = pulito((el('cu-riferimento').value || '').trim());
     var parts = [];
     if (cliente) parts.push('Pratica: <strong style="color:#fff">' + cliente + '</strong>');
     if (riferimento) parts.push('Rif.: <strong style="color:#fff">' + riferimento + '</strong>');
@@ -452,6 +455,31 @@
 
     // Competenza rilevante solo per l'indeterminabile: evidenzia visivamente.
     el('cu-comp-wrap').style.opacity = indet ? '1' : '0.6';
+  };
+
+  // Prospetto su fondo bianco con la carta intestata, come gli altri calcolatori (prima si stampava il riquadro blu della pagina).
+  window.apriAnteprimaReport = function(){
+    calcola();
+    var t = function(id){ return (el(id).textContent || '').trim(); };
+    var indet = el('cu-indet').checked, valore = el('cu-valore').value;
+    var molt = el('cu-molt-row').style.display !== 'none';
+    LanottePreview.openSummary({
+      title: 'Contributo unificato e anticipazione forfettaria',
+      subtitle: t('cu-titolo'),
+      rows: [
+        ['Pratica', el('cu-cliente').value.trim()],
+        ['Riferimento', el('cu-riferimento').value.trim()],
+        ['Valore della causa', indet ? 'Indeterminabile' : (valore ? fmt(Number(valore)) : '')],
+        ['Scaglione applicato', t('cu-scaglione')],
+        ['Contributo unificato di base', t('cu-base')],
+        [t('cu-molt-label'), molt ? t('cu-molt-val') : ''],
+        ['Contributo unificato dovuto', t('cu-cu')],
+        ['Anticipazione forfettaria (art. 30)', t('cu-forfait')]
+      ],
+      totalLabel: 'Totale',
+      total: t('cu-totale'),
+      notes: t('cu-esenzione').replace(/^\W+/, '') + ' Valore indicativo secondo il d.P.R. 115/2002.'
+    });
   };
 
   document.addEventListener('DOMContentLoaded', function(){

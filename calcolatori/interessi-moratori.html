@@ -299,7 +299,7 @@
     const it = iso => iso.split('-').reverse().join('/');
     if (tassoOggi) {
       status.className = 'data-status ok';
-      status.innerHTML = 'Tassi MEF caricati · Vigente: <strong>' + tassoOggi.tasso + '%</strong> (BCE ' + tassoOggi.bce + '% + 8pp) · ' + tassoOggi.norma + ' · Tabella fino al ' + it(cop.al);
+      status.innerHTML = 'Tassi MEF caricati · Vigente: <strong>' + String(tassoOggi.tasso).replace('.', ',') + '%</strong> (BCE ' + String(tassoOggi.bce).replace('.', ',') + '% + 8pp) · ' + tassoOggi.norma + ' · Tabella fino al ' + it(cop.al);
     } else {
       // Nessun tasso per oggi: la tabella non è aggiornata. Si dice, invece di mostrare un tasso vecchio come vigente.
       status.className = 'data-status warn';
@@ -310,7 +310,7 @@
     LanotteInteressi.elencoTassi('moratori').forEach(t => {
       const dal = t.dal.split('-').reverse().join('/');
       const al = t.al ? t.al.split('-').reverse().join('/') : 'in vigore';
-      tStor.innerHTML += '<tr><td>' + dal + ' → ' + al + '</td><td>' + t.saggio_bce + '%</td><td><strong>' + t.moratorio + '%</strong></td><td style="font-size:12px;color:#64748b">' + t.norma + '</td></tr>';
+      tStor.innerHTML += '<tr><td>' + dal + ' → ' + al + '</td><td>' + String(t.saggio_bce).replace('.', ',') + '%</td><td><strong>' + String(t.moratorio).replace('.', ',') + '%</strong></td><td style="font-size:12px;color:#64748b">' + t.norma + '</td></tr>';
     });
   } catch(e) {
     status.textContent = 'Errore: ' + e.message;
@@ -320,7 +320,7 @@
   document.getElementById('resetBtn').addEventListener('click', () => location.reload());
 
   let datiCalc = null;
-  const fmtEur = v => '€ ' + v.toLocaleString('it-IT', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmtEur = v => '€ ' + v.toLocaleString('it-IT', {useGrouping:'always', minimumFractionDigits:2, maximumFractionDigits:2});
   const fmtDate = iso => { const [y,m,d] = iso.split('-'); return d+'/'+m+'/'+y; };
 
   function calcola(){
@@ -355,8 +355,8 @@
     const righeTab = [];
     r.dettaglio.forEach(d => {
       const ds = LanotteInteressi.elencoTassi('moratori').find(t => (t.al || '9999-12-31') >= d.dal && t.dal <= d.al);
-      const bce = ds ? ds.saggio_bce + '%' : '—';
-      const riga = [fmtDate(d.dal)+' → '+fmtDate(d.al), d.giorni, bce, d.tasso+'%', d.norma, fmtEur(d.interesse)];
+      const bce = ds ? String(ds.saggio_bce).replace('.', ',') + '%' : '—';
+      const riga = [fmtDate(d.dal)+' → '+fmtDate(d.al), d.giorni, bce, String(d.tasso).replace('.', ',')+'%', d.norma, fmtEur(d.interesse)];
       righeTab.push(riga);
       tb.innerHTML += '<tr><td>'+riga[0]+'</td><td>'+riga[1]+'</td><td>'+riga[2]+'</td><td><strong>'+riga[3]+'</strong></td><td style="font-size:11px">'+riga[4]+'</td><td><strong>'+riga[5]+'</strong></td></tr>';
     });

@@ -483,7 +483,7 @@
 
   let datiCalcolo = null; // memorizzati per il PDF
 
-  function fmtEur(v){return '€ ' + v.toLocaleString('it-IT', {minimumFractionDigits:2, maximumFractionDigits:2});}
+  function fmtEur(v){return '€ ' + v.toLocaleString('it-IT', {useGrouping:'always', minimumFractionDigits:2, maximumFractionDigits:2});}
   // Variazione ISTAT a 1 decimale (metodo ufficiale); la quota applicata può averne di più (es. 75% di 3,4 = 2,55).
   function fmtPct(v){return v.toLocaleString('it-IT', {minimumFractionDigits: 1, maximumFractionDigits: 3}) + '%';}
   function fmtMese(yyyymm){

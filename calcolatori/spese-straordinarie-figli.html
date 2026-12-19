@@ -45,7 +45,7 @@
             <option value="medica_urgente" data-accordo="Di regola non richiede accordo preventivo se urgente e documentata.">Medica urgente / farmaci / pronto soccorso</option>
             <option value="medica_programmata" data-accordo="Spesa medica programmata: verificare accordo preventivo o prescrizione specialistica.">Medica programmata / specialistica</option>
             <option value="scolastica" data-accordo="Spesa scolastica: verificare se ordinaria o straordinaria nel provvedimento.">Scolastica / libri / iscrizione</option>
-            <option value="sportiva" data-accordo="Sport, corsi e attivita extrascolastiche richiedono spesso accordo preventivo.">Sportiva / corso / attività extrascolastica</option>
+            <option value="sportiva" data-accordo="Sport, corsi e attività extrascolastiche richiedono spesso accordo preventivo.">Sportiva / corso / attività extrascolastica</option>
             <option value="altro" data-accordo="Voce da verificare in base al provvedimento e ai protocolli locali.">Altro</option>
           </select>
         </div>
@@ -150,7 +150,7 @@
 <script src="../assets/js/lanotte-preview.js"></script>
 <script>
 function euro(value){
-  return new Intl.NumberFormat('it-IT', {style:'currency', currency:'EUR'}).format(Number(value) || 0);
+  return new Intl.NumberFormat('it-IT', {useGrouping:'always', style:'currency', currency:'EUR'}).format(Number(value) || 0);
 }
 function num(id){
   return parseFloat(String(document.getElementById(id).value || '0').replace(',', '.')) || 0;
