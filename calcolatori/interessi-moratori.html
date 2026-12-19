@@ -294,7 +294,7 @@
   try {
     await LanotteInteressi.load('moratori', '../assets/data/interessi-moratori.json');
     const meta = LanotteInteressi.meta('moratori');
-    const tassoOggi = LanotteInteressi.tassoIn(new Date().toISOString().slice(0,10), 'moratori');
+    const tassoOggi = LanotteInteressi.tassoIn(new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Rome'}), 'moratori');
     const cop = LanotteInteressi.copertura('moratori');
     const it = iso => iso.split('-').reverse().join('/');
     if (tassoOggi) {

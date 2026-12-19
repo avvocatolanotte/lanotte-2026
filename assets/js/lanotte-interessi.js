@@ -19,7 +19,8 @@
   async function load(tipo, url){
     // _v2 dal 17/10/2026: la copia _v1 poteva contenere il 10,15% «in vigore» dopo il 30/06/2026.
     // _v3 (1.0.150): tabelle chiuse al 31/12/2026 e legali al 5% fino al 15/12/1990. Ogni modifica ai dati cambia la chiave.
-    const cacheKey = 'lanotte_int_' + tipo + '_v3';
+    // _v4 (1.0.179): tasso legale 2027.
+    const cacheKey = 'lanotte_int_' + tipo + '_v4';
     try {
       const cached = JSON.parse(localStorage.getItem(cacheKey));
       if (cached && (Date.now() - cached.timestamp) < 7*24*60*60*1000) {

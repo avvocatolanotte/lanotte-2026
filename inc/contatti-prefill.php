@@ -7,10 +7,17 @@
 
 if (!defined('ABSPATH')) exit;
 
+/** Argomenti che il sito mette davvero nell'indirizzo (?argomento=): i soli che la statistica può ricevere. */
+function lanotte_argomenti_contatti() {
+    $calc = function_exists('lanotte_calcolatori_map') ? array_keys(lanotte_calcolatori_map()) : [];
+    return array_merge($calc, ['deposito-marchio', 'marchio-internazionale', 'marchi', 'locazioni']);
+}
+
 add_action('wp_footer', function() {
     if (!is_page('contatti')) return;
     ?>
 <script>
+window.LANOTTE_ARGOMENTI = <?php echo wp_json_encode(lanotte_argomenti_contatti()); ?>;
 (function () {
   var a = (new URLSearchParams(window.location.search).get('argomento') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   if (!a) return;

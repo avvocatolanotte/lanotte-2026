@@ -293,7 +293,7 @@
     await LanotteInteressi.load('legali', '../assets/data/interessi-legali.json');
     const meta = LanotteInteressi.meta('legali');
     const elenco = LanotteInteressi.elencoTassi('legali');
-    const tassoOggi = LanotteInteressi.tassoIn(new Date().toISOString().slice(0,10), 'legali');
+    const tassoOggi = LanotteInteressi.tassoIn(new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Rome'}), 'legali');
     const cop = LanotteInteressi.copertura('legali');
     if (tassoOggi) {
       status.className = 'data-status ok';

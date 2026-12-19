@@ -363,12 +363,13 @@
     var indet = el('cu-indet').checked;
     var comp = (document.querySelector('input[name="cu-comp"]:checked') || {}).value || 'tribunale';
     var rawVal = parseFloat(String(el('cu-valore').value).replace(',', '.'));
-    var valore = (isNaN(rawVal) || rawVal < 0) ? 0 : rawVal;
+    // «Indeterminabile»: il numero rimasto nel campo disabilitato non conta (dava € 43 all'esecuzione mobiliare).
+    var valore = (indet || isNaN(rawVal) || rawVal < 0) ? 0 : rawVal;
 
     // Il campo valore è disabilitato quando "indeterminabile" è selezionato.
     el('cu-valore').disabled = indet;
-    // Con un importo fisso il valore della causa non serve (lanotte-calcolo.js lo richiede negli altri casi).
-    el('cu-valore').dataset.facoltativo = tipo.fisso !== undefined ? '1' : '';
+    // Con un importo fisso il valore della causa non serve, salvo l'esecuzione mobiliare (€ 43 sotto € 2.500).
+    el('cu-valore').dataset.facoltativo = tipo.fisso !== undefined && tipoKey !== 'esec_mobiliare' ? '1' : '';
     el('cu-valore').style.opacity = indet ? '0.5' : '1';
 
     el('cu-titolo').textContent = tipo.titolo;

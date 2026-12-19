@@ -306,8 +306,14 @@ add_action('template_redirect', function() {
 
     $redirects = lanotte_blog_cleanup_redirects();
     if (!isset($redirects[$slug])) return;
+    // Solo l'indirizzo dell'articolo: un'etichetta, una categoria o un autore con lo stesso nome non si toccano.
+    if (preg_match('~/(tag|category|author|product|product-category)/~', $path)) return;
 
-    wp_safe_redirect(lanotte_blog_cleanup_target_url($redirects[$slug]), 301);
+    $arrivo = lanotte_blog_cleanup_target_url($redirects[$slug]);
+    if (untrailingslashit((string) parse_url($arrivo, PHP_URL_PATH)) === untrailingslashit($path)) return; // mai verso sé stesso
+    $query = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY);   // gclid e utm servono alle statistiche
+    if ($query !== '') $arrivo .= (strpos($arrivo, '?') === false ? '?' : '&') . $query;
+    wp_safe_redirect($arrivo, 301);
     exit;
 }, 0);
 

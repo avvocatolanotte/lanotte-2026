@@ -114,7 +114,8 @@
     if (id) params.form_id = String(id);
     // Da quale calcolatore o pagina di servizio arriva la richiesta: solo l'argomento dell'indirizzo, mai i dati del modulo.
     var argomento = new URLSearchParams(window.location.search).get('argomento') || '';
-    if (/^[a-z0-9-]{1,60}$/.test(argomento)) params.argomento = argomento;
+    // Elenco chiuso scritto dalla pagina Contatti: un indirizzo con altro testo (per esempio un nome) non si trasmette.
+    if ((window.LANOTTE_ARGOMENTI || []).indexOf(argomento) !== -1) params.argomento = argomento;
     track('contatto_modulo', params);
   });
 
