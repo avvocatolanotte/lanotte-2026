@@ -95,7 +95,7 @@
   // Archivio unico del sito (window.LANOTTE_FOI_URL, scritto dalla pagina); se non risponde o non è completo, il file del tema.
   async function leggiArchivio(url){
     // Dopo 6 secondi si passa al file del tema: il calcolatore non deve restare in attesa.
-    const res = await fetch(url, typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? {signal: AbortSignal.timeout(6000)} : undefined);
+    const res = await Promise.race([fetch(url), new Promise((_, no) => setTimeout(() => no(new Error('nessuna risposta in 6 secondi')), 6000))]);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
     if (!json || !json.indici || !Object.keys(json.indici).length || !json.indici_pubblicati || !Object.keys(json.indici_pubblicati).length) throw new Error('archivio ISTAT incompleto');
@@ -119,7 +119,6 @@
     const indici = Object.assign({}, json.indici);
     const flag = {};
     Object.keys(json.indici || {}).forEach(k => flag[k] = 'ufficiale');
-    ((json.meta && json.meta.mesi_manuali) || []).forEach(k => { if (flag[k]) flag[k] = 'manuale'; });   // scritto dallo Studio, in attesa dell'ISTAT
     const pubblicati = {};
     Object.entries(json.indici_pubblicati || {}).forEach(([k, v]) => {
       if (Array.isArray(v) && typeof v[0] === 'number') pubblicati[k] = { valore: v[0], base: String(v[1]) };

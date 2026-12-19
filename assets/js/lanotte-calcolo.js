@@ -29,7 +29,7 @@
   };
   // Campi senza i quali il risultato non ha senso: vuoti, fermano il calcolo (i campi facoltativi restano facoltativi).
   var OBBLIGATORI = ('cu-valore calc-ip calc-eta conc-eta imps-attivo imps-percentuale imps-quota in-grado in-eta od-data od-custom ' +
-    'pc-decorrenza pc-custom calc-data custom-giorni calc-valore mor-canone mor-mesi mo-a mo-b mo-figli pig-netto sf-importo ' +
+    'pc-decorrenza pc-custom calc-data custom-giorni calc-valore mor-canone mor-mesi mo-a mo-b mo-figli pig-netto pig-assegno sf-importo ' +
     'sf-custom-a uf-valore cmClassi cmPaesi dataDeposito').split(' ');
   // Inviti per i calcolatori che accanto al risultato non hanno un collegamento allo Studio.
   var INVITO = {
@@ -43,6 +43,8 @@
     'danni-preesistenti': 'La valutazione dipende dalla relazione medico-legale. Può chiedere allo Studio di esaminare la documentazione.',
     'aqp': 'Se la bolletta non corrisponde, può chiedere allo Studio di esaminare fatture, letture e reclami.'
   };
+  // Calcolatori con il pulsante «Calcola»: il risultato resta nascosto finché un calcolo non riesce.
+  var DA_CALCOLARE = ['interessi-legali', 'interessi-moratori', 'istat-locazione', 'mantenimento-istat', 'svalutazione'];
   var MASSIMO = 1e10;   // importi e quantità oltre i 10 miliardi: errore di battitura
 
   // Lo script arriva una volta per ogni calcolatore della pagina: ognuno prende il primo non ancora seguito.
@@ -56,13 +58,14 @@
 
   // Una sezione <details> chiusa ha ancora le misure dei suoi campi: va guardata a parte.
   function visibile(e) { return !!(e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('details:not([open])')); }
+  function ritira() { risultati().forEach(function (r) { r.style.display = 'none'; }); }
   function numero(x) { return Number(x).toLocaleString('it-IT', {useGrouping: 'always', maximumFractionDigits: 2}); }
   function risultati() { return Array.prototype.slice.call(radice.querySelectorAll(selettore)); }
 
   /** Perché il campo non va bene; stringa vuota se va bene. */
   function difetto(c) { return visibile(c) ? difettoValore(c) : ''; }
   function difettoValore(c) {
-    if (c.disabled || c.readOnly || /^manu/.test(c.id)) return '';   // manu…: pannello ISTAT a parte, non entra nel calcolo
+    if (c.disabled || c.readOnly || c.matches('[id^="manu"], .lp-mese, .lp-valore')) return '';   // pannello ISTAT del browser: non entra nel calcolo
     if (c.type !== 'number' && c.type !== 'date' && c.type !== 'month') return '';
     var v = c.validity;
     if (v && v.badInput) return c.type === 'number' ? 'Inserisca un numero.' : 'Inserisca una data valida.';
@@ -75,7 +78,7 @@
       if (max !== null && n > max) return 'Il valore massimo è ' + numero(max) + '.';
       if (Math.abs(n) > MASSIMO) return 'Valore fuori scala: controlli le cifre inserite.';
       var decimali = Math.max(2, (String(c.step).split('.')[1] || '').length);
-      if ((c.value.split('.')[1] || '').length > decimali) return 'Al massimo ' + decimali + ' cifre decimali.';
+      if (Number(n.toFixed(decimali)) !== n) return 'Al massimo ' + decimali + ' cifre decimali.';
       return '';
     }
     var anno = parseInt(c.value, 10);
@@ -89,12 +92,15 @@
    * iniziale: alcune formule leggono anche i campi nascosti, e un campo che non si vede non si può correggere.
    */
   function ripulisciNascosti() {
+    var tolti = false;
     campi().forEach(function (c) {
-      if (visibile(c) || c.value === '' || c.value === c.defaultValue || !difettoValore(c)) return;
+      if (visibile(c) || c.value === c.defaultValue || !difettoValore(c)) return;
       c.value = c.defaultValue;
       c.dispatchEvent(new Event('input', {bubbles: true}));
       c.dispatchEvent(new Event('change', {bubbles: true}));
+      tolti = true;
     });
+    return tolti;
   }
 
   /** Segna i campi non validi. tutti = anche quelli non ancora toccati (alla pressione di un pulsante). */
@@ -123,6 +129,8 @@
     });
     var sporco = !!radice.querySelector('.lanotte-campo-errore');
     risultati().forEach(function (r) { r.classList.toggle('lanotte-risultato-sospeso', sporco); });
+    // La scadenza non più valida non resta nei collegamenti al calendario; il calcolo successivo li riscrive.
+    if (primo && slug === 'scadenze') ['link-gcal', 'link-ics'].forEach(function (id) { var l = document.getElementById(id); if (l) l.setAttribute('href', '#'); });
     return primo;
   }
 
@@ -181,12 +189,13 @@
   }
   radice.addEventListener('input', suModifica);
   radice.addEventListener('change', suModifica);
-  radice.addEventListener('toggle', function () { ripulisciNascosti(); controlla(false); }, true);   // sezione aperta o chiusa
+  radice.addEventListener('toggle', function () { if (ripulisciNascosti()) agito = false; controlla(false); }, true);   // sezione aperta o chiusa
 
   // In cattura: prima dei gestori dei singoli calcolatori.
   radice.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button, #link-gcal, #link-ics');
     if (!b || !radice.contains(b)) return;
+    if (b.matches('#manuSave, .lp-save, .lp-rm') && DA_CALCOLARE.indexOf(slug) !== -1) { ritira(); return; }   // indice del browser cambiato: il calcolo va rifatto
     if (b.id === 'resetBtn' || /azzera|nuovo calcolo/i.test(b.textContent)) {
       if (attesa) clearTimeout(attesa);
       attesa = null; agito = false;
@@ -197,11 +206,11 @@
     var uscita = b.tagName === 'A' || /anteprima|stampa|pdf/i.test(b.textContent) && !b.closest('.lph-modal, .lpv-modal');
     if (!calcolo && !uscita) return;
     ripulisciNascosti();
+    // Un calcolo fermato, qui o dalla formula stessa, non lascia quello di prima: se riesce, il calcolatore lo rimostra.
+    if (calcolo && DA_CALCOLARE.indexOf(slug) !== -1) ritira();
     var primo = controlla(true);
     if (primo && slug !== 'aqp') {   // la verifica delle bollette ha già i suoi avvisi, campo per campo
       e.preventDefault(); e.stopImmediatePropagation();
-      // Un calcolo fermato non lascia quello di prima: si deve ripremere «Calcola».
-      if (calcolo && selettore === '#risultati') risultati().forEach(function (r) { r.style.display = 'none'; });
       primo.focus();
       return;
     }

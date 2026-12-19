@@ -307,7 +307,7 @@ add_action('template_redirect', function() {
     $redirects = lanotte_blog_cleanup_redirects();
     if (!isset($redirects[$slug])) return;
     // Solo l'indirizzo dell'articolo: un'etichetta, una categoria o un autore con lo stesso nome non si toccano.
-    if (preg_match('~/(tag|category|author|product|product-category)/~', $path)) return;
+    if (preg_match('~/(tag|category|author|product|product-category|aree|calcolatori|widget)/~', $path)) return;
 
     $arrivo = lanotte_blog_cleanup_target_url($redirects[$slug]);
     if (untrailingslashit((string) parse_url($arrivo, PHP_URL_PATH)) === untrailingslashit($path)) return; // mai verso sé stesso

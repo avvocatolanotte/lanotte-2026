@@ -21,7 +21,6 @@
 if (!defined('ABSPATH')) exit;
 
 const LANOTTE_FOI_OPZIONE   = 'lanotte_foi_mesi_nuovi';
-const LANOTTE_FOI_MANUALI   = 'lanotte_foi_mesi_manuali'; // scritti dal pannello: valgono finché l'ISTAT non risponde
 const LANOTTE_FOI_STATO     = 'lanotte_foi_stato';
 const LANOTTE_ISTAT_LOG     = 'lanotte_istat_log';
 const LANOTTE_FOI_HOOK      = 'lanotte_foi_controllo';
@@ -78,28 +77,35 @@ function lanotte_foi_unisci(array $file, $nuovi) {
     return $file;
 }
 
-/** Solo valori ufficiali: file del tema + mesi ricevuti dall'ISTAT. */
-function lanotte_foi_ufficiale() {
+/** Archivio completo letto da tutto il sito: solo valori ufficiali (file del tema + mesi ricevuti dall'ISTAT). */
+function lanotte_foi_archivio() {
     $file = lanotte_foi_file();
     return $file ? lanotte_foi_unisci($file, get_option(LANOTTE_FOI_OPZIONE)) : null;
 }
 
-/** Archivio completo letto da tutto il sito: ufficiali + mesi scritti a mano, che restano riconoscibili in meta. */
-function lanotte_foi_archivio() {
-    $a = lanotte_foi_ufficiale();
-    if (!$a) return null;
-    $fino = lanotte_foi_ultimo($a['indici_pubblicati']);
-    $a = lanotte_foi_unisci($a, get_option(LANOTTE_FOI_MANUALI));
-    $a['meta']['mesi_manuali'] = array_values(array_filter(array_keys($a['indici_pubblicati']), function ($m) use ($fino) { return $m > $fino; }));
-    return $a;
-}
-
-/** Salva e rilegge: «salvato» vale solo se il valore riletto è quello scritto. */
-function lanotte_foi_salva($opzione, array $mesi) {
-    ksort($mesi);
-    update_option($opzione, $mesi, false);
-    $riletto = get_option($opzione);
-    return is_array($riletto) && $riletto == $mesi;
+/**
+ * Lettura, confronto e scrittura dei mesi nuovi, uno alla volta (blocco di MySQL, si scioglie anche se la richiesta cade):
+ * i mesi si aggiungono e non si tolgono mai. True o motivo dell'errore; «salvato» vale solo dopo la rilettura.
+ */
+function lanotte_foi_aggiungi(array $ricevuti, $oggi) {
+    global $wpdb;
+    if ((string) $wpdb->get_var("SELECT GET_LOCK('lanotte_foi', 10)") !== '1') return 'un altro aggiornamento degli indici è in corso';
+    try {
+        wp_cache_delete(LANOTTE_FOI_OPZIONE, 'options');
+        wp_cache_delete('notoptions', 'options');
+        $nuovi = lanotte_foi_controlla($ricevuti, lanotte_foi_archivio()['indici_pubblicati'], $oggi);
+        if (is_string($nuovi) || !$nuovi) return is_string($nuovi) ? $nuovi : true;
+        $prima = get_option(LANOTTE_FOI_OPZIONE);
+        $mesi = $nuovi + (is_array($prima) ? $prima : []);
+        ksort($mesi);
+        update_option(LANOTTE_FOI_OPZIONE, $mesi, false);
+        wp_cache_delete(LANOTTE_FOI_OPZIONE, 'options');
+        if (get_option(LANOTTE_FOI_OPZIONE) !== $mesi) return 'indici ricevuti dall\'ISTAT ma non salvati nel database';
+    } finally {
+        $wpdb->query("SELECT RELEASE_LOCK('lanotte_foi')");
+    }
+    lanotte_foi_svuota_cache();
+    return true;
 }
 
 /* ============================================================
@@ -108,16 +114,18 @@ function lanotte_foi_salva($opzione, array $mesi) {
 
 /** Risposta SDMX-CSV → [«2026-10» => 105.4, …]; solo la serie richiesta. Stringa = motivo del rifiuto. */
 function lanotte_foi_leggi_csv($testo) {
-    $righe = preg_split('~\r\n|\n|\r~', trim((string) preg_replace('~^\xEF\xBB\xBF~', '', (string) $testo)));
-    $testa = str_getcsv((string) array_shift($righe), ',', '"', '');
+    $f = fopen('php://temp', 'r+');
+    fwrite($f, trim((string) preg_replace('~^\xEF\xBB\xBF~', '', (string) $testo)));
+    rewind($f);
+    $testa = fgetcsv($f, null, ',', '"', '') ?: [];
     $col = array_flip(array_filter($testa, 'is_string'));
     foreach (['FREQ', 'REF_AREA', 'DATA_TYPE', 'MEASURE', 'ECOICOP_2', 'TIME_PERIOD', 'OBS_VALUE'] as $c) {
         if (!isset($col[$c])) return 'colonna ' . $c . ' assente nella risposta ISTAT';
     }
     $mesi = [];
-    foreach ($righe as $riga) {
-        if (trim($riga) === '') continue;
-        $r = str_getcsv($riga, ',', '"', '');
+    while (($r = fgetcsv($f, null, ',', '"', '')) !== false) {
+        if ($r === [null]) continue;   // riga vuota
+        $riga = implode(',', $r);
         // Una risposta interrotta a metà («105» invece di «105.8») ha meno colonne dell'intestazione: si rifiuta tutta.
         if (count($r) !== count($testa)) return 'risposta ISTAT incompleta: ' . substr($riga, 0, 120);
         $chiave = implode('.', array_map(function ($c) use ($r, $col) { return $r[$col[$c]] ?? ''; }, ['FREQ', 'REF_AREA', 'DATA_TYPE', 'MEASURE', 'ECOICOP_2']));
@@ -200,17 +208,8 @@ function lanotte_istat_fetch_and_store($oggi = null) {
 
     $ricevuti = lanotte_foi_leggi_csv(wp_remote_retrieve_body($risposta));
     if (is_string($ricevuti)) return lanotte_foi_errore($ricevuti);
-    // Il confronto è con tutti i mesi ufficiali già in uso, letti adesso: i mesi si aggiungono, non si tolgono mai, anche
-    // se l'ISTAT risponde con una serie più corta o se due controlli si accavallano.
-    $nuovi = lanotte_foi_controlla($ricevuti, lanotte_foi_ufficiale()['indici_pubblicati'], $oggi);
-    if (is_string($nuovi)) return lanotte_foi_errore($nuovi);
-    if ($nuovi) {
-        $prima = get_option(LANOTTE_FOI_OPZIONE);
-        if (!lanotte_foi_salva(LANOTTE_FOI_OPZIONE, $nuovi + (is_array($prima) ? $prima : []))) {
-            return lanotte_foi_errore('indici ricevuti dall\'ISTAT ma non salvati nel database');
-        }
-        lanotte_foi_svuota_cache();
-    }
+    $esito = lanotte_foi_aggiungi($ricevuti, $oggi);
+    if ($esito !== true) return lanotte_foi_errore($esito);
     $ultimo = lanotte_foi_ultimo($ricevuti);
     update_option(LANOTTE_FOI_STATO, array_merge(lanotte_foi_stato(), ['ok' => gmdate('c'), 'errore' => '', 'ultimo_istat' => $ultimo]), false);
     lanotte_istat_log('OK: ' . count($ricevuti) . ' mesi dall\'ISTAT, ultimo ' . $ultimo . ' = ' . $ricevuti[$ultimo], 'ok');
@@ -243,10 +242,9 @@ function lanotte_foi_svuota_cache() {
  */
 function lanotte_foi_controllo($oggi = null) {
     $oggi = is_string($oggi) && $oggi !== '' ? $oggi : lanotte_foi_oggi();
-    // Si guarda l'ultimo mese ufficiale: un valore scritto a mano non ferma la ricerca di quello dell'ISTAT.
-    $ultimo_di = function ($a) { return $a ? lanotte_foi_ultimo($a['indici_pubblicati']) : '0000-00'; };
-    if ($ultimo_di(lanotte_foi_ufficiale()) < lanotte_foi_mese_atteso($oggi, LANOTTE_FOI_GIORNO_CERCA)) lanotte_istat_fetch_and_store($oggi);
-    $ultimo = $ultimo_di(lanotte_foi_archivio());
+    $ultimo = function () { $a = lanotte_foi_archivio(); return $a ? lanotte_foi_ultimo($a['indici_pubblicati']) : '0000-00'; };
+    if ($ultimo() < lanotte_foi_mese_atteso($oggi, LANOTTE_FOI_GIORNO_CERCA)) lanotte_istat_fetch_and_store($oggi);
+    $ultimo = $ultimo();
     $atteso = lanotte_foi_mese_atteso($oggi, LANOTTE_FOI_GIORNO_AVVISO);
     if ($ultimo >= $atteso) return;
 
@@ -258,7 +256,7 @@ function lanotte_foi_controllo($oggi = null) {
         'Sito dello Studio: indice ISTAT FOI di ' . $atteso . ' non aggiornato',
         "I calcolatori ISTAT del sito sono fermi a $ultimo; a oggi dovrebbe esserci $atteso.\n\n"
         . 'Ultimo errore: ' . (($stato['errore'] ?? '') ?: 'nessuno, l\'ISTAT non ha ancora il dato') . "\n\n"
-        . "Si può riprovare o inserire il valore da Strumenti → Indici ISTAT:\n" . admin_url('tools.php?page=lanotte-istat') . "\n"
+        . "Si può riprovare da Strumenti → Indici ISTAT:\n" . admin_url('tools.php?page=lanotte-istat') . "\n"
     );
     if ($inviata) update_option(LANOTTE_FOI_STATO, array_merge($stato, ['avviso_il' => $oggi]), false);
     lanotte_istat_log('Avviso «manca ' . $atteso . '»: ' . ($inviata ? 'email inviata' : 'email NON partita'), $inviata ? 'warn' : 'error');
@@ -327,33 +325,11 @@ add_action('admin_menu', function () {
     add_submenu_page('tools.php', 'Indici ISTAT FOI', 'Indici ISTAT', 'manage_options', 'lanotte-istat', 'lanotte_istat_admin_page');
 });
 
-/** Valore scritto a mano: passa dagli stessi controlli della risposta ISTAT. True o motivo del rifiuto. */
-function lanotte_foi_manuale($mese, $valore, $oggi = null) {
-    $uff = lanotte_foi_ufficiale();
-    if (!$uff) return 'file degli indici assente';
-    $valore = str_replace(',', '.', trim((string) $valore));
-    if (!preg_match('~^\d{4}-(0[1-9]|1[0-2])$~', (string) $mese) || !is_numeric($valore)) return 'mese o valore non validi';
-    $nuovi = get_option(LANOTTE_FOI_MANUALI);
-    $nuovi = is_array($nuovi) ? $nuovi : [];
-    $ultimo_uff = lanotte_foi_ultimo($uff['indici_pubblicati']);
-    if ($mese <= $ultimo_uff) return 'per ' . $mese . ' c\'è già il valore ufficiale dell\'ISTAT';
-    $nuovi = array_filter($nuovi, function ($m) use ($ultimo_uff) { return $m > $ultimo_uff; }, ARRAY_FILTER_USE_KEY);
-    $nuovi[$mese] = (float) $valore;
-    $prova = lanotte_foi_controlla($nuovi + [$ultimo_uff => (float) $uff['indici_pubblicati'][$ultimo_uff][0]], $uff['indici_pubblicati'], $oggi ?: lanotte_foi_oggi());
-    if (is_string($prova)) return $prova;
-    if (!lanotte_foi_salva(LANOTTE_FOI_MANUALI, $prova)) return 'il database non ha conservato il valore';
-    lanotte_foi_svuota_cache();
-    lanotte_istat_log('Valore scritto a mano: ' . $mese . ' = ' . $valore, 'info');
-    return true;
-}
-
 function lanotte_istat_admin_page() {
     if (!current_user_can('manage_options')) return;
     $esito = null;
     if (isset($_POST['lanotte_force_update']) && check_admin_referer('lanotte_istat')) {
         $esito = lanotte_istat_fetch_and_store() ?: (lanotte_foi_stato()['errore'] ?? 'errore');
-    } elseif (isset($_POST['lanotte_manual_value']) && check_admin_referer('lanotte_istat')) {
-        $esito = lanotte_foi_manuale(sanitize_text_field(wp_unslash($_POST['lanotte_manual_mese'] ?? '')), sanitize_text_field(wp_unslash($_POST['lanotte_manual_value_val'] ?? '')));
     }
     if ($esito !== null) {
         echo $esito === true
@@ -380,18 +356,11 @@ function lanotte_istat_admin_page() {
             <?php wp_nonce_field('lanotte_istat'); ?>
             <button type="submit" name="lanotte_force_update" class="button button-primary">Controlli adesso</button>
         </form>
-        <h2>Inserire un valore a mano</h2>
-        <p>Vale finché l'ISTAT non risponde: il sito continua a cercare il dato ufficiale, che lo sostituisce.</p>
-        <form method="post">
-            <?php wp_nonce_field('lanotte_istat'); ?>
-            <label>Mese <input type="month" name="lanotte_manual_mese" required></label>
-            <label>Valore pubblicato, base 2025=100 <input type="number" name="lanotte_manual_value_val" step="0.1" min="90" max="150" required></label>
-            <button type="submit" name="lanotte_manual_value" class="button">Salvi</button>
-        </form>
+        <p>I valori non si scrivono a mano: se l'ISTAT non risponde, si aggiorna <code>assets/data/istat-foi.json</code> nel tema con il valore del comunicato.</p>
         <h2>Ultimi 24 mesi</h2>
         <table class="widefat striped" style="max-width:420px"><thead><tr><th>Mese</th><th>Indice</th><th>Base</th></tr></thead><tbody>
         <?php foreach (array_slice($pub, 0, 24, true) as $m => $v): ?>
-            <tr><td><?php echo esc_html($m); ?></td><td><?php echo esc_html(str_replace('.', ',', (string) $v[0])); ?></td><td><?php echo esc_html($v[1]); ?>=100<?php echo in_array($m, $a['meta']['mesi_manuali'], true) ? ' · scritto a mano' : ''; ?></td></tr>
+            <tr><td><?php echo esc_html($m); ?></td><td><?php echo esc_html(str_replace('.', ',', (string) $v[0])); ?></td><td><?php echo esc_html($v[1]); ?>=100</td></tr>
         <?php endforeach; ?>
         </tbody></table>
         <h2>Registro</h2>
