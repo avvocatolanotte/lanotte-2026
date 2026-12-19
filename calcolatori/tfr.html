@@ -383,7 +383,9 @@ function apriAnteprimaReport(){
   });
   document.getElementById('tfr-annuale').addEventListener('change', () => { tfrDisegnaAnni(); calcolaTfr(); });
   calcolaTfr();
-  fetch('../assets/data/istat-foi.json').then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); }).then(j => {
+  const foi = url => fetch(url).then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); }).then(j => { if (!j || !j.indici_pubblicati || !j.meta) throw new Error('archivio ISTAT incompleto'); return j; });
+  const foiFile = '../assets/data/istat-foi.json';
+  (window.LANOTTE_FOI_URL ? foi(window.LANOTTE_FOI_URL).catch(() => foi(foiFile)) : foi(foiFile)).then(j => {
     TFR_DATI.pubblicati = j.indici_pubblicati; TFR_DATI.ultimo = j.meta && j.meta.ultimo_mese_disponibile;
     calcolaTfr();
   }).catch(() => { tfrMostra('tfr-note', 'Non è stato possibile caricare gli indici ISTAT: ricarichi la pagina.'); });

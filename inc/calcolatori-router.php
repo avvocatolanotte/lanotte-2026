@@ -181,6 +181,10 @@ function lanotte_render_calcolatore($slug) {
     }
     $html = lanotte_calcolatore_contatti_misurati($html, $slug);
     $html = lanotte_inline_calcolatore_theme_scripts($html);
+    // Archivio ISTAT unico (inc/istat-cron.php): file del tema più i mesi presi dall'ISTAT. Il file resta la riserva.
+    if (strpos($html, 'istat-foi.json') !== false) {
+        $html = '<script>window.LANOTTE_FOI_URL=' . wp_json_encode(rest_url('lanotte/v1/istat-foi')) . ';</script>' . $html;
+    }
 
     return '<div class="lanotte-calcolatore-embed" data-calcolatore="' . esc_attr($slug) . '">' . $html . '</div>';
 }

@@ -112,7 +112,7 @@ function lanotte_calcolatori_dati_vivi($oggi = null, $dati = null) {
     if ($oggi === null) $oggi = function_exists('wp_date') ? wp_date('Y-m-d', null, new DateTimeZone('Europe/Rome')) : gmdate('Y-m-d');
     if ($dati === null) {
         $dati = [
-            'istat'  => lanotte_dv_json('istat-foi.json'),
+            'istat'  => function_exists('lanotte_foi_archivio') ? lanotte_foi_archivio() : lanotte_dv_json('istat-foi.json'),
             'mora'   => lanotte_dv_json('interessi-moratori.json'),
             'legali' => lanotte_dv_json('interessi-legali.json'),
         ];

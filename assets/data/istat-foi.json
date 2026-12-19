@@ -5,12 +5,13 @@
   "fonte_url": "https://www.istat.it/notizia/indice-dei-prezzi-per-le-rivalutazioni-monetarie/",
   "fonte_tabella": "Camera di Commercio di Modena - dati ISTAT FOI senza tabacchi",
   "fonte_tabella_url": "https://www.mo.camcom.it/informazione-economica/indice-istat-foi/variazione-degli-indici-istat-nazionali-dei-prezzi-al-consumo-per-le-famiglie-di-operai-e-impiegati-senza-tabacchi",
-  "ultimo_aggiornamento_manuale": "2026-10-17",
-  "ultimo_mese_disponibile": "2026-09",
+  "ultimo_aggiornamento_manuale": "2026-12-19",
+  "ultimo_mese_disponibile": "2026-11",
   "aggiornamento_2026_09": "Settembre 2026 = 104,3 (base 2025=100), pubblicato dall'ISTAT il 16/10/2026: tabella della Camera di Commercio di Genova su dati ISTAT, letta il 17/10/2026; gennaio-agosto 2026 della stessa tabella coincidono con i valori già presenti.",
   "base": "valori pubblicati nella loro base; 'indici' in base 2015=100",
   "nota_importante": "Valori come pubblicati dall'ISTAT in 'indici_pubblicati': base 1995=100 fino al 2010, base 2010=100 dal 2011 al 2015, base 2015=100 dal 2016 al 2025, base 2025=100 dal 2026. Raccordi: 1,373 (1995→2010), 1,071 (2010→2015), 1,214 (2015→2025), come in ISTAT Rivaluta. Fonte dei valori: tabella della Camera di Commercio di Modena (dati ISTAT FOI senza tabacchi), letta il 10/10/2026. Verificare sempre il dato su ISTAT Rivaluta prima dell'uso in atti.",
-  "primo_mese_disponibile": "1998-01"
+  "primo_mese_disponibile": "1998-01",
+  "aggiornamento_2026_11": "Ottobre 2026 = 105,4 e novembre 2026 = 105,1 (base 2025=100): comunicati ISTAT «Prezzi al consumo» di ottobre e novembre 2026, prospetto 1, e serie ISTAT IT1,169_748_DF_DCSP_FOI1B2025_1 chiave M.IT.101.4.00ST, letti il 19/12/2026; gennaio-settembre 2026 della stessa serie coincidono con i valori già presenti."
  },
  "raccordi": {
   "metodo": "Come ISTAT Rivaluta (verificato l'11/10/2026 su 31 coppie di mesi tra il 1998 e il 2026, tutte coincidenti): rapporto degli indici come pubblicati ('indici_pubblicati'), arrotondato a 8 decimali, moltiplicato per i raccordi tra basi contigue; coefficiente di rivalutazione arrotondato a 3 decimali, variazione percentuale a 1 decimale. Il modulo lanotte-istat.js fa il calcolo in aritmetica intera. 'indici' riporta ogni mese in base 2015=100 con gli stessi raccordi (8 decimali) e serve solo alla visualizzazione e alla compatibilità.",
@@ -366,7 +367,9 @@
   "2026-06": 124.7992,
   "2026-07": 125.1634,
   "2026-08": 125.8918,
-  "2026-09": 126.6202
+  "2026-09": 126.6202,
+  "2026-10": 127.9556,
+  "2026-11": 127.5914
  },
  "indici_da_verificare": {},
  "indici_base_2025": {
@@ -378,7 +381,9 @@
   "2026-06": 102.8,
   "2026-07": 103.1,
   "2026-08": 103.7,
-  "2026-09": 104.3
+  "2026-09": 104.3,
+  "2026-10": 105.4,
+  "2026-11": 105.1
  },
  "indici_pubblicati": {
   "1998-01": [
@@ -1759,6 +1764,14 @@
   ],
   "2026-09": [
    104.3,
+   "2025"
+  ],
+  "2026-10": [
+   105.4,
+   "2025"
+  ],
+  "2026-11": [
+   105.1,
    "2025"
   ]
  }

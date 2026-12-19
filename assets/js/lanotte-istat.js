@@ -21,9 +21,7 @@
 (function(global){
   'use strict';
 
-  const CACHE_KEY    = 'lanotte_istat_cache_v2';
   const OVERRIDE_KEY = 'lanotte_istat_override_v1';
-  const CACHE_TTL    = 24 * 60 * 60 * 1000; // 24h
   let DATA = null;
 
   // Dal gennaio 2026 l'ISTAT pubblica il FOI in base 2025=100: il valore inserito a mano
@@ -94,44 +92,25 @@
     localStorage.setItem(OVERRIDE_KEY, JSON.stringify(map));
   }
 
-  function isCacheValid(c){
-    return c && c.timestamp && c.data && (Date.now() - c.timestamp) < CACHE_TTL;
+  // Archivio unico del sito (window.LANOTTE_FOI_URL, scritto dalla pagina); se non risponde o non è completo, il file del tema.
+  async function leggiArchivio(url){
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    if (!json || !json.indici || !json.indici_pubblicati || !Object.keys(json.indici_pubblicati).length) throw new Error('archivio ISTAT incompleto');
+    return json;
   }
-
-  async function tryFetchISTAT(){
-    try {
-      const url = 'https://esploradati.istat.it/SDMXWS/rest/data/IT1,165_271_DF_DCSP_FOI1B2015_5,1.0/.IFOI.0./';
-      const res = await fetch(url, {
-        headers: {'Accept': 'application/vnd.sdmx.data+json;version=1.0.0'},
-        signal: AbortSignal.timeout(4000),
-        mode: 'cors'
-      });
-      if (!res.ok) return null;
-      const json = await res.json();
-      const series = json?.dataSets?.[0]?.series;
-      const timeValues = json?.structure?.dimensions?.observation?.[0]?.values;
-      if (!series || !timeValues) return null;
-
-      const indici = {};
-      Object.values(series).forEach(s => {
-        Object.entries(s.observations || {}).forEach(([timeIdx, obs]) => {
-          const time = timeValues[parseInt(timeIdx)]?.id;
-          const val = obs[0];
-          if (time && val !== null) indici[time] = val;
-        });
-      });
-      if (Object.keys(indici).length === 0) return null;
-      return { indici, fetchedAt: new Date().toISOString() };
-    } catch(e) {
-      console.warn('[ISTAT] API live non raggiungibile (probabile CORS):', e.message);
-      return null;
+  async function scarica(fallbackUrl){
+    const file = fallbackUrl || '/assets/data/istat-foi.json';
+    if (global.LANOTTE_FOI_URL) {
+      try { return await leggiArchivio(global.LANOTTE_FOI_URL); }
+      catch(e) { console.warn('[ISTAT] archivio del sito non disponibile, uso il file del tema:', e.message); }
     }
+    return leggiArchivio(file);
   }
 
   async function load(fallbackUrl){
-    const res = await fetch(fallbackUrl || '/assets/data/istat-foi.json');
-    if (!res.ok) throw new Error('Impossibile caricare JSON ISTAT');
-    const json = await res.json();
+    const json = await scarica(fallbackUrl);
 
     // Combina: ufficiali + da verificare + override manuale.
     // Non facciamo fetch live da browser: le API ISTAT possono essere lente,
@@ -279,7 +258,7 @@
   }
 
   global.LanotteISTAT = {
-    load, indice, flagDi, ultimoMese, ultimoMeseUfficiale,
+    load, scarica, indice, flagDi, ultimoMese, ultimoMeseUfficiale,
     variazione12mesi, variazione, aumento75, coefficiente, rivaluta, testoIndice,
     mesiDisponibili, meta, isLive, liveFetchedAt,
     aggiungiManuale, rimuoviManuale, listaManuali
