@@ -14,7 +14,7 @@ function lanotte_area_primo_colloquio($slug) {
     $aree = [
         'lavoro' => [
             'termini' => [
-                'Licenziamento' => 'va impugnato per iscritto entro 60 giorni da quando si riceve la comunicazione; entro 180 giorni dall’invio di quella lettera (non dalla scadenza dei 60) occorre depositare il ricorso o comunicare al datore la richiesta di conciliazione o arbitrato (art. 6 L. 604/1966).',
+                'Licenziamento' => 'va impugnato per iscritto entro 60 giorni da quando si riceve la comunicazione; entro 180 giorni dall’invio dell’impugnazione scritta (non dalla scadenza dei 60) occorre depositare il ricorso o comunicare al datore la richiesta di conciliazione o arbitrato (art. 6 L. 604/1966).',
                 'Contestazione disciplinare' => 'le sanzioni più gravi del rimprovero verbale non possono essere applicate prima di 5 giorni dalla contestazione scritta: è il tempo per preparare le difese (art. 7 L. 300/1970). I contratti collettivi possono prevedere termini diversi.',
                 'Differenze retributive e TFR' => 'si prescrivono in 5 anni (art. 2948 c.c.); nel lavoro privato, per i crediti non ancora prescritti al 18 luglio 2012, il termine decorre dalla fine del rapporto (Cass. civ., sez. lav., ord. 13 marzo 2024, n. 6773).',
             ],

@@ -208,7 +208,7 @@
       return;
     }
     var calcolo = b.id === 'calcBtn' || /^\s*calcola/.test(b.getAttribute('onclick') || '');
-    var uscita = b.tagName === 'A' || /anteprima|stampa|pdf|copia?i? il testo/i.test(b.textContent) && !b.closest('.lph-modal, .lpv-modal');
+    var uscita = b.tagName === 'A' || b.id === 'copyBtn' || /anteprima|stampa|pdf/i.test(b.textContent) && !b.closest('.lph-modal, .lpv-modal');
     if (!calcolo && !uscita) return;
     ripulisciNascosti();
     // Un calcolo fermato, qui o dalla formula stessa, non lascia quello di prima: se riesce, il calcolatore lo rimostra.
