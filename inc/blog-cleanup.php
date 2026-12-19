@@ -37,6 +37,16 @@ function lanotte_blog_cleanup_redirects() {
             'target'    => 'nuovi-modelli-deposito-domande-brevetto',
             'reason'    => 'Vecchio slug numerico.',
         ],
+        'fondo-speciale-condominiale-2026' => [
+            'target_id' => 7754,
+            'target'    => 'lavori-straordinari-in-condominio-obbligatorio-costituire-il-fondo-speciale',
+            'reason'    => 'Indirizzo mai esistito ma collegato: l\'articolo ha tenuto lo slug originario (404 rilevato il 19/12/2026).',
+        ],
+        'imposta-successione-2026-aliquote-franchigie-esempi' => [
+            'target_id' => 8455,
+            'target'    => 'imposta-di-successione-2026-aliquote-franchigie-esempi',
+            'reason'    => 'Indirizzo senza «di» (404 rilevato il 19/12/2026).',
+        ],
     ];
 }
 
