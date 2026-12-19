@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) exit;
 /** Argomenti che il sito mette davvero nell'indirizzo (?argomento=): i soli che la statistica può ricevere. */
 function lanotte_argomenti_contatti() {
     $calc = function_exists('lanotte_calcolatori_map') ? array_keys(lanotte_calcolatori_map()) : [];
-    return array_merge($calc, ['deposito-marchio', 'marchio-internazionale', 'marchi', 'locazioni']);
+    return array_merge($calc, ['deposito-marchio', 'marchio-internazionale', 'marchi', 'locazioni', 'lavoro', 'condominio', 'infortunistica-malasanita', 'diritto-civile']);
 }
 
 add_action('wp_footer', function() {
