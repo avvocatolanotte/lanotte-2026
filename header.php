@@ -375,7 +375,7 @@ html,body{overflow-x:clip}
     var closeTimer=null, activePanel=null;
     function closeAll(){menus.forEach(function(m){m.trigger.setAttribute('aria-expanded','false');m.panel.style.display='none';m.panel.classList.remove('is-open');});activePanel=null;}
     function openOnly(panel){if(closeTimer){clearTimeout(closeTimer);closeTimer=null;}menus.forEach(function(m){m.trigger.setAttribute('aria-expanded',m.panel===panel?'true':'false');if(m.panel===panel){m.panel.style.display='block';m.panel.classList.add('is-open');}else{m.panel.style.display='none';m.panel.classList.remove('is-open');}});activePanel=panel;}
-    function scheduleClose(panel){if(closeTimer)clearTimeout(closeTimer);closeTimer=setTimeout(function(){menus.forEach(function(m){if(m.panel===panel)m.trigger.setAttribute('aria-expanded','false');});panel.style.display='none';panel.classList.remove('is-open');if(activePanel===panel)activePanel=null;},220);}
+    function scheduleClose(panel){if(closeTimer)clearTimeout(closeTimer);closeTimer=setTimeout(function(){if(panel.contains(document.activeElement))return;menus.forEach(function(m){if(m.panel===panel)m.trigger.setAttribute('aria-expanded','false');});panel.style.display='none';panel.classList.remove('is-open');if(activePanel===panel)activePanel=null;},220);}
     menus.forEach(function(m){
       m.trigger.addEventListener('mouseenter',function(){openOnly(m.panel);});
       m.trigger.addEventListener('mouseleave',function(){scheduleClose(m.panel);});
@@ -389,7 +389,7 @@ html,body{overflow-x:clip}
     document.addEventListener('click',function(e){if(!activePanel)return;if(e.target.closest('.nav-mega-panel,.nav-mega-panel-calc,.nav-mega-trigger,.nav-mega-trigger-calc'))return;closeAll();});
     document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;menus.forEach(function(m){if(m.panel.contains(document.activeElement))m.trigger.focus();});closeAll();});
     /* Tendina «Studio»: Esc riporta alla voce e la chiude finché il focus non ne esce. */
-    document.querySelectorAll('.nav-dd').forEach(function(d){d.addEventListener('keydown',function(e){if(e.key!=='Escape')return;d.classList.add('is-chiusa');d.querySelector('.nav-dd-trigger').focus();});d.addEventListener('focusout',function(e){if(!d.contains(e.relatedTarget))d.classList.remove('is-chiusa');});d.addEventListener('mouseleave',function(){d.classList.remove('is-chiusa');});});
+    document.querySelectorAll('.nav-dd').forEach(function(d){document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var dentro=d.contains(document.activeElement);if(!dentro&&!d.matches(':hover'))return;d.classList.add('is-chiusa');if(dentro)d.querySelector('.nav-dd-trigger').focus();});d.addEventListener('focusout',function(e){if(!d.contains(e.relatedTarget))d.classList.remove('is-chiusa');});d.addEventListener('mouseleave',function(){d.classList.remove('is-chiusa');});});
   })();
 
   /* MOBILE DRAWER */
