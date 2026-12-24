@@ -42,7 +42,7 @@ function lanotte_seo_map() {
         ],
         'onorari' => [
             't' => 'Onorari e Servizi Online · Avvocato a Barletta | ' . $brand,
-            'd' => 'Trasparenza sui compensi: preventivo scritto ex art. 13 L. 247/2012. Consulenze e servizi legali online dello Studio a Barletta e Trani.',
+            'd' => 'Trasparenza sui compensi: preventivo scritto ex art. 11 D.Lgs. 216/2026. Consulenze e servizi legali online dello Studio a Barletta e Trani.',
         ],
         'contatti' => [
             't' => 'Contatti · Studio Legale a Barletta | ' . $brand,
@@ -133,8 +133,8 @@ function lanotte_seo_map() {
             'd' => 'Avvocato del lavoro a Barletta: licenziamenti, differenze retributive, demansionamento. Tutela di lavoratori e aziende. Preventivo scritto.',
         ],
         'tributario' => [
-            't' => 'Avvocato Tributarista a Barletta e Trani | ' . $brand,
-            'd' => 'Avvocato tributarista a Barletta: cartelle, accertamenti, ricorsi e riscossione. Difesa innanzi alla Corte di Giustizia Tributaria.',
+            't' => 'Avvocato per cartelle e accertamenti a Barletta | ' . $brand,
+            'd' => 'Consulenza tributaria a Barletta: pareri, interpelli e ricorsi contro cartelle e avvisi di accertamento. Primo colloquio € 150 oltre IVA e CPA.',
         ],
         'proprieta-intellettuale' => [
             't' => 'Avvocato Marchi e Brevetti UIBM/EUIPO | ' . $brand,

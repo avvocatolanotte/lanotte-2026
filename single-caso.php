@@ -44,7 +44,7 @@ $area_name = ($aree && !is_wp_error($aree)) ? $aree[0]->name : '';
   <div class="container ctastrip-inner">
     <div>
       <h3>Ha una situazione simile?</h3>
-      <p>Ogni caso reale è diverso. Ci descriva il Suo: Le diremo se e come possiamo assisterLa, con preventivo scritto (art. 13 L. 247/2012).</p>
+      <p>Ogni caso reale è diverso. Ci descriva il Suo: Le diremo se e come possiamo assisterLa, con preventivo scritto (art. 11 D.Lgs. 216/2026).</p>
     </div>
     <div class="ctastrip-actions">
       <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="btn btn-gold">Scriva allo Studio</a>

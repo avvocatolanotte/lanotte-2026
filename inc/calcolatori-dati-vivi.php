@@ -201,7 +201,7 @@ function lanotte_dv_testo($modello, array $valori) {
 
 /**
  * Titoli e descrizioni per Google con il dato aggiornato, e riquadro in pagina. Solo dove il dato aiuta chi cerca:
- * il mese dell'ultimo indice, la variazione annua, il tasso in vigore. Testi informativi (art. 10 L. 247/2012).
+ * il mese dell'ultimo indice, la variazione annua, il tasso in vigore. Testi informativi (art. 10 D.Lgs. 216/2026).
  */
 function lanotte_calcolatori_seo_vivo() {
     return [

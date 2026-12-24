@@ -209,7 +209,7 @@ function lanotte_register_servizio_cpt() {
             'not_found'          => 'Nessun servizio trovato.',
             'not_found_in_trash' => 'Nessun servizio nel cestino.',
         ],
-        'description'        => 'Catalogo dei servizi online a richiesta preventivo (ex art. 13 L. 247/2012).',
+        'description'        => 'Catalogo dei servizi online a richiesta preventivo (ex art. 11 D.Lgs. 216/2026).',
         'public'             => true,
         'publicly_queryable' => false,
         'show_ui'            => true,

@@ -42,6 +42,10 @@ function lanotte_render_section_hero() {
         <div>
           <div class="hero-eyebrow"><?php echo esc_html($hero_eyebrow); ?></div>
           <h1><?php echo wp_kses_post($hero_title); ?></h1>
+          <div class="hero-cta hero-cta-rapida">
+            <a href="tel:<?php echo esc_attr(lanotte_phone(true)); ?>" class="btn btn-gold" data-lanotte-cta="call" data-lanotte-cta-location="home-hero" aria-label="Chiami lo Studio Legale LANOTTE">Telefoni ora</a>
+            <a href="<?php echo esc_url(lanotte_whatsapp_url()); ?>" class="btn btn-ghost" target="_blank" rel="noopener" data-lanotte-cta="whatsapp" data-lanotte-cta-location="home-hero" aria-label="Scriva allo Studio su WhatsApp">WhatsApp</a>
+          </div>
           <p class="lead"><?php echo wp_kses_post($hero_lead); ?></p>
           <div class="hero-cta">
             <a href="<?php echo esc_url($cf_url); ?>" class="btn btn-primary">Prenoti una consulenza</a>
@@ -180,7 +184,7 @@ function lanotte_render_section_trustbar() {
     $trust_items = function_exists('get_field') ? get_field('trustbar', 'option') : null;
     if (!$trust_items) $trust_items = [
         ['titolo' => 'Iscritti Ordine Avvocati Trani', 'sottotitolo' => 'Codice deontologico forense', 'icona' => '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>'],
-        ['titolo' => 'Preventivo scritto', 'sottotitolo' => 'L. 247/2012 · No quota lite', 'icona' => '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>'],
+        ['titolo' => 'Preventivo scritto', 'sottotitolo' => 'D.Lgs. 216/2026 · No quota lite', 'icona' => '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>'],
         ['titolo' => 'Segreto professionale', 'sottotitolo' => 'Comunicazioni cifrate e tracciate', 'icona' => '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4M5 9v8a2 2 0 002 2h10a2 2 0 002-2V9"/></svg>'],
         ['titolo' => 'Penale d\'urgenza', 'sottotitolo' => 'Arresti, fermi, perquisizioni', 'icona' => '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'],
     ];

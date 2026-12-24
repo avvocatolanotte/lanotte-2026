@@ -203,7 +203,7 @@ $phone_urgenza     = lanotte_cellulare();
     <div class="faq">
       <div class="faq-item">
         <div class="faq-q">Quanto costa l'intervento d'urgenza?</div>
-        <div class="faq-a">Il primo contatto telefonico serve a inquadrare la situazione e a valutare l'urgenza. Se si conferisce mandato, viene consegnato un <strong>preventivo scritto</strong> sin dal primo incontro, ai sensi dell'art. 13, comma 5, L. 247/2012, con indicazione di onorari, spese e oneri tributari secondo i parametri del DM 55/2014.</div>
+        <div class="faq-a">Il primo contatto telefonico serve a inquadrare la situazione e a valutare l'urgenza. Se si conferisce mandato, viene consegnato un <strong>preventivo scritto</strong> sin dal primo incontro, ai sensi dell'art. 11, comma 4, D.Lgs. 216/2026, con indicazione di onorari, spese e oneri tributari secondo i parametri del DM 55/2014.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q">Posso cambiare il difensore d'ufficio già assegnato?</div>

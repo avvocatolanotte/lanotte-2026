@@ -406,7 +406,7 @@ function lanotte_seed_aree_data() {
             'faq' => [
                 ['q' => 'Mi è stato notificato un avviso di garanzia: cosa devo fare?', 'a' => 'L\'informazione di garanzia comunica che si procede nei Suoi confronti per un reato e contiene l\'invito a nominare un difensore di fiducia (art. 369 c.p.p.). Conviene farlo prima degli atti a cui il difensore ha diritto di assistere.'],
                 ['q' => 'Posso scegliere il rito abbreviato anche se sono innocente?', 'a' => 'Sì. In caso di condanna la pena è diminuita di un terzo per i delitti e della metà per le contravvenzioni, con un ulteriore sesto se la sentenza non viene impugnata (art. 442 c.p.p.). La scelta va valutata caso per caso con il difensore.'],
-                ['q' => 'Quanto costa una difesa penale?', 'a' => 'Forniamo preventivo scritto sin dal primo incontro, conforme all\'art. 13 L. 247/2012, sulla base dei parametri DM 55/2014.'],
+                ['q' => 'Quanto costa una difesa penale?', 'a' => 'Forniamo preventivo scritto sin dal primo incontro, conforme all\'art. 11 D.Lgs. 216/2026, sulla base dei parametri DM 55/2014.'],
             ],
         ],
         [
@@ -482,13 +482,14 @@ function lanotte_seed_aree_data() {
         ],
         [
             'slug' => 'tributario', 'title' => 'Diritto Tributario',
-            'tagline' => 'Accertamenti, contenzioso fiscale, rateizzazioni, definizioni agevolate.',
-            'lead' => 'L\'area fiscale è guidata dal Dott. Ruggiero LANOTTE. Lo Studio assiste persone fisiche e imprese davanti all\'Agenzia delle Entrate e alle Corti di Giustizia Tributaria.',
+            'tagline' => 'Consulenza preventiva, pareri, interpelli e difesa contro accertamenti e cartelle.',
+            // lead, sezioni e faq: prevale inc/aree-content-live.php; qui solo la riserva breve.
+            'lead' => 'Lo Studio assiste persone, professionisti, imprese e associazioni prima della lite e davanti alle Corti di Giustizia Tributaria.',
             'sezioni' => [
-                ['h' => 'Servizi tributari', 'body' => '<ul><li>Avvisi di accertamento</li><li>Cartelle esattoriali, rateizzazione, definizione agevolata</li><li>Contenzioso davanti alla Corte di Giustizia Tributaria</li><li>Reati tributari</li><li>Strumenti deflativi</li></ul>'],
+                ['h' => 'Servizi tributari', 'body' => '<ul><li>Consulenza preventiva</li><li>Interpello all\'Agenzia delle Entrate</li><li>Pareri scritti</li><li>Difesa contro accertamenti e cartelle</li></ul>'],
             ],
             'faq' => [
-                ['q' => 'Cosa fare se ricevo un accertamento?', 'a' => 'Il ricorso va proposto entro 60 giorni dalla notificazione dell\'atto (art. 21 d.lgs. 546/1992). L\'istanza di accertamento con adesione, quando ammessa, sospende il termine per 90 giorni (art. 6 d.lgs. 218/1997), o per 30 giorni nei casi dell\'art. 6, comma 2-bis. Conviene esaminare subito l\'atto.'],
+                ['q' => 'Ho ricevuto un avviso di accertamento: quanto tempo ho?', 'a' => 'Di regola il ricorso va proposto entro 60 giorni dalla notifica (art. 21 D.Lgs. 546/1992; dal 1° gennaio 2027, art. 67 D.Lgs. 175/2024). La domanda di accertamento con adesione, quando è ammessa, va presentata prima del ricorso ed entro lo stesso termine, che resta sospeso per 90 giorni. Se però l\'avviso è stato preceduto dallo schema di atto, la domanda va presentata entro 15 giorni dalla notifica, la sospensione è di soli 30 giorni e chi ha già avviato l\'adesione prima della notifica non può chiederla di nuovo. Nel dubbio si considera la scadenza più vicina.'],
             ],
         ],
         [

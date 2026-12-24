@@ -11,7 +11,7 @@ get_header();
 <section style="background:linear-gradient(135deg,rgba(14,26,51,.92) 0%,rgba(14,26,51,.7) 100%),url('<?php echo esc_url(LANOTTE_THEME_URI . '/assets/img/trani/tribunale-facciata.jpg'); ?>');background-size:cover;background-position:center;color:#fff;padding:90px 0 70px">
   <div class="container" style="position:relative;z-index:2">
     <nav style="font-size:13px;color:#cbd5e1;margin-bottom:18px"><a href="<?php echo esc_url(home_url('/')); ?>" style="color:#cbd5e1">Home</a> <span style="opacity:.5">›</span> <span style="color:#b89968">Onorari e Servizi</span></nav>
-    <span style="display:inline-block;padding:6px 14px;background:rgba(184,153,104,.18);border:1px solid rgba(184,153,104,.4);border-radius:2px;font-size:11px;letter-spacing:.14em;color:#d4b87f;font-weight:600;text-transform:uppercase;margin-bottom:18px">Trasparenza · Preventivo scritto · art. 13 L. 247/2012</span>
+    <span style="display:inline-block;padding:6px 14px;background:rgba(184,153,104,.18);border:1px solid rgba(184,153,104,.4);border-radius:2px;font-size:11px;letter-spacing:.14em;color:#d4b87f;font-weight:600;text-transform:uppercase;margin-bottom:18px">Trasparenza · Preventivo scritto · art. 11 D.Lgs. 216/2026</span>
     <h1 style="font-family:var(--serif);font-size:48px;font-weight:600;line-height:1.1;margin:0 0 18px;color:#fff">Onorari trasparenti<br><em style="font-style:italic;color:#d4b87f">e catalogo servizi online</em></h1>
     <p style="font-size:17px;color:#cbd5e1;max-width:780px;margin:0;line-height:1.6">Lo Studio applica gli onorari secondo i parametri <strong style="color:#fff">DM 55/2014</strong> e consegna un <strong style="color:#fff">preventivo scritto sin dal primo incontro</strong>. Non applichiamo patti di quota lite (art. 25 c.d.f.).</p>
     <div style="display:flex;gap:14px;margin-top:28px;flex-wrap:wrap">
@@ -33,7 +33,7 @@ get_header();
       <span style="font-size:28px;line-height:1;flex-shrink:0">💶</span>
       <div>
         <strong style="color:var(--navy);font-size:16.5px">Costo del primo colloquio</strong>
-        <p style="margin:7px 0 0;font-size:15px;color:#475569;line-height:1.65">Non sono previste consulenze gratuite. La consulenza in studio, <strong>primo incontro incluso</strong>, ha un <strong>costo fisso di € 150</strong> (oltre IVA e CPA); la <strong>videoconsulenza</strong> acquistabile online costa <strong>€ 100, IVA inclusa</strong>. In quella sede riceverà un parere strutturato e, per l'eventuale incarico, il <strong>preventivo scritto</strong> (art. 13 L. 247/2012).</p>
+        <p style="margin:7px 0 0;font-size:15px;color:#475569;line-height:1.65">Non sono previste consulenze gratuite. La consulenza in studio, <strong>primo incontro incluso</strong>, ha un <strong>costo fisso di € 150</strong> (oltre IVA e CPA); la <strong>videoconsulenza</strong> acquistabile online costa <strong>€ 100, IVA inclusa</strong>. In quella sede riceverà un parere strutturato e, per l'eventuale incarico, il <strong>preventivo scritto</strong> (art. 11 D.Lgs. 216/2026).</p>
       </div>
     </div>
     <div class="tariff-grid">
@@ -42,7 +42,7 @@ get_header();
         <div class="price" style="font-size:24px">€ 150</div>
         <div class="price-note">Primo colloquio · oltre IVA e CPA</div>
         <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px">Colloquio in presenza presso la sede di Barletta. Ideale per pratiche complesse e per la consegna documenti.</p>
-        <ul><li>Analisi del caso e documentale</li><li>Parere verbale strutturato</li><li>Preventivo scritto ex art. 13 L. 247/2012</li></ul>
+        <ul><li>Analisi del caso e documentale</li><li>Parere verbale strutturato</li><li>Preventivo scritto ex art. 11 D.Lgs. 216/2026</li></ul>
         <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="btn btn-outline">Prenoti un appuntamento</a>
       </div>
       <div class="tariff featured">
@@ -50,16 +50,16 @@ get_header();
         <div class="price" style="font-size:24px">€ 100</div>
         <div class="price-note">Primo colloquio · IVA inclusa</div>
         <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px">Colloquio in videocall (Google Meet, Zoom o Teams). Ottima per chi vive fuori provincia.</p>
-        <ul><li>Analisi del caso a distanza</li><li>Documenti via email o cloud sicuro</li><li>Preventivo scritto ex art. 13 L. 247/2012</li></ul>
+        <ul><li>Analisi del caso a distanza</li><li>Documenti via email o cloud sicuro</li><li>Preventivo scritto ex art. 11 D.Lgs. 216/2026</li></ul>
         <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="btn btn-primary">Prenoti la videoconsulenza</a>
       </div>
       <div class="tariff">
         <h3>Parere scritto</h3>
-        <div class="price" style="font-size:24px">Su preventivo</div>
-        <div class="price-note">Parametri DM 55/2014 · oltre IVA e CPA</div>
+        <div class="price" style="font-size:24px">Da € 200</div>
+        <div class="price-note">Pareri online · IVA inclusa</div>
         <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px">Parere motivato per iscritto, citante norme e giurisprudenza, su quesito specifico.</p>
-        <ul><li>Analisi documentale completa</li><li>Citazione norme e giurisprudenza</li><li>Conclusioni operative</li></ul>
-        <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="btn btn-outline">Richieda un parere</a>
+        <ul><li>Sintetico, fino a 2 pagine: € 200</li><li>Motivato, fino a 6 pagine: € 300</li><li>Motivato, da 7 a 12 pagine: € 600</li><li>Questioni più ampie: preventivo scritto</li></ul>
+        <a href="<?php echo esc_url(home_url('/servizi-online/')); ?>" class="btn btn-outline">Scelga il parere</a>
       </div>
     </div>
   </div>
@@ -94,7 +94,7 @@ get_header();
 <section style="background:#fef9e7;border-bottom:1px solid #f0e9dc;padding:18px 0">
   <div class="container" style="display:flex;align-items:flex-start;gap:14px">
     <svg width="22" height="22" fill="none" stroke="#92400e" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-    <div style="font-size:13.5px;color:#78350f;line-height:1.55"><strong>Compensi chiari.</strong> Le prestazioni ben definite possono avere un compenso fisso; gli incarichi che dipendono dal caso concreto richiedono un preventivo scritto personalizzato. In ogni caso lo Studio comunica per iscritto la prevedibile misura del costo, distinguendo oneri, spese e compenso (art. 13, commi 3 e 5, L. 247/2012).</div>
+    <div style="font-size:13.5px;color:#78350f;line-height:1.55"><strong>Compensi chiari.</strong> Le prestazioni ben definite possono avere un compenso fisso; gli incarichi che dipendono dal caso concreto richiedono un preventivo scritto personalizzato. In ogni caso lo Studio comunica per iscritto la prevedibile misura del costo, distinguendo oneri, spese e compenso (art. 11, commi 2 e 4, D.Lgs. 216/2026).</div>
   </div>
 </section>
 
@@ -108,6 +108,7 @@ get_header();
     <button class="srv-filter" data-filter="famiglia">Famiglia</button>
     <button class="srv-filter" data-filter="contratti">Contratti</button>
     <button class="srv-filter" data-filter="ip">Marchi &amp; IP</button>
+    <button class="srv-filter" data-filter="tributario">Tributario</button>
     <button class="srv-filter" data-filter="consulenza">Consulenza</button>
   </div>
 </section>
@@ -132,6 +133,9 @@ get_header();
         ['cat'=>'ip','sku'=>'ip-marchio-eu','nome'=>'Marchio UE (EUIPO)','badge'=>'Marchi &amp; IP','grad'=>'linear-gradient(135deg,#581c87,#6b21a8)','desc'=>'Marchio UE con effetto in 27 Stati membri. Deposito EUIPO, opposizioni.','feat'=>['Tutela in 27 Paesi UE','Procedura telematica','Esperienza diretta EUIPO']],
         ['cat'=>'famiglia','sku'=>'fam-separazione','nome'=>'Separazione consensuale','badge'=>'Famiglia','grad'=>'linear-gradient(135deg,#9d174d,#be185d)','desc'=>'Separazione consensuale con domanda congiunta (art. 473-bis.51 c.p.c.) o negoziazione assistita (art. 6 D.L. 132/2014).','feat'=>['Negoziazione o ricorso','Tutela bigenitorialità','Nulla osta o autorizzazione del PM (negoziazione)']],
         ['cat'=>'famiglia','sku'=>'fam-successione','nome'=>'Pratica successoria','badge'=>'Famiglia','grad'=>'linear-gradient(135deg,#9d174d,#be185d)','desc'=>'Dichiarazione successione, divisione ereditaria, azione di riduzione.','feat'=>['Voltura catastale','Coordinamento Agenzia Entrate','Contenziosi eredi']],
+        ['cat'=>'tributario','sku'=>'tri-esame','nome'=>'Esame di un atto fiscale','badge'=>'Tributario','grad'=>'linear-gradient(135deg,#78350f,#92400e)','desc'=>'Lettura di cartelle, avvisi di accertamento, intimazioni e schemi di atto: scadenze, difese possibili e costi.','feat'=>['Controllo di notifica e termini','Confronto delle strade','Preventivo scritto']],
+        ['cat'=>'tributario','sku'=>'tri-interpello','nome'=>'Interpello all\'Agenzia delle Entrate','badge'=>'Tributario','grad'=>'linear-gradient(135deg,#78350f,#92400e)','desc'=>'Istanza ex art. 11 L. 212/2000 quando una norma è obiettivamente incerta su un caso concreto.','feat'=>['Verifica di ammissibilità','Soluzione proposta e motivata','Non sospende le scadenze fiscali']],
+        ['cat'=>'tributario','sku'=>'tri-preventiva','nome'=>'Consulenza fiscale preventiva','badge'=>'Tributario','grad'=>'linear-gradient(135deg,#78350f,#92400e)','desc'=>'Esame di contratti, operazioni e debiti fiscali prima che arrivi un controllo.','feat'=>['Rischi in ordine di priorità','Documenti da conservare','Commercialista esterno se occorre']],
         ['cat'=>'penale','sku'=>'pen-querela','nome'=>'Querela / Denuncia','badge'=>'Penale','grad'=>'linear-gradient(135deg,#7f1d1d,#991b1b)','desc'=>'Redazione querela ex art. 336 c.p.p., denuncia per reati procedibili d\'ufficio.','feat'=>['Verifica del termine (di regola 3 mesi)','Costituzione parte civile','Difesa procedimento']],
         ['cat'=>'penale','sku'=>'pen-urgenza','nome'=>'Penale d\'urgenza','badge'=>'Penale','grad'=>'linear-gradient(135deg,#7f1d1d,#991b1b)','desc'=>'Linea per urgenze penali: arresti, fermi, perquisizioni, sequestri. Foro di Trani e distretto di Bari.','feat'=>['<strong style="color:#dc2626">Cell: 392 970 3202</strong>','Risposta appena possibile, compatibilmente con udienze e impegni','Preventivo prima dell\'incarico']],
       ];
@@ -160,8 +164,8 @@ get_header();
   <div class="container" style="max-width:880px">
     <div class="section-title"><div class="divider-dot"></div><div class="section-eyebrow">Trasparenza</div><h2>Quattro impegni di chiarezza</h2></div>
     <div class="faq">
-      <div class="faq-item"><div class="faq-q">Preventivo scritto sin dal primo incontro</div><div class="faq-a">Art. 13 L. 247/2012: prima dell'accettazione del mandato consegniamo un preventivo scritto con voci di compenso, spese di domiciliazione, anticipazioni e oneri tributari.</div></div>
-      <div class="faq-item"><div class="faq-q">Niente patti di quota lite</div><div class="faq-a">Lo Studio non stipula patti con cui l'avvocato riceva come compenso una quota del bene oggetto della prestazione o della ragione litigiosa, vietati dall'art. 13, comma 4, L. 247/2012 e dall'art. 25, comma 2, del codice deontologico forense.</div></div>
+      <div class="faq-item"><div class="faq-q">Preventivo scritto sin dal primo incontro</div><div class="faq-a">Art. 11 D.Lgs. 216/2026: prima dell'accettazione del mandato consegniamo un preventivo scritto con voci di compenso, spese di domiciliazione, anticipazioni e oneri tributari.</div></div>
+      <div class="faq-item"><div class="faq-q">Niente patti di quota lite</div><div class="faq-a">Lo Studio non stipula patti con cui l'avvocato riceva come compenso una quota del bene oggetto della prestazione o della ragione litigiosa, vietati dall'art. 11, comma 3, D.Lgs. 216/2026 e dall'art. 25, comma 2, del codice deontologico forense.</div></div>
       <div class="faq-item"><div class="faq-q">Onorari fissi o orari, mai a sorpresa</div><div class="faq-a">Onorari fissi (attività ben definite) o tariffe orarie. Le ore vengono rendicontate periodicamente.</div></div>
       <div class="faq-item"><div class="faq-q">Ricevuta e fattura elettronica</div><div class="faq-a">Tutti i pagamenti sono fatturati elettronicamente. Rateizzazione per pratiche lunghe.</div></div>
     </div>

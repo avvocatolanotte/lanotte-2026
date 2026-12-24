@@ -399,7 +399,7 @@ function lanotte_calcolatori_pages_data() {
             'title' => 'Calcolo onorari e parcella avvocato civile 2026 (gratuito)',
             'keyword' => 'calcolo parcella avvocato civile',
             'service' => 'Onorari e preventivi',
-            'intro' => 'Calcolatore gratuito di onorari, compenso e parcella dell\'avvocato nelle cause civili secondo i parametri forensi (D.M. 55/2014, aggiornato dal D.M. 147/2022): scaglione di valore, ufficio giudiziario e fasi, con spese generali 15%, CPA 4% e IVA 22%. Il risultato è orientativo e va formalizzato in un preventivo scritto, come previsto dall\'art. 13 della legge 247/2012.',
+            'intro' => 'Calcolatore gratuito di onorari, compenso e parcella dell\'avvocato nelle cause civili secondo i parametri forensi (D.M. 55/2014, aggiornato dal D.M. 147/2022): scaglione di valore, ufficio giudiziario e fasi, con spese generali 15%, CPA 4% e IVA 22%. Il risultato è orientativo e va formalizzato in un preventivo scritto, come previsto dall\'art. 11 del D.Lgs. 216/2026.',
             'faq' => [
                 ['Il calcolo coincide con il preventivo?', 'No, è una base orientativa da adattare a complessità, urgenza e attività effettiva.'],
                 ['Posso selezionare solo alcune fasi?', 'Sì, lo strumento consente di includere o escludere le fasi svolte.'],

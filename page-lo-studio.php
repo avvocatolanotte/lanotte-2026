@@ -10,11 +10,15 @@ while (have_posts()): the_post();
 $hero_bg = LANOTTE_THEME_URI . '/assets/img/trani/cattedrale-trani.jpg';
 ?>
 
-<section class="hero-internal" style="background-image:linear-gradient(135deg,rgba(14,26,51,.88) 0%,rgba(26,42,74,.78) 100%),url('<?php echo esc_url($hero_bg); ?>');background-size:cover;background-position:center 60%;padding:90px 0 70px;color:#fff">
+<section class="hero-internal" style="background-image:linear-gradient(135deg,rgba(14,26,51,.88) 0%,rgba(26,42,74,.78) 100%),url('<?php echo esc_url($hero_bg); ?>');background-size:cover;background-position:center 60%;color:#fff">
   <div class="container" style="position:relative;z-index:2">
     <?php lanotte_breadcrumbs(); ?>
     <h1 style="font-size:clamp(30px,5vw,52px);color:#fff;margin:8px 0 14px">Lo Studio Legale<br>LANOTTE &amp; Partners</h1>
     <p class="subtitle" style="color:#d4d8e0;max-width:720px">Studio iscritto al Foro di Trani · Sede in Barletta · Attività multidisciplinare in materia civile, penale, commerciale, del lavoro e tributaria.</p>
+    <div class="hero-cta">
+      <a href="tel:<?php echo esc_attr(lanotte_phone(true)); ?>" class="btn btn-gold" data-lanotte-cta="call" data-lanotte-cta-location="lo-studio-hero" aria-label="Chiami lo Studio Legale LANOTTE">Telefoni ora</a>
+      <a href="<?php echo esc_url(lanotte_whatsapp_url()); ?>" class="btn btn-ghost" target="_blank" rel="noopener" data-lanotte-cta="whatsapp" data-lanotte-cta-location="lo-studio-hero" aria-label="Scriva allo Studio su WhatsApp">WhatsApp</a>
+    </div>
   </div>
 </section>
 
@@ -234,8 +238,8 @@ if ($has_custom_content):
       <div class="valore">
         <div class="valore-num">III</div>
         <h4>Verità del compenso</h4>
-        <p>Preventivo scritto sin dal primo incontro, ai sensi dell'art. 13, comma 5, L. 247/2012. I patti di quota lite sono vietati dall'art. 13, comma 4, L. 247/2012 e dall'art. 25, comma 2, c.d.f.</p>
-        <small>Art. 25 c.d.f. · L. 247/2012</small>
+        <p>Preventivo scritto sin dal primo incontro, ai sensi dell'art. 11, comma 4, D.Lgs. 216/2026. I patti di quota lite sono vietati dall'art. 11, comma 3, D.Lgs. 216/2026 e dall'art. 25, comma 2, c.d.f.</p>
+        <small>Art. 25 c.d.f. · D.Lgs. 216/2026</small>
       </div>
       <div class="valore">
         <div class="valore-num">IV</div>
@@ -252,6 +256,10 @@ if ($has_custom_content):
 <?php get_template_part('template-parts/section-ctastrip'); ?>
 
 <style>
+/* stessi pulsanti di single-area.php */
+.hero-cta{margin-top:30px}
+.hero-cta .btn{text-transform:uppercase}
+@media (max-width:600px){.hero-cta{flex-direction:column}.hero-cta .btn{width:100%}}
 .lo-studio-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
 .lo-studio-list li{padding:16px 18px 16px 44px;background:#fff;border-radius:6px;border-left:3px solid var(--gold);font-size:15.5px;line-height:1.65;color:#334155;position:relative}
 .lo-studio-list li::before{content:"✓";position:absolute;left:16px;top:16px;width:20px;height:20px;color:var(--gold);font-weight:700}

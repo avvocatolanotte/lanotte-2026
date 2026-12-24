@@ -598,6 +598,12 @@ footer.site-footer{background:var(--navy-dark);color:#cbd5e1;padding:72px 0 0}
   .hero-internal .hero-cta{order:3;margin-top:4px}
   .hero-internal .subtitle{order:4;margin-top:18px}
 }
+/* 24/12/2026: in home, sul telefono, chiamata e WhatsApp erano a 1.027 px. Subito sotto il titolo solo dove la
+   scheda contatti va sotto il testo (riga unica); sul computer la scheda è già accanto. */
+.hero-cta-rapida{display:none}
+.hero-cta-rapida .btn{text-transform:uppercase}
+@media (max-width:900px){.hero-cta-rapida{display:flex;margin-bottom:26px}}
+@media (max-width:600px){.hero-inner{padding-top:40px}.hero-cta-rapida .btn{flex:1;padding-left:10px;padding-right:10px;text-align:center;justify-content:center}}
 
 /* === ACCESSIBILITÀ E BARRA MOBILE (26/09/2026) ===
    - .screen-reader-text e .skip-link: testo per i lettori di schermo e salto diretto
