@@ -182,7 +182,7 @@ $icon_colors = [
 #cwList li{font-size:13px;color:#475569;padding:6px 0;border-bottom:1px solid #f8fafc;display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.3}
 #cwList li button{background:none;border:0;color:#dc2626;cursor:pointer;font-size:16px;padding:0;line-height:1}
 .cart-widget-cta{width:100%;text-align:center;display:block}
-@media (max-width:600px){.cart-widget{left:16px;right:16px;width:auto;bottom:16px}}
+@media (max-width:700px){.cart-widget{left:16px;right:16px;width:auto;bottom:84px}#cwList{max-height:clamp(60px,calc(100vh - 270px),200px)}} /* sopra la barra dei contatti */
 </style>
 
 <script>
