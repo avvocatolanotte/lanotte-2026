@@ -31,6 +31,7 @@ header.site-header{position:sticky;top:0;z-index:50;background:#fff}
 .nav-dd-trigger{cursor:pointer}
 .nav-dd-panel{position:absolute;top:100%;left:0;min-width:210px;background:#fff;border:1px solid #e5e7eb;border-top:2px solid var(--gold,#b89968);box-shadow:0 12px 28px -10px rgba(15,23,42,.18);border-radius:0 0 6px 6px;padding:8px 0;display:none;z-index:60}
 .nav-dd:hover .nav-dd-panel,.nav-dd:focus-within .nav-dd-panel{display:block}
+.nav-dd.is-chiusa .nav-dd-panel{display:none!important}
 .nav-dd-panel a{display:block;padding:9px 18px;font-size:14px;color:#1d2c4a;text-decoration:none;white-space:nowrap;font-weight:500}
 .nav-dd-panel a:hover{background:#fafaf7;color:var(--gold,#b89968)}
 
@@ -382,10 +383,13 @@ html,body{overflow-x:clip}
       m.panel.addEventListener('mouseleave',function(){scheduleClose(m.panel);});
       /* Tastiera: freccia giù apre il pannello ed entra nel primo collegamento; uscendo si chiude. */
       m.trigger.addEventListener('keydown',function(e){if(e.key!=='ArrowDown')return;e.preventDefault();openOnly(m.panel);var a=m.panel.querySelector('a[href]');if(a)a.focus();});
+      m.panel.addEventListener('focusin',function(){openOnly(m.panel);});
       m.panel.addEventListener('focusout',function(e){if(!m.panel.contains(e.relatedTarget))scheduleClose(m.panel);});
     });
     document.addEventListener('click',function(e){if(!activePanel)return;if(e.target.closest('.nav-mega-panel,.nav-mega-panel-calc,.nav-mega-trigger,.nav-mega-trigger-calc'))return;closeAll();});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+    document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;menus.forEach(function(m){if(m.panel.contains(document.activeElement))m.trigger.focus();});closeAll();});
+    /* Tendina «Studio»: Esc riporta alla voce e la chiude finché il focus non ne esce. */
+    document.querySelectorAll('.nav-dd').forEach(function(d){d.addEventListener('keydown',function(e){if(e.key!=='Escape')return;d.classList.add('is-chiusa');d.querySelector('.nav-dd-trigger').focus();});d.addEventListener('focusout',function(e){if(!d.contains(e.relatedTarget))d.classList.remove('is-chiusa');});d.addEventListener('mouseleave',function(){d.classList.remove('is-chiusa');});});
   })();
 
   /* MOBILE DRAWER */

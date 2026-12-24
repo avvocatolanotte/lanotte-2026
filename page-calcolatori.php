@@ -143,13 +143,16 @@ $calc_base = home_url('/calcolatori');
   var norma=function(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
   // Parole con cui si cerca lo strumento, diverse da quelle della scheda.
   var altre={'istat-locazione':'affitto canone inquilino','mantenimento-istat':'assegno separazione divorzio','mantenimento-orientativo':'assegno separazione divorzio','tfr':'liquidazione lavoro','svalutazione':'rivalutazione','interessi-moratori':'fattura ritardo pagamento mora','pignoramento-stipendio-pensione':'debiti quinto','imposta-successione':'eredita tasse','quote-ereditarie':'eredita testamento','usufrutto-nuda-proprieta':'casa donazione','micropermanenti':'incidente danno biologico risarcimento','macropermanenti':'incidente danno biologico risarcimento','inail':'infortunio lavoro','aqp':'acqua bolletta','parcella-civile':'avvocato preventivo','parcella-penale':'avvocato preventivo','scadenze':'termini udienza ricorso','sfratti':'affitto inquilino'};
-  var schede=[].slice.call(document.querySelectorAll('.calc-card')).map(function(c){var s=c.getAttribute('href').replace(/\/$/,'').split('/').pop();return{c:c,t:norma(c.textContent+' '+s+' '+(altre[s]||''))};});
-  campo.addEventListener('input',function(){
+  var schede=[].slice.call(document.querySelectorAll('.calc-card')).map(function(c){var h=c.parentNode.previousElementSibling,cat=h&&h.classList.contains('cat-header')?h.querySelector('.cat-title').textContent:'';var s=c.getAttribute('href').replace(/\/$/,'').split('/').pop();return{c:c,t:norma(c.textContent+' '+cat+' '+s+' '+(altre[s]||''))};});
+  function filtra(){
     var parole=norma(campo.value).split(/\s+/).filter(Boolean),n=0;
     schede.forEach(function(x){var si=parole.every(function(p){return x.t.indexOf(p)>-1;});x.c.hidden=!si;if(si)n++;});
     document.querySelectorAll('.calc-grid').forEach(function(g){var v=!g.querySelector('.calc-card:not([hidden])');g.hidden=v;var h=g.previousElementSibling;if(h&&h.classList.contains('cat-header'))h.hidden=v;});
     esito.textContent=!parole.length?'':n===0?'Nessun calcolatore con queste parole: provi con un termine diverso.':n===1?'1 calcolatore trovato':n+' calcolatori trovati';
-  });
+  }
+  campo.addEventListener('input',filtra);
+  // La categoria scelta deve essere visibile: si toglie il filtro prima di andarci.
+  document.querySelectorAll('.calc-trova nav a').forEach(function(a){a.addEventListener('click',function(){campo.value='';filtra();});});
 })();
 </script>
 

@@ -451,7 +451,7 @@
     if (!m || !v) { msg.innerHTML = '<span style="color:#dc2626">Compili entrambi i campi</span>'; return; }
     try {
       LanotteISTAT.aggiungiManuale(m, v);
-      msg.innerHTML = '<span style="color:#16a34a">Salvato. Indice FOI ' + m + ' = ' + v + ' ora disponibile in tutti i calcolatori ISTAT del sito.</span>';
+      msg.innerHTML = '<span style="color:#16a34a">Salvato. Indice FOI ' + m.split('-').reverse().join('/') + ' = ' + v + ' ora disponibile in tutti i calcolatori ISTAT del sito.</span>';
       await reloadData();
       mostraLista();
       document.getElementById('manuValore').value = '';
@@ -471,7 +471,7 @@
     div.innerHTML = '<h5 style="margin:0 0 10px;color:var(--navy)">Valori manuali salvati (' + entries.length + ')</h5>' +
       '<table style="width:100%;border-collapse:collapse;font-size:13.5px">' +
       '<tr style="background:var(--navy);color:#fff"><th style="padding:8px;text-align:left">Mese</th><th style="padding:8px;text-align:left">Valore FOI</th><th style="padding:8px"></th></tr>' +
-      entries.map(([m, v]) => '<tr><td style="padding:6px;border-bottom:1px solid #f1f5f9">' + m + '</td><td style="padding:6px;border-bottom:1px solid #f1f5f9"><strong>' + v + '</strong></td><td style="padding:6px;border-bottom:1px solid #f1f5f9;text-align:right"><button onclick="LanotteISTAT.rimuoviManuale(\'' + m + '\');location.reload();" style="background:none;border:1px solid #fecaca;color:#dc2626;padding:3px 9px;border-radius:3px;cursor:pointer;font-size:12px">Rimuovi</button></td></tr>').join('') +
+      entries.map(([m, v]) => '<tr><td style="padding:6px;border-bottom:1px solid #f1f5f9">' + m.split('-').reverse().join('/') + '</td><td style="padding:6px;border-bottom:1px solid #f1f5f9"><strong>' + v + '</strong></td><td style="padding:6px;border-bottom:1px solid #f1f5f9;text-align:right"><button onclick="LanotteISTAT.rimuoviManuale(\'' + m + '\');location.reload();" style="background:none;border:1px solid #fecaca;color:#dc2626;padding:3px 9px;border-radius:3px;cursor:pointer;font-size:12px">Rimuovi</button></td></tr>').join('') +
       '</table>';
   }
 
