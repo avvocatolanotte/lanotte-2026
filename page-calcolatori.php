@@ -35,10 +35,10 @@ $calc_base = home_url('/calcolatori');
       <p class="cat-subtitle">Parametri DM 55/2014 aggiornati al DM 147/2022. Per fasi del giudizio, materia e valore.</p>
     </div>
     <div class="calc-grid">
-      <a href="<?php echo esc_url("$calc_base/parcella-civile/"); ?>" class="calc-card cat-1"><div class="calc-icon">⚖️</div><h3>Parcella Civile</h3><p>Tribunale, Corte d'Appello, Cassazione</p><span class="calc-tag">DM 55/2014</span></a>
-      <a href="<?php echo esc_url("$calc_base/parcella-penale/"); ?>" class="calc-card cat-1"><div class="calc-icon">🔨</div><h3>Parcella Penale</h3><p>Tribunale, Appello, Cassazione, Sorveglianza</p><span class="calc-tag">D.M. 55/2014, tab. 15</span></a>
-      <a href="<?php echo esc_url("$calc_base/stragiudiziale/"); ?>" class="calc-card cat-1"><div class="calc-icon">🤝</div><h3>Stragiudiziale</h3><p>Mediazione, negoziazione assistita</p><span class="calc-tag">DM 55/2014 + D.Lgs. 28/2010</span></a>
-      <a href="<?php echo esc_url("$calc_base/sfratti/"); ?>" class="calc-card cat-1"><div class="calc-icon">🏠</div><h3>Procedimento Sfratto</h3><p>Finita locazione / morosità · per scaglione di valore</p><span class="calc-tag">D.M. 55/2014, tab. 5</span></a>
+      <a href="<?php echo esc_url("$calc_base/parcella-civile/"); ?>" class="calc-card cat-1"><div class="calc-icon"><?php echo lanotte_icona('bilancia'); ?></div><h3>Parcella Civile</h3><p>Tribunale, Corte d'Appello, Cassazione</p><span class="calc-tag">DM 55/2014</span></a>
+      <a href="<?php echo esc_url("$calc_base/parcella-penale/"); ?>" class="calc-card cat-1"><div class="calc-icon"><?php echo lanotte_icona('martello'); ?></div><h3>Parcella Penale</h3><p>Tribunale, Appello, Cassazione, Sorveglianza</p><span class="calc-tag">D.M. 55/2014, tab. 15</span></a>
+      <a href="<?php echo esc_url("$calc_base/stragiudiziale/"); ?>" class="calc-card cat-1"><div class="calc-icon"><?php echo lanotte_icona('dialogo'); ?></div><h3>Stragiudiziale</h3><p>Mediazione, negoziazione assistita</p><span class="calc-tag">DM 55/2014 + D.Lgs. 28/2010</span></a>
+      <a href="<?php echo esc_url("$calc_base/sfratti/"); ?>" class="calc-card cat-1"><div class="calc-icon"><?php echo lanotte_icona('casa'); ?></div><h3>Procedimento Sfratto</h3><p>Finita locazione / morosità · per scaglione di valore</p><span class="calc-tag">D.M. 55/2014, tab. 5</span></a>
     </div>
 
     <div class="cat-header" style="margin-top:64px">
@@ -47,25 +47,25 @@ $calc_base = home_url('/calcolatori');
       <p class="cat-subtitle">Tabelle Milano 2024 e TUN DPR 12/2025. Formula Balthazard per menomazioni preesistenti.</p>
     </div>
     <div class="calc-grid">
-      <a href="<?php echo esc_url("$calc_base/micropermanenti/"); ?>" class="calc-card cat-2"><div class="calc-icon">🩺</div><h3>Micropermanenti</h3><p>1-9 punti IP · D.M. 20/7/2026</p><span class="calc-tag">Art. 139 CdA</span></a>
-      <a href="<?php echo esc_url("$calc_base/inail/"); ?>" class="calc-card cat-2"><div class="calc-icon">⛑️</div><h3>Indennizzo INAIL</h3><p>Capitale 6-15% · rendita dal 16%</p><span class="calc-tag">D.Lgs. 38/2000</span></a>
-      <a href="<?php echo esc_url("$calc_base/macropermanenti/"); ?>" class="calc-card cat-2"><div class="calc-icon">🦴</div><h3>Macropermanenti</h3><p>10-100 punti IP · TUN DPR 12/2025</p><span class="calc-tag">TUN (Milano a confronto)</span></a>
-      <a href="<?php echo esc_url("$calc_base/danni-preesistenti/"); ?>" class="calc-card cat-2"><div class="calc-icon">📊</div><h3>Coesistenti / Concorrenti</h3><p>Formula Balthazard · Differenza monetaria</p><span class="calc-tag">Cass. 28986/2019</span></a>
+      <a href="<?php echo esc_url("$calc_base/micropermanenti/"); ?>" class="calc-card cat-2"><div class="calc-icon"><?php echo lanotte_icona('salute'); ?></div><h3>Micropermanenti</h3><p>1-9 punti IP · D.M. 20/7/2026</p><span class="calc-tag">Art. 139 CdA</span></a>
+      <a href="<?php echo esc_url("$calc_base/inail/"); ?>" class="calc-card cat-2"><div class="calc-icon"><?php echo lanotte_icona('elmetto'); ?></div><h3>Indennizzo INAIL</h3><p>Capitale 6-15% · rendita dal 16%</p><span class="calc-tag">D.Lgs. 38/2000</span></a>
+      <a href="<?php echo esc_url("$calc_base/macropermanenti/"); ?>" class="calc-card cat-2"><div class="calc-icon"><?php echo lanotte_icona('battito'); ?></div><h3>Macropermanenti</h3><p>10-100 punti IP · TUN DPR 12/2025</p><span class="calc-tag">TUN (Milano a confronto)</span></a>
+      <a href="<?php echo esc_url("$calc_base/danni-preesistenti/"); ?>" class="calc-card cat-2"><div class="calc-icon"><?php echo lanotte_icona('grafico'); ?></div><h3>Coesistenti / Concorrenti</h3><p>Formula Balthazard · Differenza monetaria</p><span class="calc-tag">Cass. 28986/2019</span></a>
     </div>
 
     <div class="cat-header" style="margin-top:64px">
-      <div class="cat-eyebrow">Categoria 3 di 4 · ⚡ Auto-aggiornamento</div>
+      <div class="cat-eyebrow">Categoria 3 di 4 · Auto-aggiornamento</div>
       <h2 class="cat-title">Aggiornamenti monetari e interessi</h2>
       <p class="cat-subtitle">Indici ISTAT FOI e tassi del Ministero dell'economia, aggiornati dalle fonti ufficiali.</p>
     </div>
     <div class="calc-grid">
-      <a href="<?php echo esc_url("$calc_base/istat-locazione/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">⚡ ISTAT</span><div class="calc-icon">🏘️</div><h3>Aumento ISTAT Locazione</h3><p>Canone al 75% o 100% FOI · Bozza di richiesta</p><span class="calc-tag">Art. 32 L. 392/1978</span></a>
-      <a href="<?php echo esc_url("$calc_base/mantenimento-istat/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">⚡ ISTAT</span><div class="calc-icon">👨‍👩‍👧</div><h3>Adeguamento Mantenimento</h3><p>Figli e coniuge al 100% FOI · Arretrati</p><span class="calc-tag">Art. 337-ter c.c. · L. 898/1970</span></a>
-      <a href="<?php echo esc_url("$calc_base/mantenimento-orientativo/"); ?>" class="calc-card cat-3"><div class="calc-icon">👨‍👩‍👧‍👦</div><h3>Stima Mantenimento Figli</h3><p>Forchetta orientativa distinta dall'adeguamento ISTAT</p><span class="calc-tag">Art. 337-ter c.c.</span></a>
-      <a href="<?php echo esc_url("$calc_base/svalutazione/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">⚡ ISTAT + MEF</span><div class="calc-icon">💰</div><h3>Svalutazione Monetaria</h3><p>FOI + interessi legali sul capitale rivalutato</p><span class="calc-tag">Cass. SU 1712/1995</span></a>
-      <a href="<?php echo esc_url("$calc_base/tfr/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">⚡ ISTAT</span><div class="calc-icon">💼</div><h3>TFR — Trattamento di fine rapporto</h3><p>Quote, 0,50%, rivalutazione ISTAT e imposta sostitutiva</p><span class="calc-tag">Art. 2120 c.c.</span></a>
-      <a href="<?php echo esc_url("$calc_base/interessi-legali/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">⚡ MEF</span><div class="calc-icon">📈</div><h3>Interessi Legali</h3><p>Tassi MEF dal 1942 ad oggi · Per scaglione</p><span class="calc-tag">Art. 1284 c.c.</span></a>
-      <a href="<?php echo esc_url("$calc_base/interessi-moratori/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">⚡ MEF</span><div class="calc-icon">⏰</div><h3>Interessi Moratori B2B</h3><p>BCE + 8 punti · €40 spese recupero art. 6</p><span class="calc-tag">D.Lgs. 231/2002</span></a>
+      <a href="<?php echo esc_url("$calc_base/istat-locazione/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">ISTAT</span><div class="calc-icon"><?php echo lanotte_icona('condominio'); ?></div><h3>Aumento ISTAT Locazione</h3><p>Canone al 75% o 100% FOI · Bozza di richiesta</p><span class="calc-tag">Art. 32 L. 392/1978</span></a>
+      <a href="<?php echo esc_url("$calc_base/mantenimento-istat/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">ISTAT</span><div class="calc-icon"><?php echo lanotte_icona('famiglia'); ?></div><h3>Adeguamento Mantenimento</h3><p>Figli e coniuge al 100% FOI · Arretrati</p><span class="calc-tag">Art. 337-ter c.c. · L. 898/1970</span></a>
+      <a href="<?php echo esc_url("$calc_base/mantenimento-orientativo/"); ?>" class="calc-card cat-3"><div class="calc-icon"><?php echo lanotte_icona('famiglia'); ?></div><h3>Stima Mantenimento Figli</h3><p>Forchetta orientativa distinta dall'adeguamento ISTAT</p><span class="calc-tag">Art. 337-ter c.c.</span></a>
+      <a href="<?php echo esc_url("$calc_base/svalutazione/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">ISTAT + MEF</span><div class="calc-icon"><?php echo lanotte_icona('euro'); ?></div><h3>Svalutazione Monetaria</h3><p>FOI + interessi legali sul capitale rivalutato</p><span class="calc-tag">Cass. SU 1712/1995</span></a>
+      <a href="<?php echo esc_url("$calc_base/tfr/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">ISTAT</span><div class="calc-icon"><?php echo lanotte_icona('valigetta'); ?></div><h3>TFR — Trattamento di fine rapporto</h3><p>Quote, 0,50%, rivalutazione ISTAT e imposta sostitutiva</p><span class="calc-tag">Art. 2120 c.c.</span></a>
+      <a href="<?php echo esc_url("$calc_base/interessi-legali/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">MEF</span><div class="calc-icon"><?php echo lanotte_icona('crescita'); ?></div><h3>Interessi Legali</h3><p>Tassi MEF dal 1942 ad oggi · Per scaglione</p><span class="calc-tag">Art. 1284 c.c.</span></a>
+      <a href="<?php echo esc_url("$calc_base/interessi-moratori/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">MEF</span><div class="calc-icon"><?php echo lanotte_icona('orologio'); ?></div><h3>Interessi Moratori B2B</h3><p>BCE + 8 punti · €40 spese recupero art. 6</p><span class="calc-tag">D.Lgs. 231/2002</span></a>
     </div>
 
     <div class="cat-header" style="margin-top:64px">
@@ -74,18 +74,18 @@ $calc_base = home_url('/calcolatori');
       <p class="cat-subtitle">Scadenze processuali e bollette utenze. Bozze di reclamo pronte da inviare.</p>
     </div>
     <div class="calc-grid">
-      <a href="<?php echo esc_url("$calc_base/scadenze/"); ?>" class="calc-card cat-4"><div class="calc-icon">📅</div><h3>Termini processuali</h3><p>Scadenze civili e riesame · sospensione feriale · Google Calendar + .ics</p><span class="calc-tag">L. 742/1969 + art. 155 c.p.c.</span></a>
-      <a href="<?php echo esc_url("$calc_base/opposizione-decreto-ingiuntivo/"); ?>" class="calc-card cat-4"><div class="calc-icon">⏳</div><h3>Opposizione Decreto Ingiuntivo</h3><p>40 giorni da notifica · feriale e proroga festivi</p><span class="calc-tag">Art. 641 c.p.c.</span></a>
-      <a href="<?php echo esc_url("$calc_base/pignoramento-stipendio-pensione/"); ?>" class="calc-card cat-4"><div class="calc-icon">💶</div><h3>Pignoramento Stipendio/Pensione</h3><p>Quinto, soglia pensione, riscossione esattoriale</p><span class="calc-tag">Art. 545 c.p.c. + DPR 602/1973</span></a>
-      <a href="<?php echo esc_url("$calc_base/prescrizione-crediti/"); ?>" class="calc-card cat-4"><div class="calc-icon">⌛</div><h3>Prescrizione Crediti</h3><p>10, 5, 3 o 2 anni · atti interruttivi</p><span class="calc-tag">Artt. 2946 ss. c.c.</span></a>
-      <a href="<?php echo esc_url("$calc_base/spese-straordinarie-figli/"); ?>" class="calc-card cat-4"><div class="calc-icon">👨‍👩‍👧‍👦</div><h3>Spese Straordinarie Figli</h3><p>Riparto percentuale e rimborso residuo</p><span class="calc-tag">Famiglia · accordi e provvedimenti</span></a>
-      <a href="<?php echo esc_url("$calc_base/imposta-successione/"); ?>" class="calc-card cat-4"><div class="calc-icon">📜</div><h3>Imposta di Successione completa</h3><p>Attivo, passività, quote, donazioni, franchigie e immobili</p><span class="calc-tag">D.Lgs. 346/1990 + D.Lgs. 139/2024</span></a>
-      <a href="<?php echo esc_url("$calc_base/quote-ereditarie/"); ?>" class="calc-card cat-4"><div class="calc-icon">⚖️</div><h3>Quote ereditarie e legittima</h3><p>Chi eredita senza testamento e quanto spetta ai legittimari</p><span class="calc-tag">Artt. 536-548 e 565-586 c.c.</span></a>
-      <a href="<?php echo esc_url("$calc_base/usufrutto-nuda-proprieta/"); ?>" class="calc-card cat-4"><div class="calc-icon">🏠</div><h3>Usufrutto e nuda proprietà</h3><p>Valore fiscale per età dell'usufruttuario · coefficienti 2026</p><span class="calc-tag">Artt. 46 e 48 d.P.R. 131/1986</span></a>
-      <a href="<?php echo esc_url("$calc_base/aqp/"); ?>" class="calc-card cat-4"><div class="calc-icon">💧</div><h3>Bolletta AQP — Verifica + Reclamo</h3><p>Verifica calcolo, perdite occulte, reclamo scritto</p><span class="calc-tag">TIMSII art. 19 · RQSII</span></a>
-      <a href="<?php echo esc_url("$calc_base/contributo-unificato/"); ?>" class="calc-card cat-4"><div class="calc-icon">🏛️</div><h3>Contributo Unificato</h3><p>Tasse giudiziarie per valore e tipo di causa</p><span class="calc-tag">DPR 115/2002 art. 13</span></a>
-      <a href="<?php echo esc_url("$calc_base/costi-marchio/"); ?>" class="calc-card cat-4"><div class="calc-icon">®️</div><h3>Costi ufficiali del marchio</h3><p>Tasse UIBM, EUIPO e WIPO: deposito, rinnovo, opposizione</p><span class="calc-tag">Tariffe UIBM + EUIPO + WIPO</span></a>
-      <a href="<?php echo esc_url("$calc_base/timeline-marchio/"); ?>" class="calc-card cat-4"><div class="calc-icon">™️</div><h3>Timeline Marchio UIBM/EUIPO</h3><p>Date stimate deposito → registrazione + opposizione</p><span class="calc-tag">Reg. UE 2017/1001 + CPI</span></a>
+      <a href="<?php echo esc_url("$calc_base/scadenze/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('calendario'); ?></div><h3>Termini processuali</h3><p>Scadenze civili e riesame · sospensione feriale · Google Calendar + .ics</p><span class="calc-tag">L. 742/1969 + art. 155 c.p.c.</span></a>
+      <a href="<?php echo esc_url("$calc_base/opposizione-decreto-ingiuntivo/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('clessidra'); ?></div><h3>Opposizione Decreto Ingiuntivo</h3><p>40 giorni da notifica · feriale e proroga festivi</p><span class="calc-tag">Art. 641 c.p.c.</span></a>
+      <a href="<?php echo esc_url("$calc_base/pignoramento-stipendio-pensione/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('euro'); ?></div><h3>Pignoramento Stipendio/Pensione</h3><p>Quinto, soglia pensione, riscossione esattoriale</p><span class="calc-tag">Art. 545 c.p.c. + DPR 602/1973</span></a>
+      <a href="<?php echo esc_url("$calc_base/prescrizione-crediti/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('clessidra'); ?></div><h3>Prescrizione Crediti</h3><p>10, 5, 3 o 2 anni · atti interruttivi</p><span class="calc-tag">Artt. 2946 ss. c.c.</span></a>
+      <a href="<?php echo esc_url("$calc_base/spese-straordinarie-figli/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('famiglia'); ?></div><h3>Spese Straordinarie Figli</h3><p>Riparto percentuale e rimborso residuo</p><span class="calc-tag">Famiglia · accordi e provvedimenti</span></a>
+      <a href="<?php echo esc_url("$calc_base/imposta-successione/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('documento'); ?></div><h3>Imposta di Successione completa</h3><p>Attivo, passività, quote, donazioni, franchigie e immobili</p><span class="calc-tag">D.Lgs. 346/1990 + D.Lgs. 139/2024</span></a>
+      <a href="<?php echo esc_url("$calc_base/quote-ereditarie/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('bilancia'); ?></div><h3>Quote ereditarie e legittima</h3><p>Chi eredita senza testamento e quanto spetta ai legittimari</p><span class="calc-tag">Artt. 536-548 e 565-586 c.c.</span></a>
+      <a href="<?php echo esc_url("$calc_base/usufrutto-nuda-proprieta/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('casa'); ?></div><h3>Usufrutto e nuda proprietà</h3><p>Valore fiscale per età dell'usufruttuario · coefficienti 2026</p><span class="calc-tag">Artt. 46 e 48 d.P.R. 131/1986</span></a>
+      <a href="<?php echo esc_url("$calc_base/aqp/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('goccia'); ?></div><h3>Bolletta AQP — Verifica + Reclamo</h3><p>Verifica calcolo, perdite occulte, reclamo scritto</p><span class="calc-tag">TIMSII art. 19 · RQSII</span></a>
+      <a href="<?php echo esc_url("$calc_base/contributo-unificato/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('tribunale'); ?></div><h3>Contributo Unificato</h3><p>Tasse giudiziarie per valore e tipo di causa</p><span class="calc-tag">DPR 115/2002 art. 13</span></a>
+      <a href="<?php echo esc_url("$calc_base/costi-marchio/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('marchio'); ?></div><h3>Costi ufficiali del marchio</h3><p>Tasse UIBM, EUIPO e WIPO: deposito, rinnovo, opposizione</p><span class="calc-tag">Tariffe UIBM + EUIPO + WIPO</span></a>
+      <a href="<?php echo esc_url("$calc_base/timeline-marchio/"); ?>" class="calc-card cat-4"><div class="calc-icon"><?php echo lanotte_icona('marchio'); ?></div><h3>Timeline Marchio UIBM/EUIPO</h3><p>Date stimate deposito → registrazione + opposizione</p><span class="calc-tag">Reg. UE 2017/1001 + CPI</span></a>
     </div>
 
     <p style="margin:56px auto 0;max-width:680px;text-align:center;font-size:14.5px;line-height:1.6;color:#475569">Gestisce un sito? I calcolatori si possono inserire nelle Sue pagine con un codice da copiare: <a href="<?php echo esc_url("$calc_base/incorpora/"); ?>">Incorpori i calcolatori nel Suo sito</a>.</p>
@@ -112,7 +112,8 @@ $calc_base = home_url('/calcolatori');
 .calc-card.cat-3{border-top-color:#065f46}
 .calc-card.cat-3.highlight{background:linear-gradient(180deg,#fdfbf5 0%,#fff 100%);border:1px solid #f0e9dc;border-top:4px solid #065f46}
 .calc-card.cat-4{border-top-color:#1e3a8a}
-.calc-icon{font-size:36px;margin-bottom:12px;line-height:1}
+.calc-icon{width:48px;height:48px;border-radius:50%;background:var(--cream);color:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.calc-icon .ico{width:24px;height:24px;margin:0}
 .calc-card h3{font-family:var(--serif);font-size:19px;color:var(--navy);font-weight:600;margin:0 0 8px;line-height:1.25}
 .calc-card p{font-size:13.5px;line-height:1.5;color:#475569;margin:0 0 14px;flex-grow:1}
 .calc-tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8;font-weight:600;padding-top:12px;border-top:1px solid #f1f5f9}

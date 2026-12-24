@@ -101,7 +101,7 @@ if (!$tagline) $tagline = get_the_excerpt();
         <div class="sidebar-card" style="background:var(--navy);color:#fff;border-top-color:var(--gold);padding:24px">
           <h4 style="color:#fff">Penale d'urgenza</h4>
           <p style="color:#cbd5e1">Arresti, fermi, convalide: cellulare per le urgenze penali, con risposta appena possibile, compatibilmente con udienze e impegni.</p>
-          <a href="tel:<?php echo esc_attr(lanotte_cellulare(true)); ?>" class="btn btn-gold" style="background:var(--gold)">📞 <?php echo esc_html(lanotte_cellulare()); ?></a>
+          <a href="tel:<?php echo esc_attr(lanotte_cellulare(true)); ?>" class="btn btn-gold" style="background:var(--gold)"><?php echo lanotte_icona('telefono'); ?><?php echo esc_html(lanotte_cellulare()); ?></a>
         </div>
         <?php endif; ?>
       </aside>

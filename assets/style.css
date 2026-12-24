@@ -50,7 +50,7 @@ header.site-header{background:#fff;border-bottom:1px solid var(--border);positio
 /* fallback storico (non più usato): .brand-mark, .brand-name */
 nav.primary{display:flex;gap:20px;align-items:center}
 nav.primary > a,nav.primary .nav-mega-trigger,nav.primary .nav-dd-trigger,.header-actions .cta-desktop{white-space:nowrap}
-nav.primary > a,nav.primary .nav-mega-trigger{font-size:14.5px;color:var(--text);font-weight:500;position:relative;padding:6px 0;transition:color .2s;display:inline-flex;align-items:center}
+nav.primary > a,nav.primary .nav-mega-trigger,nav.primary .nav-dd-trigger{font-size:14.5px;color:var(--text);font-weight:500;position:relative;padding:6px 0;transition:color .2s;display:inline-flex;align-items:center}
 nav.primary > a:hover,nav.primary .nav-mega-trigger:hover{color:var(--navy)}
 nav.primary > a.active,nav.primary .nav-mega-trigger.active{color:var(--navy)}
 nav.primary > a.active::after,nav.primary .nav-mega-trigger.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold)}
@@ -163,6 +163,10 @@ section.block-sm{padding:64px 0}
 .area-card:hover::before{height:100%}
 .area-icon{width:56px;height:56px;background:var(--cream);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:22px;transition:all .3s}
 .area-card:hover .area-icon{background:var(--navy);color:var(--gold-light)}
+/* Icone a tratto accanto a un testo (inc/icone.php) */
+.ico{width:17px;height:17px;flex:none;display:inline-block;vertical-align:-3px;margin-right:9px;color:var(--gold)}
+.btn .ico,.md-cta .ico{color:inherit}
+.nav-mega-tools li a .ico{margin-right:0}
 .area-icon svg{width:26px;height:26px;color:var(--gold);transition:color .3s}
 .area-card:hover .area-icon svg{color:var(--gold-light)}
 .area-card h3{font-family:var(--serif);font-size:22px;color:var(--navy);margin-bottom:10px;font-weight:600;letter-spacing:-.2px}
@@ -458,6 +462,18 @@ footer.site-footer{background:var(--navy-dark);color:#cbd5e1;padding:72px 0 0}
 .lanotte-calc-seo-intro,
 .lanotte-calc-seo-faq{max-width:920px;margin:0 auto;padding:34px 24px;background:#fff}
 .lanotte-calc-seo-intro{border-bottom:1px solid var(--border)}
+.page-body > .lanotte-calc-seo-intro:first-child{padding-top:30px;padding-bottom:20px}
+.lanotte-calc-avvertenze{max-width:920px;margin:0 auto;padding:22px 24px;background:#fff;border-top:1px solid var(--border)}
+.lanotte-calc-avvertenze p{font-size:14px;line-height:1.65;color:#475569;margin:0}
+.lanotte-calcolatore-embed > section[style*="padding:50px 0"]{padding:30px 0 50px!important}
+.lanotte-calcolatore-embed .data-status{display:block;margin:0 0 18px;background:#f5f1e8;color:#5b4a2b;line-height:1.5}
+.lanotte-calcolatore-embed .data-status.ok{background:#e8f5ec;color:#14532d}
+.lanotte-calcolatore-embed .data-status.warn{background:#fef3c7;color:#78350f}
+.lanotte-calcolatore-embed #istatStatus:not(.data-status){margin:0 0 18px!important;color:#475569!important}
+.lanotte-calcolatore-embed #istatStatus:not(.data-status) strong{color:var(--navy)!important}
+.calc-cliente summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--navy);line-height:1.5}
+.calc-cliente summary span{font-weight:400;color:#475569}
+.calc-cliente[open] summary{margin-bottom:18px}
 .lanotte-calc-seo-intro p,
 .lanotte-calc-seo-faq p{font-size:15.5px;line-height:1.75;color:var(--text);margin:0 0 14px}
 .lanotte-calc-seo-intro p.lanotte-dato-vivo{padding:12px 16px;border-left:4px solid var(--gold);background:#fafaf7;color:var(--navy)}

@@ -220,45 +220,45 @@ html,body{overflow-x:clip}
       <div class="nav-mega-col">
         <h6>Compensi forensi</h6>
         <ul>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/parcella-civile/')); ?>">⚖️ Parcella Civile</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/parcella-penale/')); ?>">🔨 Parcella Penale</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/stragiudiziale/')); ?>">🤝 Stragiudiziale + Mediazione</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/sfratti/')); ?>">🏠 Procedimento Sfratto</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/parcella-civile/')); ?>"><?php echo lanotte_icona('bilancia'); ?>Parcella Civile</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/parcella-penale/')); ?>"><?php echo lanotte_icona('martello'); ?>Parcella Penale</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/stragiudiziale/')); ?>"><?php echo lanotte_icona('dialogo'); ?>Stragiudiziale + Mediazione</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/sfratti/')); ?>"><?php echo lanotte_icona('casa'); ?>Procedimento Sfratto</a></li>
         </ul>
       </div>
       <div class="nav-mega-col">
         <h6>Lesioni e Danni</h6>
         <ul>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/micropermanenti/')); ?>">🩺 Micropermanenti</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/macropermanenti/')); ?>">🦴 Macropermanenti</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/danni-preesistenti/')); ?>">📊 Coesistenti / Concorrenti</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/inail/')); ?>">⛑️ Indennizzo INAIL</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/micropermanenti/')); ?>"><?php echo lanotte_icona('salute'); ?>Micropermanenti</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/macropermanenti/')); ?>"><?php echo lanotte_icona('battito'); ?>Macropermanenti</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/danni-preesistenti/')); ?>"><?php echo lanotte_icona('grafico'); ?>Coesistenti / Concorrenti</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/inail/')); ?>"><?php echo lanotte_icona('elmetto'); ?>Indennizzo INAIL</a></li>
         </ul>
       </div>
       <div class="nav-mega-col">
-        <h6>ISTAT &amp; Interessi <span style="background:#065f46;color:#fff;font-size:9px;padding:2px 6px;border-radius:2px;margin-left:6px;vertical-align:middle">AUTO ⚡</span></h6>
+        <h6>ISTAT &amp; Interessi <span style="background:#065f46;color:#fff;font-size:9px;padding:2px 6px;border-radius:2px;margin-left:6px;vertical-align:middle">AUTO</span></h6>
         <ul>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/istat-locazione/')); ?>">🏘️ ISTAT Locazione</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/mantenimento-istat/')); ?>">👨‍👩‍👧 Mantenimento ISTAT</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/mantenimento-orientativo/')); ?>">👨‍👩‍👧 Stima Mantenimento</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/svalutazione/')); ?>">💰 Svalutazione Monetaria</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/interessi-legali/')); ?>">📈 Interessi Legali</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/interessi-moratori/')); ?>">⏰ Interessi Moratori B2B</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/istat-locazione/')); ?>"><?php echo lanotte_icona('condominio'); ?>ISTAT Locazione</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/mantenimento-istat/')); ?>"><?php echo lanotte_icona('famiglia'); ?>Mantenimento ISTAT</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/mantenimento-orientativo/')); ?>"><?php echo lanotte_icona('famiglia'); ?>Stima Mantenimento</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/svalutazione/')); ?>"><?php echo lanotte_icona('euro'); ?>Svalutazione Monetaria</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/interessi-legali/')); ?>"><?php echo lanotte_icona('crescita'); ?>Interessi Legali</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/interessi-moratori/')); ?>"><?php echo lanotte_icona('orologio'); ?>Interessi Moratori B2B</a></li>
         </ul>
       </div>
       <div class="nav-mega-col nav-mega-cta">
         <h6>Procedurali &amp; Utilities</h6>
         <ul>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/scadenze/')); ?>">📅 Scadenze Processuali</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/opposizione-decreto-ingiuntivo/')); ?>">⏳ Opposizione Decreto Ingiuntivo</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/pignoramento-stipendio-pensione/')); ?>">💶 Pignoramento Stipendio/Pensione</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/prescrizione-crediti/')); ?>">⌛ Prescrizione Crediti</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/spese-straordinarie-figli/')); ?>">👨‍👩‍👧‍👦 Spese Straordinarie Figli</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/imposta-successione/')); ?>">📜 Imposta di Successione</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/aqp/')); ?>">💧 Bolletta AQP</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/contributo-unificato/')); ?>">🏛️ Contributo Unificato</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/timeline-marchio/')); ?>">™ Timeline Marchio</a></li>
-          <li><a href="<?php echo esc_url(home_url('/calcolatori/costi-marchio/')); ?>">® Costi del marchio</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/scadenze/')); ?>"><?php echo lanotte_icona('calendario'); ?>Scadenze Processuali</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/opposizione-decreto-ingiuntivo/')); ?>"><?php echo lanotte_icona('clessidra'); ?>Opposizione Decreto Ingiuntivo</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/pignoramento-stipendio-pensione/')); ?>"><?php echo lanotte_icona('euro'); ?>Pignoramento Stipendio/Pensione</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/prescrizione-crediti/')); ?>"><?php echo lanotte_icona('clessidra'); ?>Prescrizione Crediti</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/spese-straordinarie-figli/')); ?>"><?php echo lanotte_icona('famiglia'); ?>Spese Straordinarie Figli</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/imposta-successione/')); ?>"><?php echo lanotte_icona('documento'); ?>Imposta di Successione</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/aqp/')); ?>"><?php echo lanotte_icona('goccia'); ?>Bolletta AQP</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/contributo-unificato/')); ?>"><?php echo lanotte_icona('tribunale'); ?>Contributo Unificato</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/timeline-marchio/')); ?>"><?php echo lanotte_icona('marchio'); ?>Timeline Marchio</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/costi-marchio/')); ?>"><?php echo lanotte_icona('marchio'); ?>Costi del marchio</a></li>
         </ul>
         <a href="<?php echo esc_url(get_permalink(get_page_by_path('calcolatori')) ?: home_url('/calcolatori/')); ?>" class="nav-mega-allbtn">Tutti i calcolatori <span aria-hidden="true">→</span></a>
       </div>
@@ -303,10 +303,10 @@ html,body{overflow-x:clip}
       <div class="nav-mega-col nav-mega-cta">
         <h6>Strumenti utili</h6>
         <ul class="nav-mega-tools">
-          <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('calcolatori')) ?: home_url('/calcolatori/')); ?>">📊 Calcolatori online</a></li>
-          <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('onorari'))); ?>">💼 Onorari trasparenti</a></li>
-          <li><a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>">📰 Rassegna giuridica</a></li>
-          <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('onorari')) . '#servizi-online'); ?>">🛒 Servizi online</a></li>
+          <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('calcolatori')) ?: home_url('/calcolatori/')); ?>"><?php echo lanotte_icona('grafico'); ?>Calcolatori online</a></li>
+          <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('onorari'))); ?>"><?php echo lanotte_icona('valigetta'); ?>Onorari trasparenti</a></li>
+          <li><a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>"><?php echo lanotte_icona('giornale'); ?>Rassegna giuridica</a></li>
+          <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('onorari')) . '#servizi-online'); ?>"><?php echo lanotte_icona('carrello'); ?>Servizi online</a></li>
         </ul>
         <a href="<?php echo esc_url(get_post_type_archive_link('area')); ?>" class="nav-mega-allbtn">Tutte le aree di attività <span aria-hidden="true">→</span></a>
       </div>
@@ -319,39 +319,39 @@ html,body{overflow-x:clip}
 <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobile">
   <button class="md-close" id="mdClose" aria-label="Chiudi">&times;</button>
   <ul>
-    <li><a href="<?php echo esc_url(home_url('/')); ?>">🏠 Home</a></li>
-    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('lo-studio'))); ?>">👥 Lo Studio</a></li>
-    <li><a href="<?php echo esc_url(get_post_type_archive_link('area')); ?>">⚖️ Aree di Competenza</a></li>
-    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('avvocato-successioni-eredita'))); ?>">📜 Successioni</a></li>
-    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('onorari'))); ?>">💼 Onorari &amp; Servizi</a></li>
-    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('calcolatori')) ?: home_url('/calcolatori/')); ?>">📊 Calcolatori</a></li>
-    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>">📞 Contatti</a></li>
+    <li><a href="<?php echo esc_url(home_url('/')); ?>"><?php echo lanotte_icona('casa'); ?>Home</a></li>
+    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('lo-studio'))); ?>"><?php echo lanotte_icona('persone'); ?>Lo Studio</a></li>
+    <li><a href="<?php echo esc_url(get_post_type_archive_link('area')); ?>"><?php echo lanotte_icona('bilancia'); ?>Aree di Competenza</a></li>
+    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('avvocato-successioni-eredita'))); ?>"><?php echo lanotte_icona('documento'); ?>Successioni</a></li>
+    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('onorari'))); ?>"><?php echo lanotte_icona('valigetta'); ?>Onorari &amp; Servizi</a></li>
+    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('calcolatori')) ?: home_url('/calcolatori/')); ?>"><?php echo lanotte_icona('grafico'); ?>Calcolatori</a></li>
+    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>"><?php echo lanotte_icona('telefono'); ?>Contatti</a></li>
   </ul>
   <div class="md-section">Approfondimenti</div>
   <ul>
-    <li><a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>">📰 Rassegna giuridica</a></li>
-    <?php $casi = get_post_type_archive_link('caso'); if ($casi): ?><li><a href="<?php echo esc_url($casi); ?>">📁 Casi studio</a></li><?php endif; ?>
-    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('glossario'))); ?>">📖 Glossario giuridico</a></li>
-    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('newsletter'))); ?>">✉️ Newsletter</a></li>
-    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('carriere'))); ?>">💼 Carriere</a></li>
+    <li><a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>"><?php echo lanotte_icona('giornale'); ?>Rassegna giuridica</a></li>
+    <?php $casi = get_post_type_archive_link('caso'); if ($casi): ?><li><a href="<?php echo esc_url($casi); ?>"><?php echo lanotte_icona('cartella'); ?>Casi studio</a></li><?php endif; ?>
+    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('glossario'))); ?>"><?php echo lanotte_icona('libro'); ?>Glossario giuridico</a></li>
+    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('newsletter'))); ?>"><?php echo lanotte_icona('busta'); ?>Newsletter</a></li>
+    <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('carriere'))); ?>"><?php echo lanotte_icona('valigetta'); ?>Carriere</a></li>
     <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('penale-urgenza'))); ?>" style="color:#dc2626">Penale d'urgenza</a></li>
   </ul>
   <div class="md-section">Calcolatori più richiesti</div>
   <ul>
-    <li><a href="<?php echo esc_url(home_url('/calcolatori/parcella-civile/')); ?>">⚖️ Parcella Civile</a></li>
-    <li><a href="<?php echo esc_url(home_url('/calcolatori/parcella-penale/')); ?>">🔨 Parcella Penale</a></li>
-    <li><a href="<?php echo esc_url(home_url('/calcolatori/istat-locazione/')); ?>">🏘️ ISTAT Locazione</a></li>
-    <li><a href="<?php echo esc_url(home_url('/calcolatori/interessi-legali/')); ?>">📈 Interessi Legali</a></li>
-    <li><a href="<?php echo esc_url(home_url('/calcolatori/scadenze/')); ?>">📅 Scadenze Processuali</a></li>
-    <li><a href="<?php echo esc_url(home_url('/calcolatori/opposizione-decreto-ingiuntivo/')); ?>">⏳ Opposizione Decreto Ingiuntivo</a></li>
-    <li><a href="<?php echo esc_url(home_url('/calcolatori/pignoramento-stipendio-pensione/')); ?>">💶 Pignoramento Stipendio/Pensione</a></li>
-    <li><a href="<?php echo esc_url(home_url('/calcolatori/prescrizione-crediti/')); ?>">⌛ Prescrizione Crediti</a></li>
-    <li><a href="<?php echo esc_url(home_url('/calcolatori/imposta-successione/')); ?>">📜 Imposta di Successione completa</a></li>
-    <li><a href="<?php echo esc_url(home_url('/calcolatori/mantenimento-orientativo/')); ?>">👨‍👩‍👧 Stima Mantenimento Figli</a></li>
-    <li><a href="<?php echo esc_url(home_url('/calcolatori/inail/')); ?>">⛑️ Indennizzo INAIL</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/parcella-civile/')); ?>"><?php echo lanotte_icona('bilancia'); ?>Parcella Civile</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/parcella-penale/')); ?>"><?php echo lanotte_icona('martello'); ?>Parcella Penale</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/istat-locazione/')); ?>"><?php echo lanotte_icona('condominio'); ?>ISTAT Locazione</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/interessi-legali/')); ?>"><?php echo lanotte_icona('crescita'); ?>Interessi Legali</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/scadenze/')); ?>"><?php echo lanotte_icona('calendario'); ?>Scadenze Processuali</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/opposizione-decreto-ingiuntivo/')); ?>"><?php echo lanotte_icona('clessidra'); ?>Opposizione Decreto Ingiuntivo</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/pignoramento-stipendio-pensione/')); ?>"><?php echo lanotte_icona('euro'); ?>Pignoramento Stipendio/Pensione</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/prescrizione-crediti/')); ?>"><?php echo lanotte_icona('clessidra'); ?>Prescrizione Crediti</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/imposta-successione/')); ?>"><?php echo lanotte_icona('documento'); ?>Imposta di Successione completa</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/mantenimento-orientativo/')); ?>"><?php echo lanotte_icona('famiglia'); ?>Stima Mantenimento Figli</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/inail/')); ?>"><?php echo lanotte_icona('elmetto'); ?>Indennizzo INAIL</a></li>
   </ul>
   <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="md-cta">RICHIEDA UNA CONSULENZA</a>
-  <a href="tel:<?php echo esc_attr(lanotte_phone(true)); ?>" class="md-cta" style="background:#0f172a;margin-top:8px">📞 Telefoni allo Studio</a>
+  <a href="tel:<?php echo esc_attr(lanotte_phone(true)); ?>" class="md-cta" style="background:#0f172a;margin-top:8px"><?php echo lanotte_icona('telefono'); ?>Telefoni allo Studio</a>
 </aside>
 
 <!-- GLOBAL: cart badge + mega-menu hover -->

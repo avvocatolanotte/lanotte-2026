@@ -179,7 +179,7 @@
   <div class="container" style="max-width:920px">
 
     <div class="calc-block">
-      <h3 style="font-family:var(--serif);font-size:20px;color:var(--navy);margin:0 0 18px">Dati cliente (per il PDF)</h3>
+      <details class="calc-cliente"><summary>Dati cliente <span>— facoltativi, per intestare il report</span></summary>
       <div class="calc-row">
         <label>Nome e cognome cliente<input type="text" id="clienteNome" placeholder="Es. Mario Rossi"></label>
         <label>Codice Fiscale<input type="text" id="clienteCf" placeholder="Es. RSSMRA80A01F839X" style="text-transform:uppercase"></label>
@@ -188,6 +188,7 @@
         <label>Riferimento pratica (opzionale)<input type="text" id="riferimento" placeholder="Es. R.G. 1234/2024"></label>
         <label>Controparte<input type="text" id="controparte" placeholder="Es. Tizio Caio SRL"></label>
       </div>
+      </details>
     </div>
 
     <div class="calc-block">
@@ -297,7 +298,7 @@
     const cop = LanotteInteressi.copertura('legali');
     if (tassoOggi) {
       status.className = 'data-status ok';
-      status.innerHTML = 'Tassi MEF caricati · Tasso vigente: <strong>' + String(tassoOggi.tasso).replace('.', ',') + '%</strong> (' + tassoOggi.norma + ') · Aggiornati al: ' + meta.ultimo_aggiornamento_manuale;
+      status.innerHTML = 'Tassi MEF caricati · Tasso vigente: <strong>' + String(tassoOggi.tasso).replace('.', ',') + '%</strong> (' + tassoOggi.norma + ') · aggiornati al ' + String(meta.ultimo_aggiornamento_manuale).split('-').reverse().join('/');
     } else {
       // Nessun tasso per oggi: la tabella non è aggiornata. Si dice, invece di mostrare un tasso vecchio come vigente.
       status.className = 'data-status warn';

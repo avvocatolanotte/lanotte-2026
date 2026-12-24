@@ -179,7 +179,7 @@
   <div class="container" style="max-width:920px">
 
     <div class="calc-block">
-      <h3 style="font-family:var(--serif);font-size:20px;color:var(--navy);margin:0 0 18px">Dati cliente</h3>
+      <details class="calc-cliente"><summary>Dati cliente <span>— facoltativi, per intestare il report</span></summary>
       <div class="calc-row">
         <label>Nome cliente<input type="text" id="clienteNome" placeholder="Es. Mario Rossi"></label>
         <label>Codice Fiscale<input type="text" id="clienteCf" placeholder="RSSMRA80A01F839X" style="text-transform:uppercase"></label>
@@ -188,6 +188,7 @@
         <label>Riferimento procedimento (opzionale)<input type="text" id="riferimento" placeholder="Es. Sentenza Trib. Trani n. 1234/2020"></label>
         <label>Tribunale<input type="text" id="tribunale" placeholder="Tribunale di Trani"></label>
       </div>
+      </details>
     </div>
 
     <div class="calc-block">
@@ -322,7 +323,7 @@
     const meseInizioEl = document.getElementById('meseInizio');
     const meseFineEl = document.getElementById('meseFine');
     status.className = 'data-status ok';
-    status.innerHTML = 'Indici ISTAT FOI caricati - periodo disponibile: <strong>' + primo + ' / ' + ultimo + '</strong>';
+    status.innerHTML = 'Indici ISTAT FOI caricati - periodo disponibile: <strong>da ' + primo.split('-').reverse().join('/') + ' a ' + ultimo.split('-').reverse().join('/') + '</strong>';
     meseInizioEl.min = primo;
     meseInizioEl.max = ultimo;
     meseFineEl.min = primo;

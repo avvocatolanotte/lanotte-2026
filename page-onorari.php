@@ -30,7 +30,7 @@ get_header();
       <p>Scelga la modalità più comoda. La consulenza in videocall è indicata per chi vive fuori Puglia o per un primo orientamento.</p>
     </div>
     <div style="max-width:860px;margin:0 auto 34px;background:#fdf6e3;border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:6px;padding:22px 28px;display:flex;gap:18px;align-items:flex-start">
-      <span style="font-size:28px;line-height:1;flex-shrink:0">💶</span>
+      <span style="font-size:28px;line-height:1;flex-shrink:0"><?php echo lanotte_icona('euro'); ?></span>
       <div>
         <strong style="color:var(--navy);font-size:16.5px">Costo del primo colloquio</strong>
         <p style="margin:7px 0 0;font-size:15px;color:#475569;line-height:1.65">Non sono previste consulenze gratuite. La consulenza in studio, <strong>primo incontro incluso</strong>, ha un <strong>costo fisso di € 150</strong> (oltre IVA e CPA); la <strong>videoconsulenza</strong> acquistabile online costa <strong>€ 100, IVA inclusa</strong>. In quella sede riceverà un parere strutturato e, per l'eventuale incarico, il <strong>preventivo scritto</strong> (art. 11 D.Lgs. 216/2026).</p>

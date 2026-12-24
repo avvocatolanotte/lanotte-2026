@@ -179,11 +179,12 @@
   <div class="container" style="max-width:920px">
 
     <div class="calc-block">
-      <h3 style="font-family:var(--serif);font-size:20px;color:var(--navy);margin:0 0 18px">Dati cliente</h3>
+      <details class="calc-cliente"><summary>Dati cliente <span>— facoltativi, per intestare il report</span></summary>
       <div class="calc-row">
         <label>Nome cliente<input type="text" id="clienteNome" placeholder="Es. Mario Rossi"></label>
         <label>Codice Fiscale<input type="text" id="clienteCf" placeholder="RSSMRA80A01F839X" style="text-transform:uppercase"></label>
       </div>
+      </details>
     </div>
 
     <div class="calc-block">
@@ -291,7 +292,7 @@
     const ultimo = LanotteISTAT.ultimoMese();
     const primo = LanotteISTAT.mesiDisponibili()[0];
     status.className = 'data-status ok';
-    status.innerHTML = 'Indici ISTAT FOI caricati - periodo disponibile: <strong>' + primo + ' / ' + ultimo + '</strong> · Tassi legali MEF caricati';
+    status.innerHTML = 'Indici ISTAT FOI caricati - periodo disponibile: <strong>da ' + primo.split('-').reverse().join('/') + ' a ' + ultimo.split('-').reverse().join('/') + '</strong> · Tassi legali MEF caricati';
     document.getElementById('meseInizio').min = primo;
     document.getElementById('meseInizio').max = ultimo;
     document.getElementById('meseFine').min = primo;

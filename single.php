@@ -69,7 +69,7 @@ $content_starts_with_img = (bool) preg_match('/^\s*<(figure|img|p[^>]*>\s*<img)/
       </div>
 
       <div class="ps-card">
-        <h4>📅 Pubblicato</h4>
+        <h4><?php echo lanotte_icona('calendario'); ?>Pubblicato</h4>
         <p><?php echo esc_html(get_the_date('j F Y')); ?></p>
         <?php $modif = get_the_modified_date('U'); $pub = get_the_date('U'); if ($modif - $pub > 86400): ?>
         <p style="font-size:12.5px;color:#94a3b8;margin-top:6px">Ultima modifica il <?php echo esc_html(get_the_modified_date('j F Y')); ?></p>
@@ -78,7 +78,7 @@ $content_starts_with_img = (bool) preg_match('/^\s*<(figure|img|p[^>]*>\s*<img)/
 
       <?php $tags = get_the_tags(); if ($tags): ?>
       <div class="ps-card">
-        <h4>🏷 Tag</h4>
+        <h4><?php echo lanotte_icona('etichetta'); ?>Tag</h4>
         <div class="ps-tags">
           <?php foreach ($tags as $t): ?>
             <a href="<?php echo esc_url(get_tag_link($t)); ?>"><?php echo esc_html($t->name); ?></a>

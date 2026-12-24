@@ -299,10 +299,10 @@ function lanotte_render_section_risorse() {
     $casi = get_post_type_archive_link('caso');
     $gloss = get_page_by_path('glossario');
     $cards = [
-        ['url' => get_permalink(get_page_by_path('calcolatori')) ?: home_url('/calcolatori/'), 'icon' => '📊', 't' => 'Calcolatori giuridici', 'd' => 'Successioni, parcelle forensi, danni, ISTAT, interessi e scadenze. Gratuiti, con anteprima e PDF.', 'cta' => 'I calcolatori'],
-        ['url' => $casi ?: '#', 'icon' => '📁', 't' => 'Casi Studio', 'd' => 'Scenari illustrativi che mostrano il metodo dello Studio nelle diverse materie del diritto.', 'cta' => 'I casi studio'],
-        ['url' => $gloss ? get_permalink($gloss) : '#', 'icon' => '📖', 't' => 'Glossario giuridico', 'd' => 'I termini legali spiegati in modo chiaro e comprensibile a tutti.', 'cta' => 'Il glossario'],
-        ['url' => get_permalink(get_option('page_for_posts')) ?: '#', 'icon' => '📰', 't' => 'Rassegna giuridica', 'd' => 'Approfondimenti e aggiornamenti su giurisprudenza, prassi e novità normative.', 'cta' => 'La rassegna giuridica'],
+        ['url' => get_permalink(get_page_by_path('calcolatori')) ?: home_url('/calcolatori/'), 'icon' => lanotte_icona('grafico'), 't' => 'Calcolatori giuridici', 'd' => 'Successioni, parcelle forensi, danni, ISTAT, interessi e scadenze. Gratuiti, con anteprima e PDF.', 'cta' => 'I calcolatori'],
+        ['url' => $casi ?: '#', 'icon' => lanotte_icona('cartella'), 't' => 'Casi Studio', 'd' => 'Scenari illustrativi che mostrano il metodo dello Studio nelle diverse materie del diritto.', 'cta' => 'I casi studio'],
+        ['url' => $gloss ? get_permalink($gloss) : '#', 'icon' => lanotte_icona('libro'), 't' => 'Glossario giuridico', 'd' => 'I termini legali spiegati in modo chiaro e comprensibile a tutti.', 'cta' => 'Il glossario'],
+        ['url' => get_permalink(get_option('page_for_posts')) ?: '#', 'icon' => lanotte_icona('giornale'), 't' => 'Rassegna giuridica', 'd' => 'Approfondimenti e aggiornamenti su giurisprudenza, prassi e novità normative.', 'cta' => 'La rassegna giuridica'],
     ];
     ?>
     <section class="risorse-section">
@@ -329,7 +329,8 @@ function lanotte_render_section_risorse() {
     .risorse-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1100px;margin:0 auto}
     .risorsa-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e5e7eb;border-top:3px solid var(--gold,#b89968);border-radius:10px;padding:30px 24px;text-decoration:none;transition:all .25s}
     .risorsa-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px -18px rgba(15,23,42,.25);border-color:var(--gold,#b89968)}
-    .risorsa-icon{font-size:38px;line-height:1;margin-bottom:14px}
+    .risorsa-icon{width:56px;height:56px;border-radius:50%;background:var(--cream);color:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+    .risorsa-icon .ico{width:26px;height:26px;margin:0}
     .risorsa-card h3{font-family:var(--serif);font-size:20px;color:var(--navy,#0f172a);font-weight:600;margin:0 0 10px;line-height:1.25}
     .risorsa-card p{font-size:13.5px;line-height:1.6;color:#475569;margin:0 0 16px;flex-grow:1}
     .risorsa-cta{font-size:13.5px;font-weight:600;color:var(--gold,#b89968)}

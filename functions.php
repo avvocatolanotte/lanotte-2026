@@ -123,6 +123,7 @@ require_once LANOTTE_THEME_DIR . '/inc/acf-config.php';
 require_once LANOTTE_THEME_DIR . '/inc/schema.php';
 require_once LANOTTE_THEME_DIR . '/inc/security.php';
 require_once LANOTTE_THEME_DIR . '/inc/helpers.php';
+require_once LANOTTE_THEME_DIR . '/inc/icone.php';
 require_once LANOTTE_THEME_DIR . '/inc/seed-data.php';
 require_once LANOTTE_THEME_DIR . '/inc/istat-cron.php';
 require_once LANOTTE_THEME_DIR . '/inc/homepage-builder.php';

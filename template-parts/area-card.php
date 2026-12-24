@@ -21,7 +21,7 @@ $tagline  = function_exists('get_field') ? get_field('tagline') : '';
             'line'   => ['x1' => true, 'y1' => true, 'x2' => true, 'y2' => true],
         ]);
     } else {
-        echo '<svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21V11h6v10"/></svg>';
+        echo lanotte_icona_area(get_post_field('post_name', get_the_ID()));
     }
     ?>
   </div>
