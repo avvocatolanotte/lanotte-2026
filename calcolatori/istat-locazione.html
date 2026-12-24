@@ -178,15 +178,18 @@
 </section>
 
 <!-- CALCOLATORE -->
-<section style="background:#fafaf7;padding:50px 0">
+<section class="calc-corpo" style="background:#fafaf7;padding:30px 0 50px">
   <div class="container" style="max-width:920px">
 
     <!-- DATI CLIENTE -->
     <div class="calc-block">
-      <details class="calc-cliente"><summary>Dati cliente <span>— facoltativi, per intestare il report</span></summary>
+      <details class="calc-cliente"><summary>Nomi per il report e per la lettera <span>— facoltativi</span></summary>
       <div class="calc-row">
-        <label>Nome e cognome cliente<input type="text" id="clienteNome" placeholder="Es. Mario Rossi"></label>
+        <label>Intestatario del report<input type="text" id="clienteNome" placeholder="Es. Mario Rossi"></label>
         <label>Codice Fiscale<input type="text" id="clienteCf" placeholder="Es. RSSMRA80A01F839X" style="text-transform:uppercase"></label>
+      </div>
+      <div class="calc-row">
+        <label>Conduttore, destinatario della lettera<input type="text" id="conduttoreNome" placeholder="Es. Luigi Bianchi"></label>
       </div>
       </details>
     </div>
@@ -280,7 +283,7 @@
             <strong id="rVar">—</strong>
           </div>
           <div class="risultato-item">
-            <span>Aumento applicato (75%)</span>
+            <span id="rAumentoVoce">Aumento applicato</span>
             <strong id="rAumento">—</strong>
           </div>
           <div class="risultato-item highlight">
@@ -310,7 +313,7 @@
                 <th>Periodo</th>
                 <th>Indice FOI</th>
                 <th>Variaz. %</th>
-                <th>Aumento 75%</th>
+                <th id="thAumento">Aumento</th>
                 <th>Canone aggiornato</th>
               </tr>
             </thead>
@@ -417,8 +420,8 @@
                       '<span style="color:#eab308">●</span> stima da verificare';
 
     statusEl.innerHTML = 'Indici ISTAT caricati ' + badgeFonte +
-      '<br><span style="opacity:.85">Ultimo mese disponibile: <strong style="color:#d4b87f">' + ultimo + '</strong> (' + flagBadge + ') · ' +
-      'Ultimo UFFICIALE: <strong>' + ultimoUff + '</strong></span>';
+      '<br><span style="opacity:.85">Ultimo mese disponibile: <strong style="color:#d4b87f">' + ultimo.split('-').reverse().join('/') + '</strong> (' + flagBadge + ') · ' +
+      'Ultimo ufficiale: <strong>' + String(ultimoUff || '—').split('-').reverse().join('/') + '</strong></span>';
 
     const primo = LanotteISTAT.mesiDisponibili()[0];
     document.getElementById('meseFine').value = ultimo;
@@ -528,6 +531,8 @@
     document.getElementById('rIdxEnd').textContent = LanotteISTAT.testoIndice(meseFine);
     document.getElementById('rVar').textContent = fmtPct(variazione);
     document.getElementById('rAumento').textContent = fmtPct(aumentoPerc);
+    document.getElementById('rAumentoVoce').textContent = 'Aumento applicato (' + perc + '%)';
+    document.getElementById('thAumento').textContent = 'Aumento ' + perc + '%';
     document.getElementById('rCanone').textContent = fmtEur(canoneAggiornato);
     document.getElementById('rDiff').textContent = (differenza >= 0 ? '+' : '') + fmtEur(differenza);
 
@@ -560,10 +565,10 @@
     });
 
     // Bozza lettera
-    const clienteNome = document.getElementById('clienteNome').value || '[NOME CONDUTTORE]';
+    const conduttore = document.getElementById('conduttoreNome').value.trim() || '[NOME CONDUTTORE]';
     const oggi = new Date().toLocaleDateString('it-IT', {day:'2-digit', month:'long', year:'numeric'});
     document.getElementById('bozzaLettera').textContent =
-`Spett.le Sig. ${clienteNome}
+`Spett.le Sig. ${conduttore}
 [indirizzo]
 
 Barletta, ${oggi}
@@ -571,7 +576,7 @@ Barletta, ${oggi}
 OGGETTO: Richiesta di aggiornamento ISTAT canone di locazione
 ex art. 32 L. 27 luglio 1978, n. 392
 
-Egregio Sig. ${clienteNome},
+Egregio Sig. ${conduttore},
 
 con riferimento al contratto di locazione in essere, decorrente dal ${fmtMese(meseInizio)},
 relativo all'immobile sito in [INDIRIZZO IMMOBILE], la presente per richiedere,
@@ -597,7 +602,7 @@ _________________________
 
     // Memorizza per PDF
     datiCalcolo = {
-      cliente: { nome: clienteNome, codiceFiscale: document.getElementById('clienteCf').value },
+      cliente: { nome: document.getElementById('clienteNome').value.trim(), codiceFiscale: document.getElementById('clienteCf').value },
       canone, canoneAggiornato, differenza,
       meseInizio, meseFine,
       idxStart, idxEnd,

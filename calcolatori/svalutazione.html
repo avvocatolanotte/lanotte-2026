@@ -175,7 +175,7 @@
   </div>
 </section>
 
-<section style="background:#fafaf7;padding:50px 0">
+<section class="calc-corpo" style="background:#fafaf7;padding:30px 0 50px">
   <div class="container" style="max-width:920px">
 
     <div class="calc-block">
@@ -307,7 +307,7 @@
         document.getElementById('meseInizio').max = u;
         document.getElementById('meseFine').min = p;
         document.getElementById('meseFine').max = u;
-        status.innerHTML = 'Indici aggiornati - periodo disponibile: <strong>' + p + ' / ' + u + '</strong>';
+        status.innerHTML = 'Indici aggiornati - periodo disponibile: <strong>da ' + p.split('-').reverse().join('/') + ' a ' + u.split('-').reverse().join('/') + '</strong>';
       }
     });
   } catch(e) {

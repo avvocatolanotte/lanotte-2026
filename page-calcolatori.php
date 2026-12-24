@@ -10,11 +10,11 @@ get_header();
 $calc_base = home_url('/calcolatori');
 ?>
 
-<section style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;padding:80px 0 70px">
+<section style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;padding:clamp(36px,7vw,80px) 0 clamp(32px,6vw,70px)">
   <div class="container">
     <nav style="font-size:13px;color:#cbd5e1;margin-bottom:14px"><a href="<?php echo esc_url(home_url('/')); ?>" style="color:#cbd5e1">Home</a> <span style="opacity:.5">›</span> <span style="color:#b89968">Calcolatori</span></nav>
     <span style="display:inline-block;padding:6px 14px;background:rgba(184,153,104,.18);border:1px solid rgba(184,153,104,.4);border-radius:2px;font-size:11px;letter-spacing:.14em;color:#d4b87f;font-weight:600;text-transform:uppercase;margin-bottom:18px"><?php echo (int) count(lanotte_calcolatori_map()); ?> strumenti professionali · Tutti con anteprima e PDF</span>
-    <h1 style="font-family:var(--serif);font-size:54px;font-weight:600;line-height:1.05;margin:0 0 22px;color:#fff">Calcolatori<br><em style="font-style:italic;color:#d4b87f">giuridici e patrimoniali</em></h1>
+    <h1 style="font-family:var(--serif);font-size:clamp(34px,8vw,54px);font-weight:600;line-height:1.05;margin:0 0 22px;color:#fff">Calcolatori<br><em style="font-style:italic;color:#d4b87f">giuridici e patrimoniali</em></h1>
     <p style="font-size:17px;line-height:1.65;color:#cbd5e1;max-width:780px;margin:0">Parcelle, scadenze, lesioni, ISTAT, interessi, prescrizione, pignoramenti e contestazioni bollette. Indici e tassi <strong style="color:#fff">aggiornati periodicamente</strong> sulle fonti ufficiali, con la data di aggiornamento indicata. Report con anteprima, stampa e PDF.</p>
   </div>
 </section>
@@ -26,10 +26,17 @@ $calc_base = home_url('/calcolatori');
   </div>
 </section>
 
-<section style="background:#fafaf7;padding:60px 0">
+<section style="background:#fafaf7;padding:34px 0 60px">
   <div class="container">
 
-    <div class="cat-header">
+    <div class="calc-trova" role="search">
+      <label for="calcCerca">Cerchi un calcolatore</label>
+      <input type="search" id="calcCerca" placeholder="Per esempio: affitto, TFR, decreto ingiuntivo" autocomplete="off">
+      <nav aria-label="Categorie dei calcolatori"><a href="#compensi">Compensi</a><a href="#danni">Lesioni e danni</a><a href="#interessi">ISTAT e interessi</a><a href="#termini">Termini e utilità</a></nav>
+      <p id="calcEsito" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="compensi" class="cat-header">
       <div class="cat-eyebrow">Categoria 1 di 4</div>
       <h2 class="cat-title">Compensi e onorari forensi</h2>
       <p class="cat-subtitle">Parametri DM 55/2014 aggiornati al DM 147/2022. Per fasi del giudizio, materia e valore.</p>
@@ -41,7 +48,7 @@ $calc_base = home_url('/calcolatori');
       <a href="<?php echo esc_url("$calc_base/sfratti/"); ?>" class="calc-card cat-1"><div class="calc-icon"><?php echo lanotte_icona('casa'); ?></div><h3>Procedimento Sfratto</h3><p>Finita locazione / morosità · per scaglione di valore</p><span class="calc-tag">D.M. 55/2014, tab. 5</span></a>
     </div>
 
-    <div class="cat-header" style="margin-top:64px">
+    <div id="danni" class="cat-header" style="margin-top:64px">
       <div class="cat-eyebrow">Categoria 2 di 4</div>
       <h2 class="cat-title">Lesioni e danni</h2>
       <p class="cat-subtitle">Tabelle Milano 2024 e TUN DPR 12/2025. Formula Balthazard per menomazioni preesistenti.</p>
@@ -53,7 +60,7 @@ $calc_base = home_url('/calcolatori');
       <a href="<?php echo esc_url("$calc_base/danni-preesistenti/"); ?>" class="calc-card cat-2"><div class="calc-icon"><?php echo lanotte_icona('grafico'); ?></div><h3>Coesistenti / Concorrenti</h3><p>Formula Balthazard · Differenza monetaria</p><span class="calc-tag">Cass. 28986/2019</span></a>
     </div>
 
-    <div class="cat-header" style="margin-top:64px">
+    <div id="interessi" class="cat-header" style="margin-top:64px">
       <div class="cat-eyebrow">Categoria 3 di 4 · Auto-aggiornamento</div>
       <h2 class="cat-title">Aggiornamenti monetari e interessi</h2>
       <p class="cat-subtitle">Indici ISTAT FOI e tassi del Ministero dell'economia, aggiornati dalle fonti ufficiali.</p>
@@ -68,7 +75,7 @@ $calc_base = home_url('/calcolatori');
       <a href="<?php echo esc_url("$calc_base/interessi-moratori/"); ?>" class="calc-card cat-3 highlight"><span class="calc-badge">MEF</span><div class="calc-icon"><?php echo lanotte_icona('orologio'); ?></div><h3>Interessi Moratori B2B</h3><p>BCE + 8 punti · €40 spese recupero art. 6</p><span class="calc-tag">D.Lgs. 231/2002</span></a>
     </div>
 
-    <div class="cat-header" style="margin-top:64px">
+    <div id="termini" class="cat-header" style="margin-top:64px">
       <div class="cat-eyebrow">Categoria 4 di 4</div>
       <h2 class="cat-title">Strumenti procedurali e contestazioni</h2>
       <p class="cat-subtitle">Scadenze processuali e bollette utenze. Bozze di reclamo pronte da inviare.</p>
@@ -100,7 +107,16 @@ $calc_base = home_url('/calcolatori');
 </section>
 
 <style>
-.cat-header{margin-bottom:24px;text-align:center}
+.cat-header{margin-bottom:24px;text-align:center;scroll-margin-top:130px}
+.calc-trova{max-width:680px;margin:0 auto 44px}
+.calc-trova label{display:block;font-weight:600;color:var(--navy);margin-bottom:8px}
+.calc-trova input{width:100%;padding:14px 16px;font-size:16px;border:1px solid #cbd5e1;border-radius:6px;background:#fff}
+.calc-trova nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.calc-trova nav a{padding:9px 14px;border:1px solid #e5e7eb;border-radius:20px;background:#fff;font-size:13.5px;font-weight:600;color:var(--navy);text-decoration:none}
+.calc-trova nav a:hover{border-color:var(--gold)}
+.calc-trova p{margin:12px 0 0;font-size:14px;color:#475569}
+.calc-trova p:empty{display:none}
+.calc-card[hidden],.calc-grid[hidden],.cat-header[hidden]{display:none}
 .cat-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px}
 .cat-title{font-family:var(--serif);font-size:32px;color:var(--navy);font-weight:600;margin:0 0 10px}
 .cat-subtitle{font-size:15px;color:#475569;line-height:1.6;max-width:680px;margin:0 auto}
@@ -120,5 +136,21 @@ $calc_base = home_url('/calcolatori');
 .calc-badge{position:absolute;top:-10px;right:14px;background:#065f46;color:#fff;font-size:10px;letter-spacing:.06em;font-weight:700;padding:4px 9px;border-radius:2px;text-transform:uppercase}
 @media (max-width:600px){.calc-grid{grid-template-columns:1fr}.cat-title{font-size:24px}}
 </style>
+
+<script>
+(function(){
+  var campo=document.getElementById('calcCerca'),esito=document.getElementById('calcEsito');if(!campo)return;
+  var norma=function(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
+  // Parole con cui si cerca lo strumento, diverse da quelle della scheda.
+  var altre={'istat-locazione':'affitto canone inquilino','mantenimento-istat':'assegno separazione divorzio','mantenimento-orientativo':'assegno separazione divorzio','tfr':'liquidazione lavoro','svalutazione':'rivalutazione','interessi-moratori':'fattura ritardo pagamento mora','pignoramento-stipendio-pensione':'debiti quinto','imposta-successione':'eredita tasse','quote-ereditarie':'eredita testamento','usufrutto-nuda-proprieta':'casa donazione','micropermanenti':'incidente danno biologico risarcimento','macropermanenti':'incidente danno biologico risarcimento','inail':'infortunio lavoro','aqp':'acqua bolletta','parcella-civile':'avvocato preventivo','parcella-penale':'avvocato preventivo','scadenze':'termini udienza ricorso','sfratti':'affitto inquilino'};
+  var schede=[].slice.call(document.querySelectorAll('.calc-card')).map(function(c){var s=c.getAttribute('href').replace(/\/$/,'').split('/').pop();return{c:c,t:norma(c.textContent+' '+s+' '+(altre[s]||''))};});
+  campo.addEventListener('input',function(){
+    var parole=norma(campo.value).split(/\s+/).filter(Boolean),n=0;
+    schede.forEach(function(x){var si=parole.every(function(p){return x.t.indexOf(p)>-1;});x.c.hidden=!si;if(si)n++;});
+    document.querySelectorAll('.calc-grid').forEach(function(g){var v=!g.querySelector('.calc-card:not([hidden])');g.hidden=v;var h=g.previousElementSibling;if(h&&h.classList.contains('cat-header'))h.hidden=v;});
+    esito.textContent=!parole.length?'':n===0?'Nessun calcolatore con queste parole: provi con un termine diverso.':n===1?'1 calcolatore trovato':n+' calcolatori trovati';
+  });
+})();
+</script>
 
 <?php get_footer();
