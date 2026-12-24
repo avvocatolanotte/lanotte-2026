@@ -255,9 +255,11 @@ function valutaRicorso(q, oggi){
   const riscossione = CON_MATERIA.includes(q.atto);
   if (riscossione && q.materia === 'altro') return {stop: 'Per multe, contributi INPS e altre somme che non sono imposte decide un altro giudice e i termini sono diversi, spesso più brevi di 60 giorni. Faccia controllare l’atto al più presto.'};
   if (riscossione && q.materia === 'nonso') return {stop: 'Prima bisogna sapere che cosa viene chiesto: per multe e contributi i termini sono spesso più brevi di 60 giorni. Lo trova nel dettaglio delle somme, all’interno dell’atto.'};
-  if (q.modo === 'giacenza') return {stop: 'Se l’atto non è stato consegnato subito, la notifica può valere da una data precedente al ritiro. Servono la busta e gli avvisi del postino: li conservi e li faccia controllare al più presto.'};
-  if (q.modo === 'pecpiena') return {stop: 'Se la casella PEC era piena o non funzionava, la notifica può valere anche senza che il messaggio sia arrivato, e la data dipende da chi è il destinatario e da come si è proceduto. Serve una verifica.'};
-  if (q.modo === 'nonso') return {stop: 'Senza la data esatta non si può calcolare il termine. La trova nella ricevuta PEC, nella busta, nella relata di notifica o chiedendo copia degli atti all’ufficio.'};
+  if (q.atto === 'accertamento' && q.adesione === 'chiusa') return {stop: 'Con la rinuncia formale la sospensione viene meno; con l’accordo perfezionato l’avviso perde efficacia. La data dipende dai documenti firmati: li faccia controllare al più presto.'};
+  const cinque = q.atto === 'intimazione' ? ' Intanto tenga presente che l’intimazione chiede di pagare entro 5 giorni: poi può iniziare il pignoramento.' : '';
+  if (q.modo === 'giacenza') return {stop: 'Se l’atto non è stato consegnato subito, la notifica può valere da una data precedente al ritiro. Servono la busta e gli avvisi del postino: li conservi e li faccia controllare al più presto.' + cinque};
+  if (q.modo === 'pecpiena') return {stop: 'Se la casella PEC era piena o non funzionava, la notifica può valere anche senza che il messaggio sia arrivato, e la data dipende da chi è il destinatario e da come si è proceduto. Serve una verifica.' + cinque};
+  if (q.modo === 'nonso') return {stop: 'Senza la data esatta non si può calcolare il termine. La trova nella ricevuta PEC, nella busta, nella relata di notifica o chiedendo copia degli atti all’ufficio.' + cinque};
   if (!q.data) return {stop: 'Inserisca la data in cui ha ricevuto l’atto.'};
   if (q.data < new Date(2026, 0, 1)) return {stop: 'Questo calcolatore vale per gli atti ricevuti dal 1° gennaio 2026. Per un atto più vecchio il termine è di regola già passato: si può verificare se la notifica era valida e se restano altre strade.'};
 
@@ -267,7 +269,6 @@ function valutaRicorso(q, oggi){
   let scelto = base, sospensione = 0;
 
   if (q.atto === 'accertamento') {
-    if (q.adesione === 'chiusa') return {stop: 'Con la rinuncia formale la sospensione viene meno; con l’accordo perfezionato l’avviso perde efficacia. La data dipende dai documenti firmati: li faccia controllare al più presto.'};
     const chiesta = q.adesione === 'dopo';
     if (chiesta && !q.istanza) return {stop: 'Inserisca la data in cui ha presentato la domanda di adesione.'};
     if (chiesta && q.istanza < q.data) return {stop: 'La domanda di adesione risulta presentata prima dell’avviso: controlli le due date.'};
@@ -296,13 +297,15 @@ function valutaRicorso(q, oggi){
       }
       if (sospensione) {
         scelto = termineRicorso(q.data, 60 + sospensione);
-        avvisi.push('Attenzione: questa data vale solo se la domanda di adesione era ammissibile. Se non lo era, il termine scade il ' + fmtDate(base.target) + '. Faccia controllare l’avviso e la domanda prima di quel giorno.');
+        avvisi.push('Attenzione: questa data vale solo se la domanda di adesione era ammissibile. Se non lo era, il termine ' + (base.target < oggi ? 'è già scaduto il ' + fmtDate(base.target) + '. Faccia controllare subito l’avviso e la domanda.' : 'scade il ' + fmtDate(base.target) + '. Faccia controllare l’avviso e la domanda prima di quel giorno.'));
         avvisi.push('Se si propone ricorso, si rinuncia all’adesione.');
       }
     } else {
-      if (q.schema === 'si') righe.push(['Domanda di adesione entro', fmtDate(limite15)]);
+      if (q.prima === 'si') { /* non può chiederla di nuovo: nessuna data */ }
+      else if (q.schema === 'si') righe.push(['Domanda di adesione entro', fmtDate(limite15)]);
       else if (q.schema === 'no') righe.push(['Domanda di adesione entro', fmtDate(base.target)]);
       else righe.push(['Domanda di adesione', 'entro il ' + fmtDate(limite15) + ' se c’è stato lo schema di atto']);
+      if (q.prima === 'nonso') avvisi.push('La domanda di adesione si può presentare solo se non era già stata chiesta prima dell’avviso.');
       if (q.ente === 'locale') avvisi.push('Per i tributi locali l’adesione è possibile solo se il regolamento dell’ente la prevede.');
     }
   }
@@ -338,7 +341,7 @@ function calcolaRicorso(){
   };
   const r = valutaRicorso(q, oggi);
   // Se la spiegazione non dipende dalla data, la data non è obbligatoria.
-  document.getElementById('rt-data').dataset.facoltativo = valutaRicorso(Object.assign({}, q, {data: oggi, adesione: 'no'}), oggi).stop ? '1' : '';
+  document.getElementById('rt-data').dataset.facoltativo = valutaRicorso(Object.assign({}, q, {data: oggi, adesione: q.adesione === 'chiusa' ? 'chiusa' : 'no'}), oggi).stop ? '1' : '';
   ultimoRicorso = r;
   const righe = document.getElementById('rt-righe');
   righe.textContent = '';
