@@ -250,7 +250,7 @@ WordPress → menu sinistro → **Servizi online** → Aggiungi nuovo:
 7. **Gradiente icona**: navy / amber / red / green / pink / blue / purple
 8. **Caratteristiche**: ripetitore con max 5 voci (es. "Verbalizzazione scritta", "Calendario online")
 9. **Codice SKU**: codice univoco (es. `CONS-VIDEOCALL-30`) — usato nel carrello
-10. **Prezzo orientativo** (opzionale): es. "da € 80 + IVA". ⚠️ Ricorda: art. 11 D.Lgs. 216/2026 → preventivo scritto personalizzato, no listini fissi
+10. **Prezzo orientativo** (opzionale): es. "da € 80 + IVA". ⚠️ Ricorda: art. 11, comma 4, D.Lgs. 216/2026 → il costo prevedibile va comunicato per iscritto, distinguendo oneri, spese e compenso
 11. **In evidenza**: spunta per badge "★ In evidenza"
 12. **Servizio attivo**: deseleziona per nasconderlo temporaneamente
 13. Pubblica → compare in `/servizi-online/`.

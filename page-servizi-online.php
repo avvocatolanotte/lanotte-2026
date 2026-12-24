@@ -52,7 +52,7 @@ $icon_colors = [
       <span style="color:#b89968">Servizi online</span>
     </nav>
     <h1 style="font-family:var(--serif);font-size:54px;font-weight:600;line-height:1.05;margin:0 0 22px;letter-spacing:-.5px">Servizi legali<br><em style="font-style:italic;color:#d4b87f">a richiesta online</em></h1>
-    <p style="font-size:18px;line-height:1.6;color:#cbd5e1;max-width:580px;margin:0">Selezioni i servizi di interesse e li aggiunga alla richiesta. Riceverà un <strong style="color:#fff">preventivo scritto personalizzato</strong> entro 48 ore lavorative, conforme all'art. 11 D.Lgs. 216/2026.</p>
+    <p style="font-size:18px;line-height:1.6;color:#cbd5e1;max-width:580px;margin:0">Selezioni i servizi di interesse e li aggiunga alla richiesta. Riceverà un <strong style="color:#fff">preventivo scritto personalizzato</strong> entro 48 ore lavorative (art. 11 D.Lgs. 216/2026).</p>
   </div>
 </section>
 
@@ -61,7 +61,7 @@ $icon_colors = [
   <div class="container" style="display:flex;align-items:flex-start;gap:14px">
     <svg width="22" height="22" fill="none" stroke="#92400e" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
     <div style="font-size:13.5px;color:#78350f;line-height:1.55">
-      <strong>Servizi non vendibili a prezzo fisso indeterminato.</strong> Ai sensi dell'art. 11 D.Lgs. 216/2026 ogni prestazione è soggetta a <strong>preventivo scritto personalizzato</strong>.
+      <strong>Compensi chiari.</strong> Prima dell'incarico lo Studio comunica per iscritto la prevedibile misura del costo, distinguendo oneri, spese e compenso (art. 11, comma 4, D.Lgs. 216/2026).
     </div>
   </div>
 </section>
@@ -124,7 +124,7 @@ $icon_colors = [
         </ul>
         <?php endif; ?>
         <?php if ($prezzo): ?>
-        <div class="srv-prezzo"><?php echo esc_html($prezzo); ?> <small style="display:block;font-size:11px;color:#94a3b8;font-weight:400;margin-top:2px">Orientativo — preventivo personalizzato ex D.Lgs. 216/2026</small></div>
+        <div class="srv-prezzo"><?php echo esc_html($prezzo); ?> <small style="display:block;font-size:11px;color:#94a3b8;font-weight:400;margin-top:2px">Orientativo — segue preventivo scritto</small></div>
         <?php endif; ?>
         <?php if ($area_id): $area_link = get_permalink($area_id); ?>
         <a href="<?php echo esc_url($area_link); ?>" class="srv-area-link">L’area di attività →</a>

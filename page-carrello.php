@@ -18,7 +18,7 @@ get_header();
       <span style="color:#b89968">Richiesta preventivo</span>
     </nav>
     <h1 style="font-family:var(--serif);font-size:44px;font-weight:600;line-height:1.1;margin:0 0 14px;color:#fff">Richiesta di preventivo scritto</h1>
-    <p style="font-size:17px;color:#cbd5e1;max-width:720px;margin:0;line-height:1.6">Ai sensi dell'art. 11 D.Lgs. 216/2026, ogni prestazione e preceduta da preventivo scritto personalizzato. Compili la richiesta indicando i servizi di interesse: lo Studio rispondera entro 48 ore lavorative.</p>
+    <p style="font-size:17px;color:#cbd5e1;max-width:720px;margin:0;line-height:1.6">Prima di ogni incarico lo Studio invia un preventivo scritto (art. 11 D.Lgs. 216/2026). Compili la richiesta indicando i servizi di interesse: lo Studio risponderà entro 48 ore lavorative.</p>
   </div>
 </section>
 
@@ -78,7 +78,7 @@ get_header();
               </label>
               <label class="checkbox-line">
                 <input type="checkbox" name="preventivo" required>
-                <span>Ho preso atto che la richiesta non costituisce conferimento d'incarico e che ricevero un preventivo scritto personalizzato ex art. 11 D.Lgs. 216/2026. *</span>
+                <span>Ho preso atto che la richiesta non costituisce conferimento d'incarico e che riceverò un preventivo scritto (art. 11 D.Lgs. 216/2026). *</span>
               </label>
             </fieldset>
 
@@ -194,7 +194,7 @@ get_header();
     const data=new FormData(this);
     const subject='Richiesta preventivo - '+data.get('nome')+' ('+cart.length+' servizi)';
     const lines=[
-      'RICHIESTA DI PREVENTIVO ex art. 11 D.Lgs. 216/2026',
+      'RICHIESTA DI PREVENTIVO (art. 11 D.Lgs. 216/2026)',
       '',
       'DATI RICHIEDENTE',
       'Nome e cognome: '+data.get('nome'),
@@ -206,7 +206,7 @@ get_header();
       'SERVIZI RICHIESTI ('+cart.length+')'
     ];
     cart.forEach(function(i,n){lines.push((n+1)+'. '+i.name+' ['+i.sku+']');});
-    lines.push('', 'DESCRIZIONE DELLA QUESTIONE', data.get('descrizione'), '', 'URGENZA: '+data.get('urgenza'), '', 'CONSENSI', 'Privacy accettata', 'Preventivo scritto ex art. 11 D.Lgs. 216/2026 accettato', '', 'Inviato dal sito studiolegalelanotte.it', 'Data: '+new Date().toLocaleString('it-IT'));
+    lines.push('', 'DESCRIZIONE DELLA QUESTIONE', data.get('descrizione'), '', 'URGENZA: '+data.get('urgenza'), '', 'CONSENSI', 'Privacy accettata', 'Presa d\'atto: la richiesta non è conferimento d\'incarico; seguirà preventivo scritto (art. 11 D.Lgs. 216/2026)', '', 'Inviato dal sito studiolegalelanotte.it', 'Data: '+new Date().toLocaleString('it-IT'));
     window.location.href='mailto:'+emailTo+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
   });
   render();

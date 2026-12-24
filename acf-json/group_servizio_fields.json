@@ -113,7 +113,7 @@
       "label": "Prezzo orientativo (opzionale)",
       "name": "prezzo_indicativo",
       "type": "text",
-      "instructions": "ATTENZIONE: ai sensi dell'art. 11 D.Lgs. 216/2026 il compenso è soggetto a preventivo scritto personalizzato. Inserire solo una forbice indicativa (es. 'da € 80 + IVA') o lasciare vuoto.",
+      "instructions": "ATTENZIONE: prima dell'incarico il costo prevedibile va comunicato per iscritto (art. 11, comma 4, D.Lgs. 216/2026). Inserire solo una forbice indicativa (es. 'da € 80 + IVA') o lasciare vuoto.",
       "maxlength": 60
     },
     {

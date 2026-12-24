@@ -87,7 +87,7 @@ get_header();
   <div class="container">
     <span style="display:inline-block;padding:6px 14px;background:rgba(184,153,104,.18);border:1px solid rgba(184,153,104,.4);border-radius:2px;font-size:11px;letter-spacing:.14em;color:#d4b87f;font-weight:600;text-transform:uppercase;margin-bottom:18px">Catalogo prestazioni · Preventivo a richiesta</span>
     <h2 style="font-family:var(--serif);font-size:42px;font-weight:600;margin:0 0 20px;color:#fff">Servizi legali <em style="font-style:italic;color:#d4b87f">a richiesta online</em></h2>
-    <p style="font-size:16px;color:#cbd5e1;max-width:680px;margin:0">Selezioni i servizi di interesse e li aggiunga alla richiesta. Riceverà un <strong style="color:#fff">preventivo scritto personalizzato entro 48 ore</strong>.</p>
+    <p style="font-size:16px;color:#cbd5e1;max-width:680px;margin:0">Selezioni i servizi di interesse e li aggiunga alla richiesta. Riceverà un <strong style="color:#fff">preventivo scritto personalizzato entro 48 ore lavorative</strong>.</p>
   </div>
 </section>
 
@@ -202,7 +202,7 @@ get_header();
 #cwList li{font-size:13px;color:#475569;padding:6px 0;border-bottom:1px solid #f8fafc;display:flex;justify-content:space-between;gap:8px}
 #cwList li button{background:none;border:0;color:#dc2626;cursor:pointer;font-size:16px}
 .cart-widget-cta{width:100%;text-align:center;display:block}
-@media (max-width:600px){.cart-widget{left:16px;right:16px;width:auto;bottom:16px}}
+@media (max-width:700px){.cart-widget{left:16px;right:16px;width:auto;bottom:84px}} /* sopra la barra dei contatti */
 </style>
 
 <script>
