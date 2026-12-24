@@ -38,7 +38,7 @@
           <label for="rt-atto">1 · Che atto ha ricevuto?</label>
           <select id="rt-atto">
             <option value="accertamento">Avviso di accertamento o di rettifica, atto di recupero</option>
-            <option value="liquidazione">Avviso di liquidazione o atto con sole sanzioni</option>
+            <option value="liquidazione">Avviso di liquidazione o atto con sole sanzioni tributarie</option>
             <option value="cartella">Cartella di pagamento</option>
             <option value="intimazione">Intimazione di pagamento</option>
             <option value="fermo">Fermo amministrativo o ipoteca (anche il preavviso)</option>
@@ -53,10 +53,10 @@
         <div class="form-field" id="rt-materia-box" style="display:none">
           <label for="rt-materia">Che cosa viene chiesto nell’atto?</label>
           <select id="rt-materia">
-            <option value="tributi">Solo imposte e tasse</option>
+            <option value="nonso">Non lo so</option>
+            <option value="tributi">Solo imposte, tasse e relative sanzioni</option>
             <option value="misto">Imposte insieme a multe, contributi o altro</option>
             <option value="altro">Solo multe, contributi INPS o altre somme</option>
-            <option value="nonso">Non lo so</option>
           </select>
         </div>
 
@@ -98,12 +98,22 @@
           </div>
 
           <div class="form-field">
-            <label for="rt-adesione">6 · Ha presentato domanda di accertamento con adesione?</label>
+            <label for="rt-prima">6 · Aveva già chiesto l’adesione prima dell’avviso?</label>
+            <select id="rt-prima">
+              <option value="nonso">Non lo so</option>
+              <option value="no">No</option>
+              <option value="si">Sì, sullo schema di atto o dopo una verifica</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="rt-adesione">7 · Dopo aver ricevuto l’avviso, ha chiesto l’accertamento con adesione?</label>
             <select id="rt-adesione">
               <option value="no">No, o non ancora</option>
-              <option value="dopo">Sì, dopo aver ricevuto l’avviso</option>
-              <option value="prima">Sì, prima dell’avviso (sullo schema di atto o dopo una verifica)</option>
+              <option value="dopo">Sì, la domanda è stata presentata</option>
+              <option value="chiusa">Sì, ma poi ho rinunciato o ho firmato l’accordo</option>
             </select>
+            <p class="rt-help">Per registro, successioni e donazioni conta anche la domanda di un altro obbligato.</p>
           </div>
 
           <div class="form-field" id="rt-istanza-box" style="display:none">
@@ -137,7 +147,7 @@
         <li><strong>Agosto non si conta.</strong> Dal 1° al 31 agosto il termine è sospeso (art. 1 L. 742/1969).</li>
         <li><strong>Sabato, domenica e festivi.</strong> Se l’ultimo giorno cade in uno di questi, si passa al primo giorno non festivo (art. 155 c.p.c.). Se così si entra in agosto, si arriva a settembre (Cass. 18975/2021).</li>
         <li><strong>Domanda di adesione.</strong> Se è ammessa, sospende il termine per 90 giorni; per soli 30 giorni se l’avviso è stato preceduto dallo schema di atto. In questo secondo caso va presentata entro 15 giorni dalla notifica dell’avviso (art. 6 D.Lgs. 218/1997; dal 1° gennaio 2027 art. 351 D.Lgs. 141/2026).</li>
-        <li><strong>Dopo la notifica del ricorso</strong> restano 30 giorni per depositarlo presso la Corte di Giustizia Tributaria (art. 22 D.Lgs. 546/1992; dal 1° gennaio 2027 art. 68 D.Lgs. 175/2024).</li>
+        <li><strong>A chi si notifica.</strong> Il ricorso si notifica all’ente che ha emesso l’atto, non al giudice. Dopo la notifica restano 30 giorni per depositarlo presso la Corte di Giustizia Tributaria (art. 22 D.Lgs. 546/1992; dal 1° gennaio 2027 art. 68 D.Lgs. 175/2024).</li>
       </ul>
       <p>Il ricorso, da solo, non blocca la riscossione: la sospensione va chiesta. Anche il termine per pagare o per avere sanzioni ridotte va controllato a parte.</p>
     </div>
@@ -234,31 +244,39 @@ function termineRicorso(notifica, giorni){
 }
 function piuGiorni(d, n){ const x = new Date(d); x.setDate(x.getDate() + n); return x; }
 
+// Atti che possono chiedere anche somme diverse dalle imposte: prima si chiede che cosa contengono.
+const CON_MATERIA = ['liquidazione', 'cartella', 'intimazione', 'fermo'];
+
 /** Tutto il ragionamento, senza toccare la pagina: {stop} oppure {scadenza, righe, avvisi}. */
 function valutaRicorso(q, oggi){
   if (q.atto === 'schema') return {stop: 'Lo schema di atto non si impugna: è una bozza. L’ufficio deve concedere almeno 60 giorni per le osservazioni (art. 6-bis L. 212/2000). Per chiedere l’accertamento con adesione, invece, ci sono 30 giorni da quando lo ha ricevuto.'};
-  if (q.atto === 'silenzio') return {stop: 'Qui non valgono i 60 giorni. Se l’ufficio non risponde a una domanda di rimborso, il ricorso si può proporre dal novantesimo giorno dopo la domanda e finché il diritto non è prescritto. Serve una verifica dei documenti.'};
+  if (q.atto === 'silenzio') return {stop: 'Qui non valgono i 60 giorni. Se l’ufficio non risponde a una domanda di rimborso, il ricorso si può proporre dopo il novantesimo giorno dalla domanda e finché il diritto non è prescritto. Serve una verifica dei documenti.'};
   if (q.atto === 'altro') return {stop: 'Per questo atto non possiamo indicare una data affidabile. Legga nell’atto il termine e il giudice indicati e faccia controllare il documento al più presto.'};
-  const riscossione = ['cartella', 'intimazione', 'fermo'].includes(q.atto);
+  const riscossione = CON_MATERIA.includes(q.atto);
   if (riscossione && q.materia === 'altro') return {stop: 'Per multe, contributi INPS e altre somme che non sono imposte decide un altro giudice e i termini sono diversi, spesso più brevi di 60 giorni. Faccia controllare l’atto al più presto.'};
   if (riscossione && q.materia === 'nonso') return {stop: 'Prima bisogna sapere che cosa viene chiesto: per multe e contributi i termini sono spesso più brevi di 60 giorni. Lo trova nel dettaglio delle somme, all’interno dell’atto.'};
   if (q.modo === 'giacenza') return {stop: 'Se l’atto non è stato consegnato subito, la notifica può valere da una data precedente al ritiro. Servono la busta e gli avvisi del postino: li conservi e li faccia controllare al più presto.'};
-  if (q.modo === 'pecpiena') return {stop: 'Se la casella PEC era piena o non funzionava, la notifica può valere anche senza che il messaggio sia arrivato, e la data si ricava dalla pubblicazione sul sito InfoCamere. Serve una verifica.'};
+  if (q.modo === 'pecpiena') return {stop: 'Se la casella PEC era piena o non funzionava, la notifica può valere anche senza che il messaggio sia arrivato, e la data dipende da chi è il destinatario e da come si è proceduto. Serve una verifica.'};
   if (q.modo === 'nonso') return {stop: 'Senza la data esatta non si può calcolare il termine. La trova nella ricevuta PEC, nella busta, nella relata di notifica o chiedendo copia degli atti all’ufficio.'};
   if (!q.data) return {stop: 'Inserisca la data in cui ha ricevuto l’atto.'};
-  if (q.data < new Date(2025, 0, 1)) return {stop: 'Questo calcolatore vale per gli atti ricevuti dal 1° gennaio 2025. Per un atto più vecchio il termine è di regola già passato: si può verificare se la notifica era valida e se restano altre strade.'};
+  if (q.data < new Date(2026, 0, 1)) return {stop: 'Questo calcolatore vale per gli atti ricevuti dal 1° gennaio 2026. Per un atto più vecchio il termine è di regola già passato: si può verificare se la notifica era valida e se restano altre strade.'};
 
+  const fineOggi = new Date(oggi); fineOggi.setHours(23, 59, 59);
   const righe = [['Atto ricevuto il', fmtDate(q.data)]], avvisi = [];
   const base = termineRicorso(q.data, 60);
   let scelto = base, sospensione = 0;
 
   if (q.atto === 'accertamento') {
+    if (q.adesione === 'chiusa') return {stop: 'Con la rinuncia formale la sospensione viene meno; con l’accordo perfezionato l’avviso perde efficacia. La data dipende dai documenti firmati: li faccia controllare al più presto.'};
     const chiesta = q.adesione === 'dopo';
     if (chiesta && !q.istanza) return {stop: 'Inserisca la data in cui ha presentato la domanda di adesione.'};
-    if (chiesta && q.istanza < q.data) return {stop: 'La domanda di adesione risulta presentata prima dell’avviso: controlli le due date, oppure scelga «Sì, prima dell’avviso».'};
+    if (chiesta && q.istanza < q.data) return {stop: 'La domanda di adesione risulta presentata prima dell’avviso: controlli le due date.'};
+    if (chiesta && q.istanza > fineOggi) return {stop: 'La data della domanda di adesione è nel futuro. Finché la domanda non è presentata il termine non è sospeso: scelga «No, o non ancora».'};
     const limite15 = piuGiorni(q.data, 15);
-    if (q.adesione === 'prima') {
-      avvisi.push('Chi ha già chiesto l’adesione prima dell’avviso non può chiederla di nuovo dopo: il termine resta di 60 giorni.');
+    if (q.prima === 'si') {
+      avvisi.push('Chi ha già chiesto l’adesione prima dell’avviso non può chiederla di nuovo dopo: una seconda domanda non sospende il termine, che resta di 60 giorni.');
+    } else if (chiesta && q.prima === 'nonso') {
+      avvisi.push('Se l’adesione era già stata chiesta prima dell’avviso, la seconda domanda non sospende il termine. Non sapendolo, per prudenza non contiamo alcuna sospensione.');
     } else if (chiesta) {
       if (q.istanza > base.target) {
         avvisi.push('La domanda di adesione risulta presentata dopo la scadenza del ricorso: non sospende il termine.');
@@ -266,7 +284,7 @@ function valutaRicorso(q, oggi){
         sospensione = 90;
       } else if (q.istanza <= limite15) {
         sospensione = 30;
-        if (q.schema === 'nonso') avvisi.push('Non sapendo se c’è stato lo schema di atto, abbiamo contato solo 30 giorni di sospensione: è la data più prudente. Senza schema di atto i giorni sarebbero 90.');
+        if (q.schema === 'nonso') avvisi.push('Non sapendo se c’è stato lo schema di atto, abbiamo contato solo 30 giorni di sospensione. Senza schema di atto i giorni sarebbero 90.');
       } else {
         avvisi.push(q.schema === 'si'
           ? 'Con lo schema di atto la domanda va presentata entro 15 giorni dalla notifica dell’avviso. La Sua risulta successiva: per prudenza non contiamo alcuna sospensione.'
@@ -278,7 +296,8 @@ function valutaRicorso(q, oggi){
       }
       if (sospensione) {
         scelto = termineRicorso(q.data, 60 + sospensione);
-        avvisi.push('La sospensione vale solo se la domanda era ammissibile. Se nel frattempo si propone ricorso, si rinuncia all’adesione.');
+        avvisi.push('Attenzione: questa data vale solo se la domanda di adesione era ammissibile. Se non lo era, il termine scade il ' + fmtDate(base.target) + '. Faccia controllare l’avviso e la domanda prima di quel giorno.');
+        avvisi.push('Se si propone ricorso, si rinuncia all’adesione.');
       }
     } else {
       if (q.schema === 'si') righe.push(['Domanda di adesione entro', fmtDate(limite15)]);
@@ -289,15 +308,17 @@ function valutaRicorso(q, oggi){
   }
 
   righe.push(['Termine ordinario', '60 giorni']);
-  if (sospensione) righe.push(['Sospensione per adesione', '+' + sospensione + ' giorni']);
+  if (sospensione) righe.push(['Scadenza senza adesione', fmtDate(base.target)], ['Sospensione per adesione', '+' + sospensione + ' giorni']);
   if (scelto.agosto) righe.push(['Sospensione di agosto', '+' + scelto.agosto + ' giorni']);
   if (scelto.proroga) righe.push(['Sabato o festivo', 'Scadenza spostata']);
   righe.push(['Deposito del ricorso', 'entro 30 giorni dalla sua notifica']);
 
   if (riscossione && q.materia === 'misto') avvisi.unshift('La data vale solo per le imposte. Per multe, contributi e altre voci decide un altro giudice, con termini spesso più brevi: faccia controllare l’atto al più presto.');
   if (q.modo === 'altri') avvisi.unshift('L’atto è stato consegnato a un’altra persona: abbiamo contato dal giorno di consegna, la data più prudente. Conservi la busta e la relata.');
-  if (q.atto === 'intimazione') avvisi.push('Anche l’intimazione va contestata nei 60 giorni: se non lo si fa, il debito si consolida (Cass. 6436/2025).');
-  if (q.data > oggi) avvisi.unshift('La data inserita è nel futuro: la controlli.');
+  if (q.atto === 'fermo') avvisi.push('Il preavviso dà di regola 30 giorni per pagare o chiedere una rateizzazione prima del fermo o dell’ipoteca: è un termine diverso da quello del ricorso.');
+  if (q.atto === 'diniego') avvisi.push('Il termine riguarda il rifiuto. La richiesta di annullamento all’ufficio non sospende il termine per contestare l’atto originario.');
+  if (q.atto === 'intimazione') avvisi.push('L’intimazione chiede di pagare entro 5 giorni: poi può iniziare il pignoramento, anche se il termine per il ricorso non è scaduto.', 'Anche l’intimazione va contestata nei 60 giorni: se non lo si fa, il debito si consolida (Cass. 6436/2025).');
+  if (q.data > fineOggi) avvisi.unshift('La data inserita è nel futuro: la controlli.');
   if (scelto.target < oggi) avvisi.unshift('Questa data è già passata. Un ricorso ora sarebbe di regola inammissibile: conviene verificare se la notifica era valida e se restano altre strade.');
   avvisi.push('Controlli il termine scritto nell’atto: se le due date non coincidono, consideri la più vicina.');
   return {scadenza: scelto.target, righe, avvisi};
@@ -307,14 +328,17 @@ function valore(id){ return document.getElementById(id).value; }
 let ultimoRicorso = null;
 function calcolaRicorso(){
   const atto = valore('rt-atto');
-  document.getElementById('rt-materia-box').style.display = ['cartella', 'intimazione', 'fermo'].includes(atto) ? 'block' : 'none';
+  document.getElementById('rt-materia-box').style.display = CON_MATERIA.includes(atto) ? 'block' : 'none';
   document.getElementById('rt-adesione-box').style.display = atto === 'accertamento' ? 'block' : 'none';
   document.getElementById('rt-istanza-box').style.display = valore('rt-adesione') === 'dopo' ? 'block' : 'none';
   const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
-  const r = valutaRicorso({
+  const q = {
     atto, materia: valore('rt-materia'), modo: valore('rt-modo'), ente: valore('rt-ente'), schema: valore('rt-schema'),
-    adesione: valore('rt-adesione'), data: leggiData(valore('rt-data')), istanza: leggiData(valore('rt-istanza'))
-  }, oggi);
+    prima: valore('rt-prima'), adesione: valore('rt-adesione'), data: leggiData(valore('rt-data')), istanza: leggiData(valore('rt-istanza'))
+  };
+  const r = valutaRicorso(q, oggi);
+  // Se la spiegazione non dipende dalla data, la data non è obbligatoria.
+  document.getElementById('rt-data').dataset.facoltativo = valutaRicorso(Object.assign({}, q, {data: oggi, adesione: 'no'}), oggi).stop ? '1' : '';
   ultimoRicorso = r;
   const righe = document.getElementById('rt-righe');
   righe.textContent = '';

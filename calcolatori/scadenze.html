@@ -596,6 +596,7 @@ function calcola(){
   }
   if (anticipoApplicato) {
     avvisi.push('La scadenza calcolata cadeva ' + fmtData(anticipoApplicato).toLowerCase() + ', giorno non lavorativo: per i termini a ritroso è anticipata al giorno lavorativo precedente.');
+    if (applicaFeriale && isSospensioneFeriale(target)) avvisi.push('Il giorno indicato cade in agosto, durante la sospensione feriale: per prudenza consideri il 31 luglio.');
   } else if (direzione === 'ritroso' && !applicaProroga && isFestivo(target, false)) {
     avvisi.push('La data cade in un giorno non lavorativo: con la casella della proroga attiva il calcolatore la anticipa al giorno lavorativo precedente.');
   }
