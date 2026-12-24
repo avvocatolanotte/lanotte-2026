@@ -543,9 +543,10 @@ function calcola(){
   // Proroga al primo giorno non festivo, solo per i termini in avanti.
   let prorogaApplicata = false;
   if (applicaProroga && direzione === 'avanti') {
-    while (isFestivo(target, penale)) {
+    // Se la proroga di fine luglio entra in agosto, anche agosto è sospeso: si arriva a settembre (Cass. 18975/2021).
+    while (isFestivo(target, penale) || (applicaFeriale && isSospensioneFeriale(target))) {
+      if (applicaFeriale && isSospensioneFeriale(target)) giorniSospensione++; else prorogaApplicata = true;
       target.setDate(target.getDate() + 1);
-      prorogaApplicata = true;
     }
   }
   // Termini a ritroso: nessuna proroga; se la data cade in un giorno non lavorativo lo si segnala.

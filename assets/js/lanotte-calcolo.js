@@ -23,14 +23,14 @@
     'mantenimento-orientativo': '#mo-range', 'micropermanenti': '#calc-totale',
     'opposizione-decreto-ingiuntivo': '#od-scadenza', 'parcella-civile': '#calc-totale', 'parcella-penale': '#calc-totale',
     'pignoramento-stipendio-pensione': '#pig-quota', 'prescrizione-crediti': '#pc-scadenza',
-    'quote-ereditarie': '#qe-legittima-righe', 'scadenze': '#calc-data-finale', 'sfratti': '#calc-totale',
+    'quote-ereditarie': '#qe-legittima-righe', 'ricorso-tributario': '#rt-scadenza', 'scadenze': '#calc-data-finale', 'sfratti': '#calc-totale',
     'spese-straordinarie-figli': '#sf-rimborso', 'stragiudiziale': '#calc-totale', 'svalutazione': '#risultati',
     'tfr': '#tfr-totale', 'timeline-marchio': '#risultati', 'usufrutto-nuda-proprieta': '#uf-val-diritto'
   };
   // Campi senza i quali il risultato non ha senso: vuoti, fermano il calcolo (i campi facoltativi restano facoltativi).
   var OBBLIGATORI = ('cu-valore calc-ip calc-eta conc-eta imps-attivo imps-percentuale imps-quota in-grado in-eta od-data od-custom ' +
     'pc-decorrenza pc-custom calc-data custom-giorni calc-valore mor-canone mor-mesi mo-a mo-b mo-figli pig-netto pig-assegno sf-importo ' +
-    'sf-custom-a uf-valore cmClassi cmPaesi dataDeposito').split(' ');
+    'sf-custom-a rt-data rt-istanza uf-valore cmClassi cmPaesi dataDeposito').split(' ');
   // Inviti per i calcolatori che accanto al risultato non hanno un collegamento allo Studio.
   var INVITO = {
     'quote-ereditarie': 'Testamento, donazioni e debiti possono cambiare le quote. Può chiedere allo Studio di esaminare i documenti della successione.',

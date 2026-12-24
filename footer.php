@@ -118,6 +118,7 @@ if (!defined('ABSPATH')) exit;
             'inail'                           => 'Indennizzo INAIL',
             'pignoramento-stipendio-pensione' => 'Pignoramento stipendio e pensione',
             'opposizione-decreto-ingiuntivo'  => 'Opposizione a decreto ingiuntivo',
+            'ricorso-tributario'              => 'Termini del ricorso tributario',
             'prescrizione-crediti'            => 'Prescrizione dei crediti',
             'interessi-legali'                => 'Calcolo interessi legali',
             'interessi-moratori'              => 'Interessi moratori e soglia usura',

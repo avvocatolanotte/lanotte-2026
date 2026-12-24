@@ -253,6 +253,7 @@ html,body{overflow-x:clip}
         <ul>
           <li><a href="<?php echo esc_url(home_url('/calcolatori/scadenze/')); ?>"><?php echo lanotte_icona('calendario'); ?>Scadenze Processuali</a></li>
           <li><a href="<?php echo esc_url(home_url('/calcolatori/opposizione-decreto-ingiuntivo/')); ?>"><?php echo lanotte_icona('clessidra'); ?>Opposizione Decreto Ingiuntivo</a></li>
+          <li><a href="<?php echo esc_url(home_url('/calcolatori/ricorso-tributario/')); ?>"><?php echo lanotte_icona('ricevuta'); ?>Ricorso Tributario</a></li>
           <li><a href="<?php echo esc_url(home_url('/calcolatori/pignoramento-stipendio-pensione/')); ?>"><?php echo lanotte_icona('euro'); ?>Pignoramento Stipendio/Pensione</a></li>
           <li><a href="<?php echo esc_url(home_url('/calcolatori/prescrizione-crediti/')); ?>"><?php echo lanotte_icona('clessidra'); ?>Prescrizione Crediti</a></li>
           <li><a href="<?php echo esc_url(home_url('/calcolatori/spese-straordinarie-figli/')); ?>"><?php echo lanotte_icona('famiglia'); ?>Spese Straordinarie Figli</a></li>
@@ -346,6 +347,7 @@ html,body{overflow-x:clip}
     <li><a href="<?php echo esc_url(home_url('/calcolatori/interessi-legali/')); ?>"><?php echo lanotte_icona('crescita'); ?>Interessi Legali</a></li>
     <li><a href="<?php echo esc_url(home_url('/calcolatori/scadenze/')); ?>"><?php echo lanotte_icona('calendario'); ?>Scadenze Processuali</a></li>
     <li><a href="<?php echo esc_url(home_url('/calcolatori/opposizione-decreto-ingiuntivo/')); ?>"><?php echo lanotte_icona('clessidra'); ?>Opposizione Decreto Ingiuntivo</a></li>
+    <li><a href="<?php echo esc_url(home_url('/calcolatori/ricorso-tributario/')); ?>"><?php echo lanotte_icona('ricevuta'); ?>Ricorso Tributario</a></li>
     <li><a href="<?php echo esc_url(home_url('/calcolatori/pignoramento-stipendio-pensione/')); ?>"><?php echo lanotte_icona('euro'); ?>Pignoramento Stipendio/Pensione</a></li>
     <li><a href="<?php echo esc_url(home_url('/calcolatori/prescrizione-crediti/')); ?>"><?php echo lanotte_icona('clessidra'); ?>Prescrizione Crediti</a></li>
     <li><a href="<?php echo esc_url(home_url('/calcolatori/imposta-successione/')); ?>"><?php echo lanotte_icona('documento'); ?>Imposta di Successione completa</a></li>

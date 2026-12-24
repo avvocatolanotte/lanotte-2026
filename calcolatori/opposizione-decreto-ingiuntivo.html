@@ -189,9 +189,10 @@ function calcolaOpposizione(){
   const target = risultato.target;
   let prorogaApplicata = false;
   if (proroga) {
-    while (isFestivo(target)) {
+    // Se la proroga di fine luglio entra in agosto, anche agosto è sospeso: si arriva a settembre (Cass. 18975/2021).
+    while (isFestivo(target) || (feriale && isFeriale(target))) {
+      if (feriale && isFeriale(target)) risultato.sospesi++; else prorogaApplicata = true;
       target.setDate(target.getDate() + 1);
-      prorogaApplicata = true;
     }
   }
   document.getElementById('od-scadenza').textContent = fmtDate(target);

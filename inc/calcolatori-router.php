@@ -29,6 +29,7 @@ function lanotte_calcolatori_map() {
         'parcella-penale'      => 'parcella-penale.html',
         'pignoramento-stipendio-pensione' => 'pignoramento-stipendio-pensione.html',
         'prescrizione-crediti' => 'prescrizione-crediti.html',
+        'ricorso-tributario'   => 'ricorso-tributario.html',
         'scadenze'             => 'scadenze.html',
         'spese-straordinarie-figli' => 'spese-straordinarie-figli.html',
         'sfratti'              => 'sfratti.html',
@@ -472,6 +473,17 @@ function lanotte_calcolatori_pages_data() {
                 ['La sospensione feriale si applica sempre?', 'Va verificata in base alla materia e al rito: lo strumento consente di attivarla o disattivarla.'],
             ],
         ],
+        'ricorso-tributario' => [
+            'title' => 'Calcolo termini ricorso tributario: 60 giorni, adesione e agosto (gratuito)',
+            'keyword' => 'calcolo termini ricorso tributario',
+            'service' => 'Diritto tributario',
+            'intro' => 'Ha ricevuto un avviso di accertamento o una cartella? Il calcolatore indica entro quando notificare il ricorso alla Corte di Giustizia Tributaria: 60 giorni dalla notifica, con la sospensione di agosto, la proroga per sabati e festivi e la sospensione di 90 o 30 giorni se è stata presentata una domanda di accertamento con adesione ammissibile. Quando i dati non bastano per una data affidabile, lo dice.',
+            'faq' => [
+                ['Quanto tempo c\'è per contestare un avviso di accertamento o una cartella?', 'Di regola 60 giorni dalla notifica (art. 21 D.Lgs. 546/1992; dal 1° gennaio 2027 art. 67 D.Lgs. 175/2024). Per multe, contributi e altre somme che non sono imposte i termini sono diversi.'],
+                ['La domanda di adesione allunga sempre il termine di 90 giorni?', 'No. Se l\'avviso è stato preceduto dallo schema di atto, la domanda va presentata entro 15 giorni dalla notifica e la sospensione è di 30 giorni. Chi ha già chiesto l\'adesione prima dell\'avviso non può chiederla di nuovo.'],
+                ['Il ricorso blocca il pagamento?', 'No, non da solo. La sospensione dell\'atto va chiesta al giudice, che la concede se ne ricorrono le condizioni, oppure all\'ente.'],
+            ],
+        ],
         'tfr' => [
             'title' => 'Calcolo TFR 2026 – trattamento di fine rapporto con rivalutazione ISTAT (gratuito)',
             'keyword' => 'calcolo tfr',
@@ -734,6 +746,11 @@ function lanotte_area_calcolatori_links($slug) {
         ],
         'previdenza' => [
             'pignoramento-stipendio-pensione' => 'Pignoramento pensione',
+        ],
+        'tributario' => [
+            'ricorso-tributario' => 'Termini del ricorso tributario',
+            'pignoramento-stipendio-pensione' => 'Pignoramento stipendio e pensione',
+            'imposta-successione' => 'Imposta di successione',
         ],
         'proprieta-intellettuale' => [
             'costi-marchio' => 'Costi ufficiali del marchio',
