@@ -668,6 +668,14 @@ footer.site-footer{background:var(--navy-dark);color:#cbd5e1;padding:72px 0 0}
 @media (max-width:700px){.cky-btn-revisit-wrapper{display:none!important}}
 .footer-bottom .lanotte-cookie-scelte{white-space:nowrap}
 
+/* Pagina «Servizi online» (elenco) e sue categorie: stessi margini e caratteri del resto del sito */
+:is(.woocommerce-shop,.tax-product_cat) .content-area{max-width:1200px;margin:0 auto;padding:28px 24px 72px}
+:is(.woocommerce-shop,.tax-product_cat) .woocommerce-products-header__title{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.2vw,46px);line-height:1.15;color:var(--navy);margin:0 0 14px}
+:is(.woocommerce-shop,.tax-product_cat) ul.products li.product .woocommerce-loop-product__title{font-size:17px;line-height:1.35;color:var(--navy)}
+@media(max-width:768px){
+  :is(.woocommerce-shop,.tax-product_cat) .content-area{padding:20px 20px 96px}
+}
+
 /* === Scheda del singolo servizio (WooCommerce) — 1.0.170 ===
    La scheda usciva a tutta larghezza, senza margini, con mezza pagina vuota per l'immagine mancante
    e col pulsante «Scriva su WhatsApp» bianco su fondo chiaro. Misurato il 15/11/2026 a 375 e 1387 px. */
