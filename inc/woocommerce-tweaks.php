@@ -92,3 +92,15 @@ add_action('woocommerce_single_product_summary', function() {
         . '<a class="btn btn-ghost" data-lanotte-event="preventivo_marchio_whatsapp" href="' . esc_url($whatsapp) . '" target="_blank" rel="noopener">Scriva su WhatsApp</a></p>'
         . '</div>';
 }, 31);
+
+// Avvertenza sui compensi in cima all'elenco dei servizi (25/12/2026): la stampa lo snippet WPCode 8181, che cita ancora
+// l'art. 13 L. 247/2012. Dal D.Lgs. 216/2026 la norma è l'art. 11. Si corregge la sola citazione, qui, nei due punti in cui
+// lo snippet la stampa (priorità 5); quando lo snippet sarà aggiornato questa funzione non trova nulla e non cambia nulla.
+function lanotte_avvertenza_compensi($html) {
+    return str_replace('art. 13 della Legge professionale n. 247/2012', 'art. 11 del D.Lgs. 216/2026', (string) $html);
+}
+foreach (['woocommerce_archive_description', 'woocommerce_before_shop_loop'] as $lanotte_gancio) {
+    add_action($lanotte_gancio, function() { ob_start('lanotte_avvertenza_compensi'); }, 4);
+    add_action($lanotte_gancio, function() { if (ob_get_level()) ob_end_flush(); }, 6);
+}
+unset($lanotte_gancio);
