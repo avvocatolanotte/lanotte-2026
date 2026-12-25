@@ -94,8 +94,8 @@ add_action('woocommerce_single_product_summary', function() {
 }, 31);
 
 // Avvertenza sui compensi in cima all'elenco dei servizi (25/12/2026): la stampa lo snippet WPCode 8181, che cita ancora
-// l'art. 13 L. 247/2012. Dal D.Lgs. 216/2026 la norma è l'art. 11. Si corregge la sola citazione, qui, nei due punti in cui
-// lo snippet la stampa (priorità 5); quando lo snippet sarà aggiornato questa funzione non trova nulla e non cambia nulla.
+// l'art. 13 L. 247/2012. Dal D.Lgs. 216/2026 la norma è l'art. 11. Si corregge la sola citazione, qui, dove
+// lo snippet la stampa (priorità 5 e the_content); quando lo snippet sarà aggiornato questa funzione non trova nulla e non cambia nulla.
 function lanotte_avvertenza_compensi($html) {
     return str_replace('art. 13 della Legge professionale n. 247/2012', 'art. 11 del D.Lgs. 216/2026', (string) $html);
 }
@@ -104,3 +104,7 @@ foreach (['woocommerce_archive_description', 'woocommerce_before_shop_loop'] as 
     add_action($lanotte_gancio, function() { if (ob_get_level()) ob_end_flush(); }, 6);
 }
 unset($lanotte_gancio);
+// Terzo punto: lo snippet la mette anche nel testo della pagina quando il negozio passa da the_content (rilievo di Codex).
+add_filter('the_content', function($html) {
+    return function_exists('is_shop') && is_shop() ? lanotte_avvertenza_compensi($html) : $html;
+}, 99);
