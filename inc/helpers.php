@@ -227,7 +227,9 @@ function lanotte_breadcrumbs() {
     } elseif (is_singular('post')) {
         echo '<span>›</span><a href="' . esc_url(get_permalink(get_option('page_for_posts'))) . '">Rassegna</a>';
         echo '<span>›</span>' . esc_html(get_the_title());
-    } elseif (is_home() || is_archive()) {
+    } elseif (is_home()) {
+        echo '<span>›</span>Rassegna giuridica';
+    } elseif (is_archive()) {
         echo '<span>›</span>' . esc_html(wp_get_document_title());
     } elseif (is_page()) {
         echo '<span>›</span>' . esc_html(get_the_title());
@@ -303,3 +305,25 @@ function lanotte_estratto($post = null, $parole = 22) {
     return wp_trim_words($testo, $parole, '…');
 }
 
+
+/** Materie della rassegna: le dieci categorie con più articoli, per arrivare subito al proprio argomento (26/12/2026). */
+function lanotte_materie_rassegna() {
+    $cats = get_categories(['orderby' => 'count', 'order' => 'DESC', 'hide_empty' => true]);
+    if (!$cats || is_wp_error($cats)) return;
+    // Categorie che non sono una materia: restano raggiungibili dagli articoli, qui non aiutano a scegliere.
+    $generiche = ['uncategorized', 'senza-categoria', 'notizie', 'descrizione-servizi', 'materie-di-interesse', 'immobili-in-vendita'];
+    $cats = array_slice(array_filter($cats, fn($c) => !in_array($c->slug, $generiche, true)), 0, 10);
+    if (!$cats) return;
+    echo '<nav class="materie-rassegna" aria-label="Articoli per materia"><span>Per materia</span>';
+    foreach ($cats as $c) echo '<a href="' . esc_url(get_category_link($c)) . '">' . esc_html($c->name) . '</a>';
+    echo '</nav>';
+}
+
+/** Le tre famiglie di materie, una sola volta per il menu e per la pagina «Aree di competenza» (26/12/2026). */
+function lanotte_gruppi_aree() {
+    return [
+        'persona-famiglia'      => ['titolo' => 'Persona e famiglia', 'aree' => ['famiglia-successioni', 'infortunistica-malasanita', 'lavoro', 'previdenza']],
+        'civile-penale'         => ['titolo' => 'Civile e penale', 'aree' => ['diritto-civile', 'diritto-penale', 'condominio', 'bancario']],
+        'impresa-fisco-marchi'  => ['titolo' => 'Impresa, fisco e marchi', 'aree' => ['impresa', 'tributario', 'proprieta-intellettuale', 'internazionale-privato', 'no-profit']],
+    ];
+}

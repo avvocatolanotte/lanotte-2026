@@ -18,6 +18,44 @@ add_action('template_redirect', function() {
     exit;
 }, 1);
 
+/** Pagine vuote rimaste pubblicate e indicizzabili (misura del 26/12/2026): gli articoli stanno nella rassegna. */
+const LANOTTE_PAGINE_VUOTE = ['blog', 'notizie'];
+
+/** Indirizzo della rassegna; stringa vuota se manca o se è essa stessa una delle pagine vuote (così non si crea un giro a vuoto). */
+function lanotte_rassegna_url() {
+    $id  = (int) get_option('page_for_posts');
+    $url = $id ? (string) get_permalink($id) : '';
+    $slug = trim((string) wp_parse_url($url, PHP_URL_PATH), '/');
+    return $url !== '' && !in_array($slug, LANOTTE_PAGINE_VUOTE, true) ? $url : '';
+}
+
+add_action('template_redirect', function() {
+    $uri  = (string) wp_unslash($_SERVER['REQUEST_URI'] ?? '');
+    $slug = trim((string) wp_parse_url($uri, PHP_URL_PATH), '/');
+    if (!in_array($slug, LANOTTE_PAGINE_VUOTE, true)) return;
+    // Se un giorno la pagina avrà un contenuto, il rinvio cessa da solo.
+    $pagina = get_page_by_path($slug);
+    if ($pagina instanceof WP_Post && trim(wp_strip_all_tags((string) $pagina->post_content)) !== '') return;
+    $rassegna = lanotte_rassegna_url();
+    if ($rassegna === '') return;
+    $query = (string) wp_parse_url($uri, PHP_URL_QUERY);
+    wp_safe_redirect($rassegna . ($query !== '' ? '?' . $query : ''), 301);
+    exit;
+}, 1);
+add_filter('aioseo_sitemap_exclude_posts', function($ids) {
+    if (lanotte_rassegna_url() === '') return $ids;
+    foreach (LANOTTE_PAGINE_VUOTE as $slug) {
+        $p = get_page_by_path($slug);
+        if ($p instanceof WP_Post && trim(wp_strip_all_tags((string) $p->post_content)) === '') $ids[] = $p->ID;
+    }
+    return $ids;
+});
+
+// L'elenco dei servizi (/servizi-online/) usciva con titolo H1 «Onorari», nome della pagina assegnata al negozio.
+add_filter('woocommerce_page_title', function($titolo) {
+    return function_exists('is_shop') && is_shop() && !is_search() ? 'Servizi legali online' : $titolo;
+});
+
 // Vecchio slug usato per il recupero crediti: confluisce nell'area civile attiva.
 add_action('template_redirect', function() {
     $path = wp_parse_url(wp_unslash($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
@@ -456,3 +494,29 @@ add_action('wp_head', function () {
     if ($desc) printf('<meta name="twitter:description" content="%s" />' . "\n", esc_attr($desc));
     printf('<meta name="twitter:image" content="%s" />' . "\n", esc_url($img));
 }, 99);
+
+/** Titoli scritti tutti in maiuscolo, difficili da leggere: si cambia solo la forma mostrata, non il testo salvato (26/12/2026). */
+add_filter('the_title', function($titolo, $id = 0) {
+    static $forma = [
+        'avvelenare-gli-animali-e-reato' => 'Avvelenare gli animali è reato',
+        'separazione-o-divorzio-mediante-negoziazione-assistita-da-avvocati' => 'Separazione o divorzio mediante negoziazione assistita da avvocati',
+        'riconoscimento-della-retribuzione-professionale-docenti-rpd-in-favore-degli-insegnanti-precari-assunti-con-contratti-di-lavoro-a-tempo-determinato-brevi-e-saltuari' => 'Riconoscimento della retribuzione professionale docenti (RPD) agli insegnanti precari assunti con contratti a tempo determinato brevi e saltuari',
+        'meno-tasse-sportivi-dilettanti-cori-bande-musicali-dilettantistiche' => 'Meno tasse per sportivi dilettanti, cori e bande musicali dilettantistiche',
+        'false-partite-iva-presunzione-lavoro-subordinato' => 'False partite IVA e presunzione di lavoro subordinato – Non sempre si può simulare un rapporto tra partite IVA, anche se vi è il consenso delle parti',
+        'adozione-revocazione-della-donazione-adozione-speciale' => 'Adozione e revocazione della donazione – Adozione speciale',
+    ];
+    if (is_admin() || !$id) return $titolo;
+    $slug = (string) get_post_field('post_name', $id);
+    if (!isset($forma[$slug])) return $titolo;
+    // Vale solo per il titolo originale esatto (lettere, maiuscole e numeri compresi): se lo si corregge, comanda il nuovo (rilievo di Codex).
+    $originali = [
+        'avvelenare-gli-animali-e-reato' => 'AVVELENAREGLIANIMALIEREATO',
+        'separazione-o-divorzio-mediante-negoziazione-assistita-da-avvocati' => 'SEPARAZIONEODIVORZIOMEDIANTENEGOZIAZIONEASSISTITADAAVVOCATI',
+        'riconoscimento-della-retribuzione-professionale-docenti-rpd-in-favore-degli-insegnanti-precari-assunti-con-contratti-di-lavoro-a-tempo-determinato-brevi-e-saltuari' => 'RICONOSCIMENTODELLARETRIBUZIONEPROFESSIONALEDOCENTIRPDINFAVOREDEGLIINSEGNANTIPRECARIASSUNTICONCONTRATTIDILAVOROATEMPODETERMINATOBREVIESALTUARI',
+        'meno-tasse-sportivi-dilettanti-cori-bande-musicali-dilettantistiche' => 'MENOTASSEPERSPORTIVIDILETTANTICORIEBANDEMUSICALIDILETTANTISTICHE',
+        'false-partite-iva-presunzione-lavoro-subordinato' => 'FalsepartiteIvaepresunzionedilavorosubordinatoNONSEMPRESIPUOSIMULAREUNRAPPORTOTRAPARTITEIVAANCHESEVIEILCONSENSODELLEPARTI',
+        'adozione-revocazione-della-donazione-adozione-speciale' => 'ADOZIONEEREVOCAZIONEDELLADONAZIONEADOZIONESPECIALE',
+    ];
+    $salvato = html_entity_decode((string) get_post_field('post_title', $id, 'raw'), ENT_QUOTES, 'UTF-8');
+    return preg_replace('/[^\p{L}\p{N}]+/u', '', $salvato) === ($originali[$slug] ?? null) ? $forma[$slug] : $titolo;
+}, 10, 2);

@@ -17,11 +17,29 @@ get_header();
 
 <section class="block">
   <div class="container">
-    <div class="areas-grid">
-      <?php while (have_posts()): the_post(); ?>
-        <?php get_template_part('template-parts/area-card'); ?>
-      <?php endwhile; ?>
+    <?php
+    // Stesse tre famiglie del menu «Aree» (26/12/2026). Un'area nuova, non elencata, finisce nell'ultima: non sparisce.
+    $gruppi = lanotte_gruppi_aree();
+    $per_gruppo = array_fill_keys(array_keys($gruppi), []);
+    while (have_posts()) {
+        the_post();
+        $slug = get_post_field('post_name', get_the_ID());
+        $dove = array_key_last($gruppi);
+        foreach ($gruppi as $id => $g) if (in_array($slug, $g['aree'], true)) { $dove = $id; break; }
+        ob_start();
+        get_template_part('template-parts/area-card');
+        $per_gruppo[$dove][$slug] = ob_get_clean();
+    }
+    foreach ($gruppi as $id => $g):
+        if (!$per_gruppo[$id]) continue;
+        $ordine = array_intersect_key(array_flip($g['aree']), $per_gruppo[$id]);
+        $schede = array_replace($ordine, $per_gruppo[$id]);
+    ?>
+    <div class="aree-gruppo" id="<?php echo esc_attr($id); ?>">
+      <h2><?php echo esc_html($g['titolo']); ?></h2>
+      <div class="areas-grid<?php echo count($schede) === 4 ? ' areas-grid-4' : ''; ?>"><?php echo implode('', $schede); ?></div>
     </div>
+    <?php endforeach; ?>
 
     <?php if (function_exists('paginate_links')): ?>
     <div class="pagination" style="text-align:center;margin-top:48px">

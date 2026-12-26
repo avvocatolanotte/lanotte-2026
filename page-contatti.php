@@ -50,50 +50,6 @@ $map_embed_acf = function_exists('get_field') ? get_field('map_embed') : '';
   </div>
 </section>
 
-<!-- MAPPA in primo piano, full width banner -->
-<section style="background:#fff;padding:0">
-  <div class="map-wrap">
-    <?php /* La mappa di Google si carica solo su richiesta (decisione dell'Avvocato, 11/10/2026): prima del clic
-             nessuna richiesta a Google Maps, che riceverebbe l'indirizzo IP e potrebbe impostare propri cookie.
-             Il contenuto di <template> non viene caricato dal browser finché non lo si inserisce nella pagina. */ ?>
-    <div class="map-consenso" id="map-consenso">
-      <p>La mappa è fornita da Google Maps: se la apre, Google riceve il Suo indirizzo IP e può impostare propri cookie.</p>
-      <button type="button" class="map-consenso-btn" id="map-consenso-btn">Visualizzi la mappa</button>
-    </div>
-    <template id="map-sede">
-    <?php if ($map_embed_acf): ?>
-      <?php echo $map_embed_acf; ?>
-    <?php else: ?>
-      <iframe
-        src="https://www.google.com/maps?q=<?php echo esc_attr($indirizzo_query); ?>&output=embed&z=15"
-        width="100%"
-        height="380"
-        style="border:0;display:block"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title="Sede Studio Legale LANOTTE &amp; Partners — Barletta"
-        allowfullscreen></iframe>
-    <?php endif; ?>
-    </template>
-    <script>
-    (function () {
-      var b = document.getElementById('map-consenso-btn');
-      if (!b) return;
-      b.addEventListener('click', function () {
-        var t = document.getElementById('map-sede'), c = document.getElementById('map-consenso');
-        if (!t || !c || !t.content) return;
-        c.parentNode.insertBefore(t.content.cloneNode(true), c);
-        c.parentNode.removeChild(c);
-      });
-    })();
-    </script>
-    <a href="https://www.google.com/maps?q=<?php echo esc_attr($indirizzo_query); ?>" target="_blank" rel="noopener" class="map-cta">
-      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
-      Apra in Google Maps →
-    </a>
-  </div>
-</section>
-
 <section class="block contact" style="padding:60px 0">
   <div class="container contact-grid">
 
@@ -188,6 +144,61 @@ $map_embed_acf = function_exists('get_field') ? get_field('map_embed') : '';
       ?>
     </div>
 
+  </div>
+</section>
+
+<!-- La sede: foto e accesso, prima della mappa (26/12/2026) -->
+<section class="foto-sede" style="background:#fff;padding:0 0 56px">
+  <div class="container foto-sede-riga">
+    <picture><source type="image/webp" srcset="<?php echo esc_url(LANOTTE_THEME_URI); ?>/assets/img/studio/accoglienza.webp"><img src="<?php echo esc_url(LANOTTE_THEME_URI); ?>/assets/img/studio/accoglienza.jpg" alt="L'accoglienza dello Studio a Barletta" width="900" height="600" loading="lazy" decoding="async"></picture>
+    <div>
+      <h2>La sede a Barletta</h2>
+      <p>Viale Falcone e Borsellino, 75. Si riceve per appuntamento, in sede o in videoconsulenza.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAPPA in primo piano, full width banner -->
+<section style="background:#fff;padding:0">
+  <div class="map-wrap">
+    <?php /* La mappa di Google si carica solo su richiesta (decisione dell'Avvocato, 11/10/2026): prima del clic
+             nessuna richiesta a Google Maps, che riceverebbe l'indirizzo IP e potrebbe impostare propri cookie.
+             Il contenuto di <template> non viene caricato dal browser finché non lo si inserisce nella pagina. */ ?>
+    <div class="map-consenso" id="map-consenso">
+      <p>La mappa è fornita da Google Maps: se la apre, Google riceve il Suo indirizzo IP e può impostare propri cookie.</p>
+      <button type="button" class="map-consenso-btn" id="map-consenso-btn">Visualizzi la mappa</button>
+    </div>
+    <template id="map-sede">
+    <?php if ($map_embed_acf): ?>
+      <?php echo $map_embed_acf; ?>
+    <?php else: ?>
+      <iframe
+        src="https://www.google.com/maps?q=<?php echo esc_attr($indirizzo_query); ?>&output=embed&z=15"
+        width="100%"
+        height="380"
+        style="border:0;display:block"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Sede Studio Legale LANOTTE &amp; Partners — Barletta"
+        allowfullscreen></iframe>
+    <?php endif; ?>
+    </template>
+    <script>
+    (function () {
+      var b = document.getElementById('map-consenso-btn');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var t = document.getElementById('map-sede'), c = document.getElementById('map-consenso');
+        if (!t || !c || !t.content) return;
+        c.parentNode.insertBefore(t.content.cloneNode(true), c);
+        c.parentNode.removeChild(c);
+      });
+    })();
+    </script>
+    <a href="https://www.google.com/maps?q=<?php echo esc_attr($indirizzo_query); ?>" target="_blank" rel="noopener" class="map-cta">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+      Apra in Google Maps →
+    </a>
   </div>
 </section>
 

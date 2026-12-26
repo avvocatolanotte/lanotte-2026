@@ -16,7 +16,7 @@ $content_raw = get_the_content();
 $content_starts_with_img = (bool) preg_match('/^\s*<(figure|img|p[^>]*>\s*<img)/i', trim($content_raw));
 ?>
 
-<section class="post-hero<?php echo $thumb_url ? ' has-image' : ''; ?>"<?php if ($thumb_url): ?> style="background-image:linear-gradient(180deg,rgba(15,23,42,.45) 0%,rgba(15,23,42,.85) 70%,rgba(15,23,42,.95) 100%),url('<?php echo esc_url($thumb_url); ?>')"<?php endif; ?>>
+<section class="post-hero<?php echo $thumb_url ? ' has-image' : ''; ?>"<?php if ($thumb_url): ?> style="background-image:linear-gradient(180deg,rgba(15,23,42,.82) 0%,rgba(15,23,42,.9) 60%,rgba(15,23,42,.96) 100%),url('<?php echo esc_url($thumb_url); ?>')"<?php endif; ?>>
   <div class="container post-hero-inner">
     <?php lanotte_breadcrumbs(); ?>
     <?php if ($cat): ?><span class="post-cat"><?php echo esc_html($cat); ?></span><?php endif; ?>

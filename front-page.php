@@ -110,8 +110,8 @@ function lanotte_render_section_hero() {
 }
 
 function lanotte_render_section_painpoint() {
-    $aziende_url = get_post_type_archive_link('area');
-    $privati_url = get_post_type_archive_link('area');
+    $aziende_url = get_post_type_archive_link('area') . '#impresa-fisco-marchi';
+    $privati_url = get_post_type_archive_link('area') . '#persona-famiglia';
     ?>
     <section class="painpoint">
       <div class="container">
@@ -243,37 +243,98 @@ function lanotte_render_section_clienti() {
 <?php
 }
 
-function lanotte_render_section_aree() {
-    ?>
-    <section class="block">
+/* Aiuti per le sezioni della pagina iniziale */
+function lanotte_hp_area($slug) { return home_url('/aree/' . $slug . '/'); }
+function lanotte_hp_calc($slug) { return home_url('/calcolatori/' . $slug . '/'); }
+
+function lanotte_hp_titolo($occhiello, $titolo, $testo = '') { ?>
+  <div class="section-title">
+    <div class="divider-dot"></div>
+    <div class="section-eyebrow"><?php echo esc_html($occhiello); ?></div>
+    <h2><?php echo esc_html($titolo); ?></h2>
+    <?php if ($testo): ?><p><?php echo esc_html($testo); ?></p><?php endif; ?>
+  </div>
+<?php }
+
+/* Le situazioni, con le parole di chi arriva (scelta dell'Avvocato, 26/12/2026) */
+function lanotte_render_section_situazioni() {
+    $voci = [
+        ['martello', 'C’è un procedimento penale', 'Indagini, perquisizioni, udienze, persona offesa.', home_url('/penale-urgenza/'), 'Penale d’urgenza', lanotte_hp_area('diritto-penale'), 'Diritto penale'],
+        ['ricevuta', 'Ho ricevuto un decreto ingiuntivo', 'Il termine per opporsi decorre dalla notifica.', lanotte_hp_calc('opposizione-decreto-ingiuntivo'), 'Termine per opporsi', lanotte_hp_area('diritto-civile'), 'Diritto civile'],
+        ['famiglia', 'Mi sto separando', 'Accordo, figli, casa e mantenimento.', home_url('/avvocato-separazione-divorzio/'), 'Separazione e divorzio', lanotte_hp_calc('mantenimento-orientativo'), 'Calcolo del mantenimento'],
+        ['libro', 'È mancato un familiare', 'Eredità, testamento, quote e debiti.', home_url('/avvocato-successioni-eredita/'), 'Successioni ed eredità', lanotte_hp_calc('quote-ereditarie'), 'Calcolo delle quote'],
+        ['salute', 'Ho subito un danno', 'Incidente stradale, infortunio, errore sanitario.', lanotte_hp_area('infortunistica-malasanita'), 'Infortunistica e malasanità', lanotte_hp_calc('micropermanenti'), 'Calcolo del danno lieve'],
+        ['elmetto', 'Ho un problema sul lavoro', 'Licenziamento, retribuzioni non pagate, TFR.', lanotte_hp_area('lavoro'), 'Diritto del lavoro', lanotte_hp_calc('tfr'), 'Calcolo del TFR'],
+        ['condominio', 'Ho una lite in condominio', 'Delibere, spese, quote non pagate.', lanotte_hp_area('condominio'), 'Diritto condominiale', '', ''],
+        ['euro', 'Il Fisco mi chiede dei soldi', 'Avvisi di accertamento e cartelle.', lanotte_hp_area('tributario'), 'Diritto tributario', lanotte_hp_calc('ricorso-tributario'), 'Calcolo del termine'],
+        ['marchio', 'Devo proteggere un marchio', 'Deposito, opposizione, copie e imitazioni.', lanotte_hp_area('proprieta-intellettuale'), 'Proprietà intellettuale', lanotte_hp_calc('costi-marchio'), 'Calcolo delle tasse'],
+    ]; ?>
+    <section class="block hp-sit">
       <div class="container">
-        <div class="section-title">
-          <div class="divider-dot"></div>
-          <div class="section-eyebrow">Cosa facciamo</div>
-          <h2>Tredici aree, un solo interlocutore</h2>
-          <p>Materia civile, penale, commerciale, tributaria e del lavoro, integrate dalla collaborazione di colleghi abilitati al patrocinio davanti alle giurisdizioni superiori.</p>
+        <?php lanotte_hp_titolo('Da dove cominciare', 'Che cosa Le è successo?', 'Scelga la situazione più vicina alla Sua: trova la materia, i primi chiarimenti e, dove serve, il calcolo.'); ?>
+        <div class="hp-sit-grid">
+          <?php foreach ($voci as $v): ?>
+          <div class="hp-sit-card">
+            <div class="risorsa-icon"><?php echo lanotte_icona($v[0]); ?></div>
+            <div>
+              <h3><?php echo esc_html($v[1]); ?></h3>
+              <p><?php echo esc_html($v[2]); ?></p>
+              <a href="<?php echo esc_url($v[3]); ?>"><?php echo esc_html($v[4]); ?></a>
+              <?php if ($v[5]): ?><a class="hp-sec" href="<?php echo esc_url($v[5]); ?>"><?php echo esc_html($v[6]); ?></a><?php endif; ?>
+            </div>
+          </div>
+          <?php endforeach; ?>
         </div>
-        <div class="areas-grid">
-          <?php
-          $aree_query = new WP_Query([
-              'post_type'      => 'area',
-              'posts_per_page' => 9,
-              'orderby'        => 'menu_order',
-              'order'          => 'ASC',
-          ]);
-          while ($aree_query->have_posts()): $aree_query->the_post();
-              get_template_part('template-parts/area-card');
-          endwhile;
-          wp_reset_postdata();
-          ?>
+        <p class="hp-nota">Non trova il Suo caso? <a href="<?php echo esc_url(home_url('/contatti/')); ?>">Ce lo descriva in poche righe</a>.</p>
+      </div>
+    </section>
+<?php }
+
+/* Come lavoriamo: quattro passi e la sala riunioni */
+function lanotte_render_section_metodo() {
+    $passi = [
+        ['Ci racconta il problema', 'Per telefono, su WhatsApp o con il modulo dei contatti.'],
+        ['Esaminiamo i documenti', 'In sede a Barletta o in videoconsulenza. Se c’è un termine che corre, si parte da quello.'],
+        ['Riceve un preventivo scritto', 'Prima dell’incarico, con le voci di costo.'],
+        ['Si decide insieme', 'Prima la soluzione negoziata, quando è possibile. Altrimenti la causa, spiegando tempi, costi e rischi.'],
+    ]; $img = LANOTTE_THEME_URI . '/assets/img/studio/sala-riunioni'; ?>
+    <section class="block hp-met">
+      <div class="container hp-met-in">
+        <div>
+          <div class="section-eyebrow">Come lavoriamo</div>
+          <h2>Dal primo contatto alla decisione</h2>
+          <ol>
+            <?php foreach ($passi as $p): ?><li><div><h3><?php echo esc_html($p[0]); ?></h3><p><?php echo esc_html($p[1]); ?></p></div></li><?php endforeach; ?>
+          </ol>
         </div>
-        <div class="areas-cta">
-          <a href="<?php echo esc_url(get_post_type_archive_link('area')); ?>" class="btn btn-outline">Tutte le aree di attività →</a>
+        <figure>
+          <picture><source srcset="<?php echo esc_url($img); ?>.webp" type="image/webp"><img src="<?php echo esc_url($img); ?>.jpg" alt="Sala riunioni dello Studio a Barletta" width="1400" height="933" loading="lazy"></picture>
+          <figcaption>La sede: Viale Falcone e Borsellino, 75, Barletta</figcaption>
+        </figure>
+      </div>
+    </section>
+<?php }
+
+/* Le tredici aree in tre colonne per materia */
+function lanotte_render_section_aree() { ?>
+    <section class="block hp-aree">
+      <div class="container">
+        <?php lanotte_hp_titolo('Cosa facciamo', 'Tredici aree, un solo interlocutore'); ?>
+        <div class="hp-aree-grid">
+          <?php foreach (lanotte_gruppi_aree() as $ancora => $g): ?>
+          <div>
+            <h3><a href="<?php echo esc_url(get_post_type_archive_link('area') . '#' . $ancora); ?>"><?php echo esc_html($g['titolo']); ?></a></h3>
+            <ul>
+              <?php foreach ($g['aree'] as $s): $a = get_page_by_path($s, OBJECT, 'area'); if (!$a) continue; ?>
+              <li><a href="<?php echo esc_url(get_permalink($a)); ?>"><?php echo lanotte_icona_area($s); ?><span><?php echo esc_html(get_the_title($a)); ?></span></a></li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
+          <?php endforeach; ?>
         </div>
       </div>
     </section>
-    <?php
-}
+<?php }
 
 function lanotte_render_section_trani() {
     get_template_part('template-parts/section-trani');

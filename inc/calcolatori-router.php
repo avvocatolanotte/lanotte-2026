@@ -252,7 +252,7 @@ add_shortcode('lanotte_calcolatore', function($atts) {
 function lanotte_calcolatori_pages_data() {
     return [
         'interessi-legali' => [
-            'title' => 'Calcolo interessi legali 2026 – art. 1284 c.c. (gratuito)',
+            'title' => 'Calcolo interessi legali 2026 e 2027 – art. 1284 c.c. (gratuito)',
             'keyword' => 'calcolo interessi legali',
             'service' => 'Recupero crediti',
             'intro' => 'Il calcolatore degli interessi legali consente di stimare gli interessi maturati su un credito secondo il saggio legale previsto dall\'art. 1284 c.c., con suddivisione automatica per periodi e tassi annuali. È utile per recupero crediti, diffide, conteggi su somme dovute e verifiche preliminari prima di un atto giudiziale.',
@@ -577,7 +577,55 @@ function lanotte_current_calcolatore_data() {
     return $data[$post->post_name] ?? null;
 }
 
+/**
+ * Invito in fondo a ciascun calcolatore: domanda legata al problema e collegamento alla pagina della materia.
+ * Prima (misura del 25/12/2026) 24 calcolatori su 28 non portavano a nessuna area e l'invito era uguale per tutti.
+ * Voci: titolo, testo, percorso della pagina, testo del collegamento.
+ */
+function lanotte_calcolatore_invito($slug) {
+    $fam  = ['/avvocato-separazione-divorzio/', 'Separazione, divorzio e mantenimento'];
+    $succ = ['/avvocato-successioni-eredita/', 'Eredità e successioni'];
+    $dan  = ['/aree/infortunistica-malasanita/', 'Infortunistica e responsabilità sanitaria'];
+    $civ  = ['/aree/diritto-civile/', 'Diritto civile e recupero dei crediti'];
+    $lav  = ['/aree/lavoro/', 'Diritto del lavoro'];
+    $mar  = ['/aree/proprieta-intellettuale/', 'Marchi e proprietà intellettuale'];
+    $ono  = ['/onorari/', 'Come si determinano gli onorari'];
+    $voci = [
+        'mantenimento-istat'       => ['L\'assegno non è stato aggiornato?', 'Controlliamo il provvedimento, la decorrenza della rivalutazione e gli arretrati ancora esigibili.', $fam],
+        'mantenimento-orientativo' => ['Deve chiedere o modificare l\'assegno?', 'La stima non sostituisce la valutazione del giudice: esaminiamo redditi, tempi di permanenza ed esigenze dei figli.', $fam],
+        'spese-straordinarie-figli'=> ['L\'altro genitore non rimborsa le spese?', 'Verifichiamo che cosa prevede il provvedimento, quali spese andavano concordate e con quali documenti chiederle.', $fam],
+        'imposta-successione'      => ['Deve presentare una successione?', 'Controlliamo eredi, immobili, franchigie e termini prima della dichiarazione.', $succ],
+        'quote-ereditarie'         => ['La quota ricevuta non corrisponde?', 'Esaminiamo testamento, donazioni e composizione dell\'eredità per capire se la legittima è stata rispettata.', $succ],
+        'usufrutto-nuda-proprieta' => ['Sta per dividere o donare un immobile?', 'Verifichiamo gli effetti dell\'usufrutto sulla futura successione e sui diritti degli altri familiari.', $succ],
+        'macropermanenti'          => ['Ha ricevuto un\'offerta di risarcimento?', 'La confrontiamo con la relazione medico-legale, le tabelle applicabili e le voci di danno documentate.', $dan],
+        'micropermanenti'          => ['Ha ricevuto un\'offerta dall\'assicurazione?', 'La confrontiamo con i postumi accertati, i giorni di inabilità e le spese documentate.', $dan],
+        'danni-preesistenti'       => ['C\'era già una menomazione?', 'Il calcolo del danno differenziale va fatto sulla relazione medico-legale: possiamo esaminarla con Lei.', $dan],
+        'inail'                    => ['Ha avuto un infortunio sul lavoro?', 'Verifichiamo l\'indennizzo riconosciuto e se resta un danno da chiedere al datore di lavoro.', $dan],
+        'istat-locazione'          => ['Il canone o l\'aumento sono contestati?', 'Controlliamo la clausola del contratto, la richiesta di aggiornamento e gli importi già versati.', $civ],
+        'sfratti'                  => ['Deve avviare o affrontare uno sfratto?', 'Esaminiamo contratto, canoni non pagati e termini prima dell\'udienza.', $civ],
+        'opposizione-decreto-ingiuntivo' => ['Ha ricevuto un decreto ingiuntivo?', 'Il termine decorre dalla notificazione: ci mandi il decreto con la prova della data di ricezione, così lo verifichiamo.', $civ],
+        'prescrizione-crediti'     => ['Il credito potrebbe essere prescritto?', 'Controlliamo la decorrenza e gli atti che possono avere interrotto il termine.', $civ],
+        'interessi-legali'         => ['Deve recuperare una somma?', 'Verifichiamo decorrenza, tasso applicabile e documenti prima della diffida o del ricorso.', $civ],
+        'interessi-moratori'       => ['Un cliente non paga le fatture?', 'Verifichiamo se si applica il D.Lgs. 231/2002, da quando decorrono gli interessi e come agire per il recupero.', $civ],
+        'svalutazione'             => ['Deve rivalutare un credito o un risarcimento?', 'Verifichiamo se la rivalutazione spetta, da quale data e con quali interessi.', $civ],
+        'contributo-unificato'     => ['Sta valutando una causa?', 'Esaminiamo valore, rito e costi complessivi prima di iniziare.', $civ],
+        'scadenze'                 => ['Ha un termine che sta per scadere?', 'Ci mandi l\'atto e la prova della data: il termine va controllato sul rito e sul singolo caso.', $civ],
+        'stragiudiziale'           => ['Vuole evitare la causa?', 'Valutiamo se conviene una trattativa, la mediazione o la negoziazione assistita.', $civ],
+        'aqp'                      => ['La bolletta non torna?', 'Controlliamo letture, periodi fatturati e, in condominio, il riparto tra le unità.', ['/aree/condominio/', 'Condominio']],
+        'pignoramento-stipendio-pensione' => ['Ha subito un pignoramento?', 'Verifichiamo i limiti applicati, le altre trattenute e i termini per opporsi.', ['/aree/bancario/', 'Diritto bancario']],
+        'tfr'                      => ['Il TFR non è stato pagato o non corrisponde?', 'Lo confrontiamo con buste paga, anticipazioni e quote versate alla previdenza complementare.', $lav],
+        'ricorso-tributario'       => ['Ha ricevuto un atto del Fisco?', 'Il termine per il ricorso decorre dalla notificazione: esaminiamo l\'atto e la prova della data.', ['/aree/tributario/', 'Diritto tributario']],
+        'timeline-marchio'         => ['Vuole depositare un marchio?', 'Prima del deposito esaminiamo il segno, le classi e i marchi anteriori.', $mar],
+        'costi-marchio'            => ['Vuole un preventivo per il deposito?', 'Alle tasse ufficiali si aggiunge il compenso, indicato per iscritto dopo l\'esame del segno e delle classi.', $mar],
+        'parcella-civile'          => ['Vuole conoscere il costo di una causa?', 'Il compenso si definisce sul caso concreto, con un preventivo scritto.', $ono],
+        'parcella-penale'          => ['Vuole conoscere il costo della difesa?', 'Il compenso si definisce sul caso concreto, con un preventivo scritto.', $ono],
+    ];
+    return $voci[$slug] ?? ['Desidera verificare il risultato?', 'Può chiedere allo Studio di verificarlo: controlliamo documenti, decorrenze e regole applicabili prima che il risultato venga utilizzato.', null];
+}
+
 function lanotte_calcolatore_page_content($slug, array $data) {
+    [$invito_titolo, $invito_testo, $materia] = lanotte_calcolatore_invito($slug);
+    $contatti = add_query_arg(['argomento' => $slug], home_url('/contatti/'));
     $faq = '';
     foreach ($data['faq'] as $item) {
         $faq .= '<details><summary>' . esc_html($item[0]) . '</summary><p>' . esc_html($item[1]) . '</p></details>';
@@ -601,15 +649,16 @@ function lanotte_calcolatore_page_content($slug, array $data) {
         . '[lanotte_calcolatore slug="' . esc_attr($slug) . '"]'
         . $avvertenze
         . '<section class="lanotte-calc-conversion" data-calc-slug="' . esc_attr($slug) . '">'
-        . '<div><p class="lanotte-calc-conversion-kicker">Verifica professionale</p><h2>Desidera verificare il risultato?</h2>'
-        . '<p>Può chiedere allo Studio di verificarlo: controlliamo documenti, decorrenze e regole applicabili prima che il risultato venga utilizzato.</p></div>'
+        . '<div><p class="lanotte-calc-conversion-kicker">Verifica professionale</p><h2>' . esc_html($invito_titolo) . '</h2>'
+        . '<p>' . esc_html($invito_testo) . '</p>'
+        . ($materia ? '<p class="lanotte-calc-materia"><a href="' . esc_url(home_url($materia[0])) . '">' . esc_html($materia[1]) . '</a></p>' : '') . '</div>'
         . '<div class="lanotte-calc-conversion-actions">'
         . '<a class="btn btn-primary" data-lanotte-event="calc_whatsapp" href="' . esc_url($whatsapp_url) . '" target="_blank" rel="noopener">Scriva su WhatsApp</a>'
-        . '<a class="btn btn-ghost" data-lanotte-event="calc_contact" href="' . esc_url(add_query_arg(['argomento' => $slug], home_url('/contatti/'))) . '">Richieda una verifica</a>'
+        . '<a class="btn btn-ghost" data-lanotte-event="calc_contact" href="' . esc_url($contatti) . '">Richieda una verifica</a>'
         . '</div></section>'
         // Guida del calcolatore (content/guide-calcolatori/<slug>.html): senza file lo shortcode non stampa nulla.
         . '[lanotte_guida_calcolatore slug="' . esc_attr($slug) . '"]'
-        . '<section class="lanotte-calc-seo-faq"><h2>Domande frequenti</h2>' . $faq . '<p><em>Strumento indicativo: non sostituisce la consulenza legale e va verificato sul caso concreto.</em></p><p><a class="btn btn-primary" href="' . esc_url(home_url('/contatti/')) . '">Richieda una verifica dello Studio</a></p></section>';
+        . '<section class="lanotte-calc-seo-faq"><h2>Domande frequenti</h2>' . $faq . '<p><em>Strumento indicativo: non sostituisce la consulenza legale e va verificato sul caso concreto.</em></p><p><a class="btn btn-primary" data-lanotte-event="calc_contact" href="' . esc_url($contatti) . '">Richieda una verifica dello Studio</a></p></section>';
 }
 
 add_action('template_redirect', function() {

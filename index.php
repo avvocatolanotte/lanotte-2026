@@ -10,12 +10,14 @@ get_header();
 <section class="hero-internal">
   <div class="container">
     <?php lanotte_breadcrumbs(); ?>
-    <h1><?php echo is_search() ? esc_html(sprintf('Risultati per «%s»', get_search_query(false))) : esc_html(wp_get_document_title()); ?></h1>
+    <h1><?php echo is_search() ? esc_html(sprintf('Risultati per «%s»', get_search_query(false))) : (is_home() ? 'Rassegna giuridica' : esc_html(wp_get_document_title())); ?></h1>
+    <?php if (is_home()): ?><p class="subtitle">Guide, sentenze commentate e novità normative, a cura dello Studio.</p><?php endif; ?>
   </div>
 </section>
 
 <section class="block">
   <div class="container">
+    <?php if (is_home()): lanotte_materie_rassegna(); endif; ?>
     <?php if (have_posts()): ?>
     <div class="blog-grid">
       <?php while (have_posts()): the_post(); ?>

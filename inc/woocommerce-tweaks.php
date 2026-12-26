@@ -108,3 +108,18 @@ unset($lanotte_gancio);
 add_filter('the_content', function($html) {
     return function_exists('is_shop') && is_shop() ? lanotte_avvertenza_compensi($html) : $html;
 }, 99);
+
+// 26/12/2026: il tema non ha una barra laterale e WooCommerce stampava quella di riserva di WordPress, cioè l'elenco di
+// tutte le pagine del sito in fondo ai servizi.
+add_action('init', function() {
+    remove_action('woocommerce_sidebar', 'woocommerce_get_sidebar', 10);
+});
+
+// 26/12/2026: i servizi senza immagine mostravano il file segnaposto, che sul sito non esiste (404). Al suo posto un'icona del tema.
+add_filter('woocommerce_placeholder_img', function() {
+    return '<span class="servizio-senza-foto">' . lanotte_icona('documento') . '</span>';
+});
+// La scheda del singolo servizio chiede solo l'indirizzo dell'immagine (rilievo di Codex, 26/12/2026).
+add_filter('woocommerce_placeholder_img_src', function() {
+    return LANOTTE_THEME_URI . '/assets/img/servizio-senza-foto.svg';
+});

@@ -53,11 +53,11 @@ $phone_urgenza     = lanotte_cellulare();
       <a href="tel:<?php echo esc_attr($phone_studio_raw); ?>" class="urgenza-tel-sm"><?php echo esc_html($phone_studio); ?></a>
     </div>
     <div class="urgenza-cta-col">
-      <a href="tel:<?php echo esc_attr($phone_urgenza_raw); ?>" class="urgenza-cta urgenza-cta-call">📞 Chiami il cellulare urgenze</a>
+      <a href="tel:<?php echo esc_attr($phone_urgenza_raw); ?>" class="urgenza-cta urgenza-cta-call"><?php echo lanotte_icona('telefono'); ?>Chiami il cellulare urgenze</a>
       <?php /* 27/09/2026 — regola dell'Avvocato: il cellulare solo per le CHIAMATE urgenti, ogni WhatsApp al fisso.
          Il WhatsApp del fisso è letto dal presidio ogni 6 ore (la corsa delle 02 è muta): non è un canale
          d'urgenza e non va presentato come tale. L'urgenza passa dalla chiamata qui sopra. */ ?>
-      <a href="<?php echo esc_url($wa_url . '?text=Buongiorno%2C%20scrivo%20dalla%20pagina%20Penale%20d%27urgenza'); ?>" class="urgenza-cta urgenza-cta-wa">💬 WhatsApp dello Studio (non urgente)</a>
+      <a href="<?php echo esc_url($wa_url . '?text=Buongiorno%2C%20scrivo%20dalla%20pagina%20Penale%20d%27urgenza'); ?>" class="urgenza-cta urgenza-cta-wa"><?php echo lanotte_icona('dialogo'); ?>WhatsApp dello Studio (non urgente)</a>
     </div>
   </div>
 </section>
@@ -101,42 +101,42 @@ $phone_urgenza     = lanotte_cellulare();
     </div>
     <div class="urgenza-casi-grid">
       <div class="urgenza-caso">
-        <div class="urgenza-caso-icon">🚨</div>
+        <div class="urgenza-caso-icon"><?php echo lanotte_icona('orologio'); ?></div>
         <div>
           <h4>Arresto in flagranza</h4>
           <p>Il pubblico ministero chiede la convalida entro 48 ore e il giudice fissa l'udienza entro le 48 ore successive, dandone avviso al difensore (art. 390 c.p.p.).</p>
         </div>
       </div>
       <div class="urgenza-caso">
-        <div class="urgenza-caso-icon">🛑</div>
+        <div class="urgenza-caso-icon"><?php echo lanotte_icona('martello'); ?></div>
         <div>
           <h4>Fermo di indiziato di delitto</h4>
           <p>Misura precautelare disposta dal pubblico ministero o, nei casi previsti, dalla polizia giudiziaria (art. 384 c.p.p.); nell'udienza di convalida il difensore può contestarne i presupposti.</p>
         </div>
       </div>
       <div class="urgenza-caso">
-        <div class="urgenza-caso-icon">🔍</div>
+        <div class="urgenza-caso-icon"><?php echo lanotte_icona('casa'); ?></div>
         <div>
           <h4>Perquisizione domiciliare o personale</h4>
           <p>La polizia giudiziaria deve avvertire la persona sottoposta alle indagini, se presente, della facoltà di farsi assistere dal difensore di fiducia (art. 114 disp. att. c.p.p.). Il verbale va letto con attenzione.</p>
         </div>
       </div>
       <div class="urgenza-caso">
-        <div class="urgenza-caso-icon">📋</div>
+        <div class="urgenza-caso-icon"><?php echo lanotte_icona('cartella'); ?></div>
         <div>
           <h4>Sequestro probatorio o preventivo</h4>
           <p>La richiesta di riesame si propone entro 10 giorni dall'esecuzione o dalla conoscenza del sequestro (art. 324 c.p.p.); si può chiedere anche la restituzione dei beni.</p>
         </div>
       </div>
       <div class="urgenza-caso">
-        <div class="urgenza-caso-icon">🚔</div>
+        <div class="urgenza-caso-icon"><?php echo lanotte_icona('salute'); ?></div>
         <div>
           <h4>Incidente con omicidio o lesioni stradali</h4>
           <p>Sono reati gravi, che richiedono assistenza sia per la difesa penale sia per gli aspetti risarcitori.</p>
         </div>
       </div>
       <div class="urgenza-caso">
-        <div class="urgenza-caso-icon">⚖️</div>
+        <div class="urgenza-caso-icon"><?php echo lanotte_icona('documento'); ?></div>
         <div>
           <h4>Informazione di garanzia</h4>
           <p>Il pubblico ministero la notifica quando deve compiere un atto al quale il difensore ha diritto di assistere; contiene l'invito a nominare un difensore di fiducia (art. 369 c.p.p.). Di regola non richiede un intervento immediato: conviene valutare con il difensore atti e termini.</p>
@@ -152,8 +152,8 @@ $phone_urgenza     = lanotte_cellulare();
     <h2>Come contattare lo Studio</h2>
     <p>Per le urgenze penali chiami il cellulare dedicato. Per tutte le altre comunicazioni sono a disposizione il telefono dello Studio in orario d'ufficio e il WhatsApp del fisso.</p>
     <div class="urgenza-cta-strip-row">
-      <a href="tel:<?php echo esc_attr($phone_urgenza_raw); ?>" class="btn btn-gold">📞 Urgenze: <?php echo esc_html($phone_urgenza); ?></a>
-      <a href="<?php echo esc_url($wa_url); ?>?text=Buongiorno%2C%20scrivo%20dalla%20pagina%20Penale%20d%27urgenza" class="btn btn-ghost">💬 WhatsApp dello Studio (non urgente)</a>
+      <a href="tel:<?php echo esc_attr($phone_urgenza_raw); ?>" class="btn btn-gold"><?php echo lanotte_icona('telefono'); ?>Urgenze: <?php echo esc_html($phone_urgenza); ?></a>
+      <a href="<?php echo esc_url($wa_url); ?>?text=Buongiorno%2C%20scrivo%20dalla%20pagina%20Penale%20d%27urgenza" class="btn btn-ghost"><?php echo lanotte_icona('dialogo'); ?>WhatsApp dello Studio (non urgente)</a>
     </div>
     <p class="urgenza-cta-strip-note">Il cellulare urgenze risponde appena possibile, compatibilmente con udienze e impegni.</p>
   </div>

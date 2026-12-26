@@ -46,6 +46,9 @@ html,body{overflow-x:clip}
 .mobile-drawer ul li{border-bottom:1px solid #f1f5f9}
 .mobile-drawer ul li a{display:block;padding:14px 4px;color:#1d2c4a;font-weight:600;text-decoration:none;font-size:15px}
 .mobile-drawer ul li a:hover{color:#b89968}
+.mobile-drawer .md-aree{margin:0 0 10px 30px}
+.mobile-drawer .md-aree summary{padding:12px 0;font-size:15px;color:#526073;cursor:pointer}
+.mobile-drawer .md-aree a{padding:12px 0;font-weight:500;border-top:1px solid #f1f5f9}
 .mobile-drawer .md-section{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b89968;font-weight:700;margin:24px 0 8px;padding-bottom:6px;border-bottom:2px solid #f0e9dc}
 .mobile-drawer .md-cta{display:block;margin-top:24px;padding:14px;background:#b89968;color:#0E1A33;border-radius:4px;font-weight:600;text-align:center;text-decoration:none}
 .mobile-drawer .md-cta[href^="tel:"]{color:#fff}
@@ -275,27 +278,29 @@ html,body{overflow-x:clip}
       // Recupera tutte le aree pubblicate, ordinate per menu_order
       $aree_query = new WP_Query([
           'post_type'      => 'area',
-          'posts_per_page' => 13,
+          'posts_per_page' => 40,
           'orderby'        => 'menu_order',
           'order'          => 'ASC',
       ]);
 
-      // Suddividi in 3 colonne tematiche se hai impostato meta o taxonomy
-      // Per semplicità qui mostriamo tutte in una griglia
       $aree = [];
-      while ($aree_query->have_posts()) { $aree_query->the_post(); $aree[] = ['title' => get_the_title(), 'url' => get_permalink()]; }
+      while ($aree_query->have_posts()) { $aree_query->the_post(); $aree[] = ['title' => get_the_title(), 'url' => get_permalink(), 'slug' => get_post_field('post_name')]; }
       wp_reset_postdata();
 
-      // Suddividi in 3 colonne uniformi
-      $chunks = array_chunk($aree, ceil(count($aree) / 3) ?: 1);
-      foreach (array_slice($chunks, 0, 3) as $i => $chunk):
+      // Colonne per materia (26/12/2026: prima si divideva per numero e i titoli non corrispondevano alle voci).
+      // Un'area non elencata qui finisce nell'ultima colonna: nessuna sparisce dal menu.
+      $gruppi = array_column(lanotte_gruppi_aree(), 'aree', 'titolo');
+      $chunks = array_fill_keys(array_keys($gruppi), []);
+      foreach ($gruppi as $titolo_col => $slugs)
+          foreach ($slugs as $s)
+              foreach ($aree as $k => $a)
+                  if ($a['slug'] === $s && empty($a['messa'])) { $chunks[$titolo_col][] = $a; $aree[$k]['messa'] = true; }
+      foreach ($aree as $a) if (empty($a['messa'])) $chunks['Impresa, fisco e marchi'][] = $a;
+      foreach ($chunks as $titolo_col => $chunk):
+          if (!$chunk) continue;
       ?>
       <div class="nav-mega-col">
-        <h6><?php
-          if ($i === 0) echo 'Civile &amp; Commerciale';
-          elseif ($i === 1) echo 'Penale &amp; Persona';
-          else echo 'Internazionale, IP &amp; Fiscale';
-        ?></h6>
+        <h6><?php echo esc_html($titolo_col); ?></h6>
         <ul>
           <?php foreach ($chunk as $a): ?>
           <li><a href="<?php echo esc_url($a['url']); ?>"><?php echo esc_html($a['title']); ?></a></li>
@@ -324,7 +329,10 @@ html,body{overflow-x:clip}
   <ul>
     <li><a href="<?php echo esc_url(home_url('/')); ?>"><?php echo lanotte_icona('casa'); ?>Home</a></li>
     <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('lo-studio'))); ?>"><?php echo lanotte_icona('persone'); ?>Lo Studio</a></li>
-    <li><a href="<?php echo esc_url(get_post_type_archive_link('area')); ?>"><?php echo lanotte_icona('bilancia'); ?>Aree di Competenza</a></li>
+    <li><a href="<?php echo esc_url(get_post_type_archive_link('area')); ?>"><?php echo lanotte_icona('bilancia'); ?>Aree di Competenza</a>
+      <?php if ($aree): ?><details class="md-aree"><summary>Scelga la materia</summary>
+        <?php foreach ($chunks as $chunk) foreach ($chunk as $a): ?><a href="<?php echo esc_url($a['url']); ?>"><?php echo esc_html($a['title']); ?></a><?php endforeach; ?>
+      </details><?php endif; ?></li>
     <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('avvocato-successioni-eredita'))); ?>"><?php echo lanotte_icona('documento'); ?>Successioni</a></li>
     <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('onorari'))); ?>"><?php echo lanotte_icona('valigetta'); ?>Onorari &amp; Servizi</a></li>
     <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('calcolatori')) ?: home_url('/calcolatori/')); ?>"><?php echo lanotte_icona('grafico'); ?>Calcolatori</a></li>

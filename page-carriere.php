@@ -14,7 +14,7 @@ $candidatura_mail = 'mailto:' . lanotte_email() . '?subject=Candidatura%20Studio
 <section class="hero-internal" style="background-image:linear-gradient(135deg,rgba(14,26,51,.88) 0%,rgba(26,42,74,.78) 100%),url('<?php echo esc_url($hero_bg); ?>');background-size:cover;background-position:center;padding:110px 0 80px;color:#fff">
   <div class="container" style="position:relative;z-index:2">
     <?php lanotte_breadcrumbs(); ?>
-    <div class="carriere-badge">⚖️ Cerchiamo nuovi avvocati</div>
+    <div class="carriere-badge">Cerchiamo nuovi avvocati</div>
     <h1 style="color:#fff;font-size:clamp(28px,5vw,48px);line-height:1.15;margin:8px 0 14px">Lavorare nello Studio.<br>Crescere in un gruppo multidisciplinare.</h1>
     <p class="subtitle" style="color:#d4d8e0;max-width:760px">Cerchiamo avvocati, praticanti e partner che condividano i nostri principi: indipendenza, segreto professionale, verità del compenso, continuità del rapporto. Lavoriamo in modo serio, con metodo, su pratiche di valore.</p>
   </div>
@@ -32,7 +32,7 @@ $candidatura_mail = 'mailto:' . lanotte_email() . '?subject=Candidatura%20Studio
     <div class="carriere-profili-grid">
 
       <div class="carriere-profilo">
-        <div class="carriere-tag carriere-tag-soft">⏱️ Tempo pieno</div>
+        <div class="carriere-tag carriere-tag-soft">Tempo pieno</div>
         <div class="carriere-num">01</div>
         <h3>Avvocato Associato</h3>
         <p>Avvocato con almeno 3-5 anni di esperienza in una delle nostre 13 aree. Capacità di gestire autonomamente fascicoli civili o penali di media complessità, redigere atti, partecipare a udienze, interfacciarsi con il cliente.</p>
@@ -49,7 +49,7 @@ $candidatura_mail = 'mailto:' . lanotte_email() . '?subject=Candidatura%20Studio
       </div>
 
       <div class="carriere-profilo carriere-profilo-featured">
-        <div class="carriere-tag carriere-tag-gold">📚 Praticantato</div>
+        <div class="carriere-tag carriere-tag-gold">Praticantato</div>
         <div class="carriere-num">02</div>
         <h3>Praticante Avvocato</h3>
         <p>Laureato in Giurisprudenza, con voto di laurea minimo 105/110. Curiosità, voglia di imparare, disponibilità ad approfondire le materie. Lo Studio offre un percorso strutturato di 18 mesi con turn-over nelle aree principali.</p>
@@ -66,7 +66,7 @@ $candidatura_mail = 'mailto:' . lanotte_email() . '?subject=Candidatura%20Studio
       </div>
 
       <div class="carriere-profilo">
-        <div class="carriere-tag carriere-tag-soft">🤝 Of Counsel</div>
+        <div class="carriere-tag carriere-tag-soft">Of Counsel</div>
         <div class="carriere-num">03</div>
         <h3>Partner / Of Counsel</h3>
         <p>Avvocato senior con clientela propria e specializzazione consolidata. Possibilità di integrazione come partner equity oppure of counsel su progetti specifici, mantenendo autonomia della propria attività.</p>
@@ -97,27 +97,27 @@ $candidatura_mail = 'mailto:' . lanotte_email() . '?subject=Candidatura%20Studio
     </div>
     <div class="carriere-offer-grid">
       <div class="carriere-offer">
-        <h4>⚖️ Pratiche di valore</h4>
+        <h4><?php echo lanotte_icona('bilancia'); ?>Pratiche di valore</h4>
         <p>Non gestiamo migliaia di fascicoli "a basso valore": preferiamo poche pratiche curate. Avrà esposizione a casi complessi sin dai primi mesi.</p>
       </div>
       <div class="carriere-offer">
-        <h4>📚 Crescita strutturata</h4>
+        <h4><?php echo lanotte_icona('libro'); ?>Crescita strutturata</h4>
         <p>Tutor dedicato, formazione continua, partecipazione a convegni e corsi di specializzazione. Lo Studio investe sui giovani professionisti.</p>
       </div>
       <div class="carriere-offer">
-        <h4>🤝 Ambiente collaborativo</h4>
+        <h4><?php echo lanotte_icona('persone'); ?>Ambiente collaborativo</h4>
         <p>Confronto continuo sui fascicoli, riunioni settimanali, condivisione del know-how interno. Il successo è di squadra, non individuale.</p>
       </div>
       <div class="carriere-offer">
-        <h4>💼 Compenso trasparente</h4>
+        <h4><?php echo lanotte_icona('ricevuta'); ?>Compenso trasparente</h4>
         <p>Retribuzione conforme ai parametri di legge e di mercato. Bonus annuale legato ai risultati. Niente esperienze gratuite o sottopagate.</p>
       </div>
       <div class="carriere-offer">
-        <h4>🖥️ Strumenti professionali</h4>
+        <h4><?php echo lanotte_icona('cartella'); ?>Strumenti professionali</h4>
         <p>Software gestionale Cliens, accessi a banche dati (One LEGALE, DeJure), tecnologia per smart working e udienze da remoto. Niente più carta volante.</p>
       </div>
       <div class="carriere-offer">
-        <h4>🏛️ Posizione strategica</h4>
+        <h4><?php echo lanotte_icona('tribunale'); ?>Posizione strategica</h4>
         <p>Sede a Barletta nel cuore della BAT, a 15 minuti dal Tribunale di Trani, 45 minuti da Bari. Foro di Trani: tradizione e prossimità al cliente.</p>
       </div>
     </div>

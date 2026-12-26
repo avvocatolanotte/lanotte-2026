@@ -12,8 +12,8 @@
 if (!defined('ABSPATH')) exit;
 
 $google_voto       = '5,0';
-$google_recensioni = 58;
-$google_rilevato   = '10 ottobre 2026';
+$google_recensioni = 60;
+$google_rilevato   = '25 dicembre 2026';
 $google_url        = 'https://www.google.com/maps?cid=11964124714583216065';
 ?>
 <section class="block">

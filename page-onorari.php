@@ -139,10 +139,11 @@ get_header();
         ['cat'=>'penale','sku'=>'pen-querela','nome'=>'Querela / Denuncia','badge'=>'Penale','grad'=>'linear-gradient(135deg,#7f1d1d,#991b1b)','desc'=>'Redazione querela ex art. 336 c.p.p., denuncia per reati procedibili d\'ufficio.','feat'=>['Verifica del termine (di regola 3 mesi)','Costituzione parte civile','Difesa procedimento']],
         ['cat'=>'penale','sku'=>'pen-urgenza','nome'=>'Penale d\'urgenza','badge'=>'Penale','grad'=>'linear-gradient(135deg,#7f1d1d,#991b1b)','desc'=>'Linea per urgenze penali: arresti, fermi, perquisizioni, sequestri. Foro di Trani e distretto di Bari.','feat'=>['<strong style="color:#dc2626">Cell: 392 970 3202</strong>','Risposta appena possibile, compatibilmente con udienze e impegni','Preventivo prima dell\'incarico']],
       ];
+      $icone_servizi = ['consulenza' => 'dialogo', 'civile' => 'bilancia', 'contratti' => 'documento', 'impresa' => 'valigetta', 'ip' => 'marchio', 'famiglia' => 'famiglia', 'tributario' => 'ricevuta', 'penale' => 'martello'];
       foreach ($servizi as $s):
       ?>
       <article class="srv-card" data-cat="<?php echo esc_attr($s['cat']); ?>" data-sku="<?php echo esc_attr($s['sku']); ?>" data-name="<?php echo esc_attr($s['nome']); ?>">
-        <div class="srv-icon" style="background:<?php echo esc_attr($s['grad']); ?>"></div>
+        <div class="srv-icon"><?php echo lanotte_icona($icone_servizi[$s['cat']] ?? 'documento'); ?></div>
         <span class="srv-badge"><?php echo $s['badge']; ?></span>
         <h3><?php echo esc_html($s['nome']); ?></h3>
         <p><?php echo esc_html($s['desc']); ?></p>
@@ -184,7 +185,8 @@ get_header();
 .srv-card{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:26px;display:flex;flex-direction:column;position:relative;transition:all .2s}
 .srv-card:hover{border-color:var(--gold);box-shadow:0 12px 28px -16px rgba(15,23,42,.18);transform:translateY(-2px)}
 .srv-card.is-added{border-color:var(--gold);background:#fdfbf5}
-.srv-icon{width:46px;height:46px;border-radius:6px;margin-bottom:18px}
+.srv-icon{width:46px;height:46px;border-radius:50%;margin-bottom:18px;background:var(--cream);color:var(--gold);display:flex;align-items:center;justify-content:center}
+.srv-icon .ico{width:22px;height:22px;margin:0}
 .srv-badge{position:absolute;top:24px;right:24px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700;padding:4px 8px;border:1px solid #f0e9dc;border-radius:2px;background:#faf8f3}
 .srv-card h3{font-family:var(--serif);font-size:20px;color:var(--navy);font-weight:600;margin:0 0 10px;line-height:1.25}
 .srv-card > p{font-size:14px;line-height:1.55;color:#475569;margin:0 0 16px;flex-grow:1}

@@ -24,7 +24,7 @@ get_header();
           $cat = $cats ? $cats[0]->name : '';
       ?>
       <a class="post-large" href="<?php the_permalink(); ?>">
-        <div class="post-img" style="<?php if ($thumb): ?>background-image:url('<?php echo esc_url($thumb); ?>')<?php else: ?>background:linear-gradient(135deg,#0E1A33,#1a2a4a)<?php endif; ?>"></div>
+        <div class="post-img" style="<?php if ($thumb): ?>background-image:url('<?php echo esc_url($thumb); ?>')<?php else: ?>background:linear-gradient(135deg,#0E1A33,#1a2a4a)<?php endif; ?>"><?php if (!$thumb) echo lanotte_icona('bilancia', 'post-img-ico'); ?></div>
         <div class="post-body">
           <div class="post-meta">
             <?php echo esc_html($cat); ?>

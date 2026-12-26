@@ -51,6 +51,18 @@ if ($has_custom_content):
   </div>
 </section>
 
+<!-- LA SEDE (26/12/2026) -->
+<section class="foto-sede" style="background:#fff;padding:0 0 60px">
+  <div class="container foto-sede-riga">
+    <picture><source type="image/webp" srcset="<?php echo esc_url(LANOTTE_THEME_URI); ?>/assets/img/studio/sala-riunioni.webp"><img src="<?php echo esc_url(LANOTTE_THEME_URI); ?>/assets/img/studio/sala-riunioni.jpg" alt="La sala riunioni dello Studio a Barletta" width="1400" height="933" loading="lazy" decoding="async"></picture>
+    <div>
+      <h2>Dove riceviamo</h2>
+      <p>La sala riunioni della sede di Barletta, in Viale Falcone e Borsellino, 75. Qui si esaminano i documenti e si decide insieme come procedere.</p>
+      <p><a class="btn btn-outline" href="<?php echo esc_url(home_url('/contatti/')); ?>">Chieda un appuntamento</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- VOCAZIONE INTERNAZIONALE -->
 <section style="background:var(--cream);padding:60px 0">
   <div class="container" style="max-width:900px">
@@ -80,6 +92,16 @@ if ($has_custom_content):
     <h3 style="font-family:var(--serif);font-size:clamp(24px,3.5vw,34px);color:var(--navy);text-align:center;font-weight:600;margin:0 0 36px">Il team</h3>
 
     <?php
+    // Ritratti solo qui, nelle schede del team (indicazione dell'Avvocato, 26/12/2026).
+    $ritratto = function($nome) {
+        $file = ['giuseppe lanotte' => 'avvocato-lanotte', 'ruggiero lanotte' => 'ruggiero-lanotte', 'cristina de lillo' => 'cristina-de-lillo'];
+        // Nome intero, tolto il titolo: un omonimo parziale non deve ricevere il ritratto di un altro (rilievo di Codex).
+        $chiave = preg_replace('/^(avv\.|dott\.ssa|dott\.)\s*/u', '', mb_strtolower(trim($nome), 'UTF-8'));
+        if (isset($file[$chiave])) {
+            $base = LANOTTE_THEME_URI . '/assets/img/studio/' . $file[$chiave];
+            echo '<picture class="ls-team-ritratto"><source type="image/webp" srcset="' . esc_url($base) . '.webp"><img src="' . esc_url($base) . '.jpg" alt="' . esc_attr($nome) . '" width="800" height="1000" loading="lazy"></picture>';
+        }
+    };
     $ruolo_labels = ['titolare'=>'Avvocato titolare','commercialista'=>'Consulente fiscale','partner-esterno'=>'Partner esterno','of-counsel'=>'Of Counsel','associato'=>'Avvocato associato','collaboratore'=>'Collaboratore','praticante'=>'Praticante'];
     $team_q = new WP_Query(['post_type'=>'team','posts_per_page'=>-1,'orderby'=>'menu_order','order'=>'ASC']);
     if ($team_q->have_posts()): ?>
@@ -95,7 +117,7 @@ if ($has_custom_content):
         if (!$bio) $bio = get_the_excerpt();
       ?>
       <article class="ls-team-card">
-        <?php if ($foto): ?><div class="ls-team-photo" style="background-image:url('<?php echo esc_url($foto); ?>')"></div><?php endif; ?>
+        <?php $ritratto($nome); ?>
         <div class="ls-team-badge"><?php echo esc_html($badge); ?></div>
         <h4><?php echo esc_html($nome); ?></h4>
         <?php if ($bio): ?><p><?php echo esc_html($bio); ?></p><?php endif; ?>
@@ -105,11 +127,13 @@ if ($has_custom_content):
     <?php else: ?>
     <div class="ls-team-grid">
       <article class="ls-team-card">
+        <?php $ritratto('Avv. Giuseppe LANOTTE'); ?>
         <div class="ls-team-badge">Avvocato titolare</div>
         <h4>Avv. Giuseppe LANOTTE</h4>
         <p>Civilista, penalista e tributarista, iscritto all'Albo degli Avvocati di Trani dal 2011. Aree di pratica prevalenti: condominio, famiglia e successioni, responsabilità civile, diritto delle locazioni, diritto d'impresa.</p>
       </article>
       <article class="ls-team-card">
+        <?php $ritratto('Dott. Ruggiero LANOTTE'); ?>
         <div class="ls-team-badge">Consulente fiscale</div>
         <h4>Dott. Ruggiero LANOTTE</h4>
         <p>Dottore commercialista. Affianca lo Studio nelle consulenze fiscali e tributarie, nella predisposizione del bilancio, nella valutazione d'azienda, nelle perizie asseverative.</p>
@@ -270,13 +294,13 @@ if ($has_custom_content):
 .ls-team-card:hover{box-shadow:0 14px 28px -16px rgba(15,23,42,.18);transform:translateY(-2px)}
 .ls-team-badge{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
 .ls-team-card h4{font-family:var(--serif);font-size:22px;color:var(--navy);font-weight:600;margin:0 0 12px;line-height:1.25}
-.ls-team-card p{font-size:14.5px;line-height:1.65;color:#475569;margin:0}
+.ls-team-card p{font-size:16px;line-height:1.65;color:#475569;margin:0}
 
 .ls-collab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto}
 .ls-collab-card{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:24px 22px;display:flex;flex-direction:column}
 .ls-collab-tag{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px;line-height:1.4}
 .ls-collab-card h5{font-family:var(--serif);font-size:17px;color:var(--navy);font-weight:600;margin:0 0 10px;line-height:1.3}
-.ls-collab-card p{font-size:13.5px;line-height:1.6;color:#475569;margin:0 0 12px;flex-grow:1}
+.ls-collab-card p{font-size:16px;line-height:1.6;color:#475569;margin:0 0 12px;flex-grow:1}
 .ls-collab-card small{font-size:12.5px;color:#64748b}
 .ls-collab-card small a{color:var(--gold);text-decoration:none;font-weight:600}
 

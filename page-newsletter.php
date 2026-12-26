@@ -82,22 +82,22 @@ $privacy_url = $privacy_url ?: home_url('/privacy/');
     </div>
     <div class="nl-feat-grid">
       <div class="nl-feat">
-        <div class="nl-feat-emoji">⚖️</div>
+        <div class="nl-feat-emoji"><?php echo lanotte_icona('bilancia'); ?></div>
         <h4>Sentenze chiave</h4>
         <p>Commento alle pronunce della Cassazione e dei Tribunali con impatto pratico.</p>
       </div>
       <div class="nl-feat">
-        <div class="nl-feat-emoji">📜</div>
+        <div class="nl-feat-emoji"><?php echo lanotte_icona('documento'); ?></div>
         <h4>Novità normative</h4>
         <p>Decreti, leggi e regolamenti spiegati con linguaggio chiaro e indicazioni operative.</p>
       </div>
       <div class="nl-feat">
-        <div class="nl-feat-emoji">⏰</div>
+        <div class="nl-feat-emoji"><?php echo lanotte_icona('calendario'); ?></div>
         <h4>Scadenze fiscali</h4>
         <p>Promemoria mensile delle principali scadenze tributarie e adempimenti aziendali.</p>
       </div>
       <div class="nl-feat">
-        <div class="nl-feat-emoji">💡</div>
+        <div class="nl-feat-emoji"><?php echo lanotte_icona('cartella'); ?></div>
         <h4>Casi pratici</h4>
         <p>Esempi reali (anonimizzati) tratti dall'attività dello Studio: cosa è successo, come si risolve.</p>
       </div>
@@ -151,15 +151,15 @@ $privacy_url = $privacy_url ?: home_url('/privacy/');
     </div>
     <div class="nl-trust-grid">
       <div class="nl-trust">
-        <h4>📨 Una sola email al mese</h4>
+        <h4><?php echo lanotte_icona('busta'); ?>Una sola email al mese</h4>
         <p>Mai più di 12 invii all'anno. Mai promozioni, mai vendite di dati.</p>
       </div>
       <div class="nl-trust">
-        <h4>🚫 Disiscrizione 1 click</h4>
+        <h4><?php echo lanotte_icona('documento'); ?>Disiscrizione 1 click</h4>
         <p>Collegamento di cancellazione in fondo a ogni email: con un clic l'iscrizione è cancellata.</p>
       </div>
       <div class="nl-trust">
-        <h4>🔒 Protezione dei dati</h4>
+        <h4><?php echo lanotte_icona('cartella'); ?>Protezione dei dati</h4>
         <p>I dati sono trattati come indicato nell'informativa privacy e non sono ceduti a terzi per finalità commerciali. Restano garantiti i diritti di accesso, rettifica e cancellazione (artt. 15-17 GDPR).</p>
       </div>
     </div>

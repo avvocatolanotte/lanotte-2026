@@ -30,16 +30,16 @@ function lanotte_home_sections_registry() {
             'default_enabled' => true,
             'locked' => true,
         ],
-        'painpoint' => [
-            'label' => 'Pain-point (Aziende / Privati)',
-            'desc'  => 'Due grandi box orientati al bisogno: [Aziende] e [Privati], che smistano l\'utente verso le aree pertinenti.',
-            'callback' => 'lanotte_render_section_painpoint',
+        'situazioni' => [
+            'label' => 'Che cosa Le è successo?',
+            'desc'  => 'Nove situazioni con parole comuni, ciascuna con la pagina giusta e il calcolo.',
+            'callback' => 'lanotte_render_section_situazioni',
             'default_enabled' => true,
         ],
-        'risorse' => [
-            'label' => 'Strumenti & Risorse',
-            'desc'  => '4 card: Calcolatori, Casi Studio, Glossario, Rassegna giuridica — in alto, subito visibili.',
-            'callback' => 'lanotte_render_section_risorse',
+        'metodo' => [
+            'label' => 'Come lavoriamo (4 passi)',
+            'desc'  => 'Dal primo contatto alla decisione, con la foto della sala riunioni.',
+            'callback' => 'lanotte_render_section_metodo',
             'default_enabled' => true,
         ],
         'trustbar' => [
@@ -48,22 +48,10 @@ function lanotte_home_sections_registry() {
             'callback' => 'lanotte_render_section_trustbar',
             'default_enabled' => true,
         ],
-        'clienti' => [
-            'label' => 'Chi assistiamo',
-            'desc'  => 'Settori di attività, senza nomi né loghi di clienti (decisione dell\'11/10/2026, art. 35 c. 8 CDF).',
-            'callback' => 'lanotte_render_section_clienti',
-            'default_enabled' => true,
-        ],
         'aree' => [
             'label' => 'Aree di competenza (preview)',
-            'desc'  => 'Griglia con 9 aree di pratica + bottone "Vedi tutte le 13 aree".',
+            'desc'  => 'Le tredici aree in tre colonne, per materia.',
             'callback' => 'lanotte_render_section_aree',
-            'default_enabled' => true,
-        ],
-        'trani' => [
-            'label' => 'Foro di Trani (storia)',
-            'desc'  => 'Sezione fotografica sul Foro di Trani con immagini storiche.',
-            'callback' => 'lanotte_render_section_trani',
             'default_enabled' => true,
         ],
         'studio' => [
@@ -72,22 +60,16 @@ function lanotte_home_sections_registry() {
             'callback' => 'lanotte_render_section_studio',
             'default_enabled' => true,
         ],
-        'principi' => [
-            'label' => 'Quattro principi etici',
-            'desc'  => 'Card con i 4 valori non negoziabili (indipendenza, segreto, compenso, continuità).',
-            'callback' => 'lanotte_render_section_principi',
-            'default_enabled' => true,
-        ],
         'recensioni' => [
             'label' => 'Recensioni',
-            'desc'  => 'Carosello di testimonianze (se popolato).',
+            'desc'  => 'Voto pubblico del profilo Google, con la data della rilevazione.',
             'callback' => 'lanotte_render_section_recensioni',
-            'default_enabled' => false,
+            'default_enabled' => true,
         ],
-        'ctastrip' => [
-            'label' => 'CTA Strip',
-            'desc'  => 'Striscia full-width con call-to-action prima della rassegna.',
-            'callback' => 'lanotte_render_section_ctastrip',
+        'risorse' => [
+            'label' => 'Strumenti & Risorse',
+            'desc'  => '4 card: Calcolatori, Casi Studio, Glossario, Rassegna giuridica — in alto, subito visibili.',
+            'callback' => 'lanotte_render_section_risorse',
             'default_enabled' => true,
         ],
         'blog' => [
@@ -95,6 +77,36 @@ function lanotte_home_sections_registry() {
             'desc'  => 'Anteprima degli ultimi 3 articoli del blog.',
             'callback' => 'lanotte_render_section_blog',
             'default_enabled' => true,
+        ],
+        'ctastrip' => [
+            'label' => 'CTA Strip',
+            'desc'  => 'Striscia full-width con call-to-action prima della rassegna.',
+            'callback' => 'lanotte_render_section_ctastrip',
+            'default_enabled' => true,
+        ],
+        'painpoint' => [
+            'label' => 'Pain-point (Aziende / Privati)',
+            'desc'  => 'Due grandi box orientati al bisogno: [Aziende] e [Privati], che smistano l\'utente verso le aree pertinenti.',
+            'callback' => 'lanotte_render_section_painpoint',
+            'default_enabled' => false,
+        ],
+        'clienti' => [
+            'label' => 'Chi assistiamo',
+            'desc'  => 'Settori di attività, senza nomi né loghi di clienti (decisione dell\'11/10/2026, art. 35 c. 8 CDF).',
+            'callback' => 'lanotte_render_section_clienti',
+            'default_enabled' => false,
+        ],
+        'trani' => [
+            'label' => 'Foro di Trani (storia)',
+            'desc'  => 'Sezione fotografica sul Foro di Trani con immagini storiche.',
+            'callback' => 'lanotte_render_section_trani',
+            'default_enabled' => false,
+        ],
+        'principi' => [
+            'label' => 'Quattro principi etici',
+            'desc'  => 'Card con i 4 valori non negoziabili (indipendenza, segreto, compenso, continuità).',
+            'callback' => 'lanotte_render_section_principi',
+            'default_enabled' => false,
         ],
     ];
 }
@@ -106,7 +118,8 @@ function lanotte_home_sections_registry() {
  */
 function lanotte_home_sections_config() {
     $registry = lanotte_home_sections_registry();
-    $saved = get_option('lanotte_home_sections', []);
+    // Nome nuovo dal 26/12/2026: l'ordine precedente resta salvato in «lanotte_home_sections» e non viene toccato.
+    $saved = get_option('lanotte_home_sections_2', []);
     if (!is_array($saved)) $saved = [];
 
     $result = [];
@@ -165,7 +178,7 @@ add_action('admin_init', function() {
             'enabled' => $is_locked ? true : in_array($id, $enabled, true),
         ];
     }
-    update_option('lanotte_home_sections', $config);
+    update_option('lanotte_home_sections_2', $config);
 
     add_action('admin_notices', function() {
         echo '<div class="notice notice-success is-dismissible"><p><strong>✓ Ordine sezioni salvato.</strong></p></div>';
@@ -248,7 +261,8 @@ function lanotte_home_sections_page() {
 add_action('admin_init', function() {
     if (!isset($_GET['page'], $_GET['reset']) || $_GET['page'] !== 'lanotte-home-sections') return;
     if (!current_user_can('edit_theme_options')) return;
-    delete_option('lanotte_home_sections');
+    check_admin_referer('lanotte_home_sections'); // solo dal pulsante, non aprendo l'indirizzo
+    delete_option('lanotte_home_sections_2');
     wp_safe_redirect(admin_url('themes.php?page=lanotte-home-sections'));
     exit;
 });
