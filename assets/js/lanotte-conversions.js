@@ -13,6 +13,12 @@
  * I collegamenti espliciti che non sono un canale (calc_contact e preventivo_marchio verso /contatti/, calc_service)
  * tengono il loro nome: portano alla pagina del modulo, il contatto si conta quando il modulo parte.
  *
+ *   preventivo_successione  clic su «preventivo» verso il modulo per la dichiarazione di successione (intenzione)
+ *   checklist_successione   apertura dell'elenco dei documenti in PDF
+ *   calc_service            passaggio da un calcolatore alla pagina del servizio
+ *   modulo_aperto           primo campo del modulo toccato (iniziato, non inviato)
+ *   contatto_modulo e modulo_aperto portano «argomento» e «pagina_origine»: quale pagina genera le richieste
+ *
  *   richiesta_consulenza  clic su un pulsante del sito verso /contatti/ (intenzione, non contatto)
  *
  * Calcolatori (evento «lanotte:calculation», dal 19/12/2026 ognuno distinto):
@@ -48,12 +54,31 @@
   }
 
   function parametri(link) {
-    var p = {page_path: window.location.pathname};
+    var p = {page_path: percorso(window.location.pathname)};
     var calc = calculatorSlug();
     var pulsante = (link && (link.getAttribute('data-lanotte-event') || link.getAttribute('data-lanotte-cta-location'))) || '';
     if (calc) p.calculator = calc;
     if (pulsante) p.pulsante = pulsante;
     return p;
+  }
+
+  /**
+   * Da dove arriva chi usa il modulo: l'argomento, se è nell'elenco chiuso scritto dalla pagina Contatti (un indirizzo con
+   * altro testo, per esempio un nome, non si trasmette), e il percorso della pagina del sito che ha portato qui. Mai i dati del modulo.
+   */
+  /** Solo indirizzi con la forma delle pagine del sito: una ricerca o un indirizzo con altro dentro (un nome, un'email) non si trasmette. */
+  function percorso(p) {
+    return /^\/$|^\/([a-z][a-z0-9-]*\/)?$/.test(p) || /^\/(calcolatori|aree|servizi-online|category|en)\/[a-z0-9-]+\/$/.test(p) ? p : '/altro/';
+  }
+
+  function provenienza(params) {
+    var argomento = new URLSearchParams(window.location.search).get('argomento') || '';
+    if ((window.LANOTTE_ARGOMENTI || []).indexOf(argomento) !== -1) params.argomento = argomento;
+    try {
+      var da = new URL(document.referrer);
+      if (da.hostname === window.location.hostname && da.pathname !== window.location.pathname) params.pagina_origine = percorso(da.pathname);
+    } catch (e) { /* arrivo diretto o da un altro sito */ }
+    return params;
   }
 
   /** Canale del collegamento: {nome} per un contatto, {nome: 'share', metodo} per una condivisione, null altrimenti. */
@@ -109,14 +134,10 @@
 
   document.addEventListener('wpcf7mailsent', function (event) {
     filtraSiteKit();
-    var params = {page_path: window.location.pathname};
+    var params = {page_path: percorso(window.location.pathname)};
     var id = event && event.detail && event.detail.contactFormId;
     if (id) params.form_id = String(id);
-    // Da quale calcolatore o pagina di servizio arriva la richiesta: solo l'argomento dell'indirizzo, mai i dati del modulo.
-    var argomento = new URLSearchParams(window.location.search).get('argomento') || '';
-    // Elenco chiuso scritto dalla pagina Contatti: un indirizzo con altro testo (per esempio un nome) non si trasmette.
-    if ((window.LANOTTE_ARGOMENTI || []).indexOf(argomento) !== -1) params.argomento = argomento;
-    track('contatto_modulo', params);
+    track('contatto_modulo', provenienza(params));
   });
 
   // Site Kit passa da _googlesitekit.gtagEvent e lo rilegge a ogni clic: lo si avvolge una volta sola, appena lo script
@@ -143,14 +164,14 @@
     track(action, params);
   });
 
-  document.addEventListener('DOMContentLoaded', function () {
-    filtraSiteKit();
-    var subject = new URLSearchParams(window.location.search).get('argomento');
-    if (!subject || window.location.pathname.indexOf('/contatti') !== 0) return;
+  // L'oggetto del modulo lo compila solo inc/contatti-prefill.php (fino alla 1.0.185 lo scrivevano in due, con testi diversi).
+  document.addEventListener('DOMContentLoaded', filtraSiteKit);
 
-    var input = document.querySelector('input[name="your-subject"], input[name="oggetto"], input[placeholder^="Oggetto"]');
-    if (!input || input.value) return;
-    input.value = 'Verifica calcolo: ' + subject.replace(/-/g, ' ');
-    input.dispatchEvent(new Event('change', {bubbles: true}));
+  // Apertura del modulo: primo campo toccato, una volta per pagina. Dice che il modulo è stato iniziato, non inviato.
+  var aperto = false;
+  document.addEventListener('focusin', function (event) {
+    if (aperto || !event.target.closest || !event.target.closest('.wpcf7 form')) return;
+    aperto = true;
+    track('modulo_aperto', provenienza({page_path: percorso(window.location.pathname)}));
   });
 })();

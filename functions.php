@@ -142,6 +142,7 @@ require_once LANOTTE_THEME_DIR . '/inc/editorial-updates.php';
 require_once LANOTTE_THEME_DIR . '/inc/woocommerce-tweaks.php';
 require_once LANOTTE_THEME_DIR . '/inc/woocommerce-registro.php';
 require_once LANOTTE_THEME_DIR . '/inc/contatti-prefill.php';
+require_once LANOTTE_THEME_DIR . '/inc/dichiarazione-successione.php';
 require_once LANOTTE_THEME_DIR . '/inc/aree-primo-colloquio.php';
 require_once LANOTTE_THEME_DIR . '/inc/correzioni-contenuti.php';
 require_once LANOTTE_THEME_DIR . '/inc/analytics-consenso.php';

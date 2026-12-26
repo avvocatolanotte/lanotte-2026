@@ -23,7 +23,7 @@
   <div class="container" style="display:flex;align-items:flex-start;gap:14px;max-width:1100px">
     <div style="font-size:24px;flex-shrink:0">!</div>
     <div style="font-size:13.5px;color:#78350f;line-height:1.55">
-      <strong>Strumento esclusivamente informativo.</strong> Il risultato è una simulazione orientativa e non costituisce dichiarazione di successione, liquidazione fiscale, preventivo o consulenza legale. Franchigie e aliquote si applicano alla quota di ciascun beneficiario. Per una valutazione professionale è necessario contattare direttamente lo Studio.
+      <strong>Strumento esclusivamente informativo.</strong> Il risultato è una simulazione orientativa e non costituisce dichiarazione di successione, liquidazione fiscale, preventivo o consulenza legale. Franchigie e aliquote si applicano alla quota di ciascun beneficiario. Per una verifica sul caso concreto lo Studio può esaminare la documentazione.
     </div>
   </div>
 </section>
@@ -114,10 +114,8 @@
           <div><span>Imposta catastale</span><strong id="imps-catastale">-</strong></div>
         </div>
         <p class="imps-note" id="imps-note"></p>
-        <div class="imps-disclaimer"><strong>Attenzione</strong><span>Risultato assolutamente informativo. Per predisporre o verificare una successione è necessario contattare lo Studio e sottoporre la documentazione.</span></div>
+        <div class="imps-disclaimer"><strong>Attenzione</strong><span>Il risultato è indicativo. Per una verifica sul caso concreto lo Studio può esaminare la documentazione e predisporre un preventivo.</span></div>
         <button type="button" onclick="apriAnteprimaReport()" class="btn" style="width:100%;justify-content:center;background:#fff;color:var(--navy);font-weight:700;padding:14px;border:1px solid var(--gold)">Anteprima report</button>
-        <a href="https://studiolegalelanotte.it/avvocato-successioni-eredita/" class="btn" style="width:100%;justify-content:center;margin-top:12px;background:var(--gold);color:var(--navy,#0E1A33);font-weight:700;padding:14px">Assistenza successioni in tutta Italia</a>
-        <a href="https://studiolegalelanotte.it/contatti/" class="btn" style="width:100%;justify-content:center;margin-top:12px;background:#fff;color:var(--navy);font-weight:700;padding:14px">Richieda una verifica allo Studio</a>
       </div>
     </div>
   </div>
@@ -229,7 +227,7 @@ function calcolaImposta(){
     nota += 'Stima al netto di imposta di bollo, tassa ipotecaria e tributi speciali. Passività, donazioni e agevolazioni vanno verificate sul caso concreto.';
   }
   if (donazioni > 0) nota += ' Le donazioni pregresse non riducono la franchigia per le successioni aperte dal 2025 (d.lgs. 139/2024); restano da valutare sul piano civilistico (collazione, riduzione, divisione).';
-  if (speciali) nota += ' Sono presenti situazioni particolari non comprese nel calcolo automatico: è indispensabile una consulenza professionale.';
+  if (speciali) nota += ' Sono presenti situazioni particolari non comprese nel calcolo automatico: il risultato va verificato sul caso concreto.';
   document.getElementById('imps-note').textContent = nota;
 }
 function txt(id){ return (document.getElementById(id).textContent || '').trim(); }
@@ -255,7 +253,7 @@ function apriAnteprimaReport(){
     ],
     totalLabel: 'Totale imposte stimate',
     total: txt('imps-totale'),
-    notes: 'SIMULAZIONE ESCLUSIVAMENTE INFORMATIVA per singolo beneficiario (D.Lgs. 346/1990; D.Lgs. 139/2024). Non costituisce liquidazione fiscale, dichiarazione di successione, preventivo o consulenza. Per una valutazione professionale è necessario contattare lo Studio Legale LANOTTE & Partners e fornire la documentazione completa.'
+    notes: 'SIMULAZIONE ESCLUSIVAMENTE INFORMATIVA per singolo beneficiario (D.Lgs. 346/1990; D.Lgs. 139/2024). Non costituisce liquidazione fiscale, dichiarazione di successione, preventivo o consulenza. Per una verifica sul caso concreto lo Studio Legale LANOTTE & Partners può esaminare la documentazione.'
   });
 }
 document.getElementById('imps-quota').addEventListener('input', function(){ impsQuotaManuale = true; calcolaImposta(); });

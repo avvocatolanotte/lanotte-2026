@@ -33,8 +33,6 @@
     'sf-custom-a rt-data rt-istanza uf-valore cmClassi cmPaesi dataDeposito').split(' ');
   // Inviti per i calcolatori che accanto al risultato non hanno un collegamento allo Studio.
   var INVITO = {
-    'quote-ereditarie': 'Testamento, donazioni e debiti possono cambiare le quote. Può chiedere allo Studio di esaminare i documenti della successione.',
-    'usufrutto-nuda-proprieta': 'Prima di donare, vendere o dividere un immobile conviene verificare l\'atto di provenienza e gli effetti sugli eredi.',
     'tfr': 'Se la somma ricevuta è diversa, o il TFR non è stato pagato, può chiedere allo Studio di esaminare le buste paga.',
     'interessi-legali': 'Se il credito è contestato o non viene pagato, può chiedere allo Studio di verificare decorrenza e documenti.',
     'interessi-moratori': 'Se la fattura non viene pagata, può chiedere allo Studio di verificare documenti e strumenti di recupero.',
@@ -43,6 +41,8 @@
     'danni-preesistenti': 'La valutazione dipende dalla relazione medico-legale. Può chiedere allo Studio di esaminare la documentazione.',
     'aqp': 'Se la bolletta non corrisponde, può chiedere allo Studio di esaminare fatture, letture e reclami.'
   };
+  // Calcolatori della successione: invito al servizio, con i collegamenti scritti dalla pagina (LANOTTE_SUCCESSIONE).
+  var SUCCESSIONE = ['imposta-successione', 'quote-ereditarie', 'usufrutto-nuda-proprieta'];
   // Calcolatori con il pulsante «Calcola»: il risultato resta nascosto finché un calcolo non riesce.
   var DA_CALCOLARE = ['interessi-legali', 'interessi-moratori', 'istat-locazione', 'mantenimento-istat', 'svalutazione'];
   // Campi che le formule leggono come numeri interi: un «20,5» veniva stampato così e calcolato come 20.
@@ -147,24 +147,42 @@
     });
   }
 
+  var prove = 0;
   function invito() {
-    var testo = INVITO[slug], sezione = document.querySelector('.lanotte-calc-conversion');
+    var succ = SUCCESSIONE.indexOf(slug) !== -1 ? window.LANOTTE_SUCCESSIONE : null;
+    // Con gli script differiti dalla cache i collegamenti possono arrivare dopo il primo calcolo: si riprova.
+    if (!succ && SUCCESSIONE.indexOf(slug) !== -1 && prove++ < 10) { setTimeout(invito, 500); return; }
+    var testo = succ ? 'Deve ancora presentare la dichiarazione di successione? Lo Studio può assisterLa nella preparazione e nell\'invio della pratica.' : INVITO[slug];
+    var sezione = document.querySelector('.lanotte-calc-conversion');
     if (!testo || !sezione || radice.querySelector('.lanotte-calc-invito')) return;
     var anteprima = Array.prototype.filter.call(radice.querySelectorAll('button'), function (b) {
-      return visibile(b) && /^\s*anteprima/i.test(b.textContent);
+      return visibile(b) && /^\s*(anteprima|preview)/i.test(b.textContent);
     })[0];
     var dove = anteprima || risultati().filter(visibile)[0];
     if (!dove) return;
     var box = document.createElement('div');
     box.className = 'lanotte-calc-invito';
     var p = document.createElement('p');
-    p.textContent = testo + ' Si riceve su appuntamento.';
+    p.textContent = succ ? testo : testo + ' Si riceve su appuntamento.';
     box.appendChild(p);
+    if (succ) {
+      box.className += ' lanotte-calc-invito-succ';
+      [['Richieda un preventivo', succ.modulo, 'preventivo_successione'], ['Chiami lo Studio', succ.tel, 'calc_phone'],
+        ['Scriva su WhatsApp', succ.wa, 'calc_whatsapp'], ['Come funziona il servizio', succ.servizio, 'calc_service']].forEach(function (v) {
+        if (!v[1]) return;
+        var l = document.createElement('a');
+        l.href = v[1]; l.textContent = v[0]; l.setAttribute('data-lanotte-event', v[2]);
+        if (v[2] === 'calc_whatsapp') { l.target = '_blank'; l.rel = 'noopener'; }
+        box.appendChild(l);
+      });
+      dove.insertAdjacentElement('afterend', box);
+      return;
+    }
     // Gli stessi collegamenti della sezione in fondo (numero e argomento già giusti), con il loro nome nelle statistiche.
     Array.prototype.forEach.call(sezione.querySelectorAll('a[data-lanotte-event]'), function (a) {
       var b = a.cloneNode(true);
       b.className = '';
-      b.textContent = a.getAttribute('data-lanotte-event') === 'calc_whatsapp' ? 'Scriva su WhatsApp' : 'Chieda un appuntamento';
+      b.textContent = {calc_phone: 'Chiami lo Studio', calc_whatsapp: 'Scriva su WhatsApp'}[a.getAttribute('data-lanotte-event')] || 'Chieda un appuntamento';
       box.appendChild(b);
     });
     dove.insertAdjacentElement('afterend', box);

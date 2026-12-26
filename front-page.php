@@ -78,7 +78,7 @@ function lanotte_render_section_hero() {
         <?php else: ?>
           <div class="hero-card">
             <h3>Ha un caso da discutere?</h3>
-            <p>Di regola rispondiamo entro 24 ore lavorative con un primo riscontro. Scelga il canale più comodo:</p>
+            <p>Di regola rispondiamo entro 24 ore lavorative con un primo riscontro.<span class="hca-invito"> Scelga il canale più comodo:</span></p>
             <div class="hero-card-actions">
               <a href="tel:<?php echo esc_attr(lanotte_phone(true)); ?>" class="hca hca-phone">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h2.28a2 2 0 011.94 1.515l.7 2.8a2 2 0 01-.5 1.953l-1.27 1.27a16 16 0 006.586 6.586l1.27-1.27a2 2 0 011.953-.502l2.8.7A2 2 0 0121 18.72V21a2 2 0 01-2 2C9.611 23 1 14.389 1 5z"/></svg>
@@ -96,7 +96,9 @@ function lanotte_render_section_hero() {
     </section>
     <style>
     .hero-card-actions{display:flex;flex-direction:column;gap:10px;margin:18px 0 0}
-    .hca{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;text-decoration:none;transition:all .2s}
+    .hca{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+    /* Sul telefono chiamata e WhatsApp sono già sotto il titolo: qui resta il modulo. */
+    @media (max-width:900px){.hero-card .hero-card-actions,.hca-invito{display:none}}
     .hca svg{flex-shrink:0}
     .hca span{display:flex;flex-direction:column;line-height:1.25;font-size:13px}
     .hca span strong{font-size:14.5px;font-weight:600}
@@ -258,11 +260,17 @@ function lanotte_hp_titolo($occhiello, $titolo, $testo = '') { ?>
 
 /* Le situazioni, con le parole di chi arriva (scelta dell'Avvocato, 26/12/2026) */
 function lanotte_render_section_situazioni() {
+    // Successione: oltre ai due collegamenti di ogni scheda, le richieste più pratiche (26/12/2026).
+    $dichiarazione = function_exists('lanotte_succ_pagina_attiva') && lanotte_succ_pagina_attiva() ? lanotte_succ_link('pagina') : '';
+    $successione = $dichiarazione
+        ? ['libro', 'È mancato un familiare', 'Dichiarazione di successione, volture, imposte, quote e rapporti tra eredi.', $dichiarazione, 'Presentare la dichiarazione di successione', $dichiarazione . '#volture', 'Volture catastali',
+            [[lanotte_hp_calc('imposta-successione'), 'Calcolo delle imposte'], [lanotte_hp_calc('quote-ereditarie'), 'Quote ereditarie'], [home_url('/avvocato-successioni-eredita/'), 'Testamenti e controversie tra eredi']]]
+        : ['libro', 'È mancato un familiare', 'Eredità, testamento, quote e debiti.', home_url('/avvocato-successioni-eredita/'), 'Successioni ed eredità', lanotte_hp_calc('quote-ereditarie'), 'Calcolo delle quote'];
     $voci = [
         ['martello', 'C’è un procedimento penale', 'Indagini, perquisizioni, udienze, persona offesa.', home_url('/penale-urgenza/'), 'Penale d’urgenza', lanotte_hp_area('diritto-penale'), 'Diritto penale'],
         ['ricevuta', 'Ho ricevuto un decreto ingiuntivo', 'Il termine per opporsi decorre dalla notifica.', lanotte_hp_calc('opposizione-decreto-ingiuntivo'), 'Termine per opporsi', lanotte_hp_area('diritto-civile'), 'Diritto civile'],
         ['famiglia', 'Mi sto separando', 'Accordo, figli, casa e mantenimento.', home_url('/avvocato-separazione-divorzio/'), 'Separazione e divorzio', lanotte_hp_calc('mantenimento-orientativo'), 'Calcolo del mantenimento'],
-        ['libro', 'È mancato un familiare', 'Eredità, testamento, quote e debiti.', home_url('/avvocato-successioni-eredita/'), 'Successioni ed eredità', lanotte_hp_calc('quote-ereditarie'), 'Calcolo delle quote'],
+        $successione,
         ['salute', 'Ho subito un danno', 'Incidente stradale, infortunio, errore sanitario.', lanotte_hp_area('infortunistica-malasanita'), 'Infortunistica e malasanità', lanotte_hp_calc('micropermanenti'), 'Calcolo del danno lieve'],
         ['elmetto', 'Ho un problema sul lavoro', 'Licenziamento, retribuzioni non pagate, TFR.', lanotte_hp_area('lavoro'), 'Diritto del lavoro', lanotte_hp_calc('tfr'), 'Calcolo del TFR'],
         ['condominio', 'Ho una lite in condominio', 'Delibere, spese, quote non pagate.', lanotte_hp_area('condominio'), 'Diritto condominiale', '', ''],
@@ -281,6 +289,7 @@ function lanotte_render_section_situazioni() {
               <p><?php echo esc_html($v[2]); ?></p>
               <a href="<?php echo esc_url($v[3]); ?>"><?php echo esc_html($v[4]); ?></a>
               <?php if ($v[5]): ?><a class="hp-sec" href="<?php echo esc_url($v[5]); ?>"><?php echo esc_html($v[6]); ?></a><?php endif; ?>
+              <?php foreach ($v[7] ?? [] as $altro): ?><a class="hp-sec" href="<?php echo esc_url($altro[0]); ?>"><?php echo esc_html($altro[1]); ?></a><?php endforeach; ?>
             </div>
           </div>
           <?php endforeach; ?>

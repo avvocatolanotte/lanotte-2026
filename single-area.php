@@ -61,7 +61,7 @@ if (!$tagline) $tagline = get_the_excerpt();
         <?php
         // 23/10/2026: l'area Famiglia e Successioni rimanda alle due pagine dedicate (solo se pubblicate).
         $dedicate = get_post_field('post_name', get_the_ID()) === 'famiglia-successioni'
-            ? ['avvocato-separazione-divorzio' => 'Separazione e divorzio a Barletta', 'avvocato-successioni-eredita' => 'Successioni ed eredità']
+            ? ['dichiarazione-di-successione' => 'Dichiarazione di successione e volture', 'avvocato-separazione-divorzio' => 'Separazione e divorzio a Barletta', 'avvocato-successioni-eredita' => 'Successioni ed eredità']
             : [];
         $dedicate_pubblicate = [];
         foreach ($dedicate as $slug_dedicata => $etichetta) {

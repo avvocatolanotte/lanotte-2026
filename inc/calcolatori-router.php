@@ -183,6 +183,13 @@ function lanotte_render_calcolatore($slug) {
     $html = lanotte_calcolatore_contatti_misurati($html, $slug);
     // Controllo dei campi, misura del calcolo riuscito e invito al contatto: un solo file per tutti, incorporato come gli altri.
     $html .= "\n" . '<script src="' . LANOTTE_THEME_URI . '/assets/js/lanotte-calcolo.js"></script>';
+    // Calcolatori della successione: accanto al risultato, invito e pulsanti del servizio.
+    if (in_array($slug, LANOTTE_SUCC_CALCOLATORI, true)) {
+        $html = '<script>window.LANOTTE_SUCCESSIONE = ' . wp_json_encode([
+            'tel' => lanotte_succ_link('tel'), 'wa' => lanotte_succ_link('wa'), 'modulo' => lanotte_succ_link('modulo'),
+            'servizio' => lanotte_succ_pagina_attiva() ? lanotte_succ_link('pagina') : '',
+        ]) . ';</script>' . "\n" . $html;
+    }
     $html = lanotte_inline_calcolatore_theme_scripts($html);
     // Archivio ISTAT unico (inc/istat-cron.php): file del tema più i mesi presi dall'ISTAT. Il file resta la riserva.
     if (strpos($html, 'istat-foi.json') !== false) {
@@ -212,11 +219,12 @@ function lanotte_calcolatore_contatti_misurati($html, $slug) {
     $casa = wp_parse_url(home_url('/'), PHP_URL_HOST);
     $p = new WP_HTML_Tag_Processor($html);
     while ($p->next_tag('a')) {
-        if ($p->get_attribute('data-lanotte-event') !== null) continue;
         $href = (string) $p->get_attribute('href');
         if (wp_parse_url($href, PHP_URL_HOST) !== $casa || untrailingslashit((string) wp_parse_url($href, PHP_URL_PATH)) !== '/contatti') continue;
-        $p->set_attribute('data-lanotte-event', 'calc_contact');
+        // L'argomento va aggiunto anche a chi ha già il nome dell'evento: in macropermanenti si perdeva (26/12/2026).
         if (wp_parse_url($href, PHP_URL_QUERY) === null) $p->set_attribute('href', add_query_arg('argomento', $slug, $href));
+        if ($p->get_attribute('data-lanotte-event') !== null) continue;
+        $p->set_attribute('data-lanotte-event', 'calc_contact');
         if (strpos((string) $p->get_attribute('style'), 'width:100%') !== false) {
             $p->set_attribute('data-lanotte-wa', 'pieno');
         } elseif (strpos(' ' . (string) $p->get_attribute('class') . ' ', ' cta-servizio-link ') !== false) {
@@ -625,13 +633,15 @@ function lanotte_calcolatore_invito($slug) {
 
 function lanotte_calcolatore_page_content($slug, array $data) {
     [$invito_titolo, $invito_testo, $materia] = lanotte_calcolatore_invito($slug);
-    $contatti = add_query_arg(['argomento' => $slug], home_url('/contatti/'));
+    $successione = in_array($slug, LANOTTE_SUCC_CALCOLATORI, true);
+    $contatti = $successione ? lanotte_succ_link('modulo') : add_query_arg(['argomento' => $slug], home_url('/contatti/'));
     $faq = '';
     foreach ($data['faq'] as $item) {
         $faq .= '<details><summary>' . esc_html($item[0]) . '</summary><p>' . esc_html($item[1]) . '</p></details>';
     }
 
-    $whatsapp_url = lanotte_calcolatore_whatsapp_url($data['title']);
+    $whatsapp_url = $successione ? lanotte_succ_link('wa') : lanotte_calcolatore_whatsapp_url($data['title']);
+    $modulo_testo = $successione ? 'Richieda un preventivo' : 'Richieda una verifica';
 
     // Prima del calcolatore solo ciò che serve per compilarlo; le avvertenze generali stanno subito dopo, così il primo campo è più in alto.
     $guidance = $slug === 'macropermanenti'
@@ -651,14 +661,17 @@ function lanotte_calcolatore_page_content($slug, array $data) {
         . '<section class="lanotte-calc-conversion" data-calc-slug="' . esc_attr($slug) . '">'
         . '<div><p class="lanotte-calc-conversion-kicker">Verifica professionale</p><h2>' . esc_html($invito_titolo) . '</h2>'
         . '<p>' . esc_html($invito_testo) . '</p>'
+        . ($successione ? '<p>Deve ancora presentare la dichiarazione di successione? Lo Studio può assisterLa nella preparazione e nell’invio della pratica.</p>'
+            . (lanotte_succ_pagina_attiva() ? '<p class="lanotte-calc-materia"><a data-lanotte-event="calc_service" href="' . esc_url(lanotte_succ_link('pagina')) . '">Dichiarazione di successione: documenti e preventivo</a></p>' : '') : '')
         . ($materia ? '<p class="lanotte-calc-materia"><a href="' . esc_url(home_url($materia[0])) . '">' . esc_html($materia[1]) . '</a></p>' : '') . '</div>'
         . '<div class="lanotte-calc-conversion-actions">'
-        . '<a class="btn btn-primary" data-lanotte-event="calc_whatsapp" href="' . esc_url($whatsapp_url) . '" target="_blank" rel="noopener">Scriva su WhatsApp</a>'
-        . '<a class="btn btn-ghost" data-lanotte-event="calc_contact" href="' . esc_url($contatti) . '">Richieda una verifica</a>'
+        . '<a class="btn btn-primary" data-lanotte-event="calc_phone" href="' . esc_url('tel:' . lanotte_phone(true)) . '">Chiami lo Studio</a>'
+        . '<a class="btn btn-ghost" data-lanotte-event="calc_whatsapp" href="' . esc_url($whatsapp_url) . '" target="_blank" rel="noopener">Scriva su WhatsApp</a>'
+        . '<a class="btn btn-ghost" data-lanotte-event="' . ($successione ? 'preventivo_successione' : 'calc_contact') . '" href="' . esc_url($contatti) . '">' . esc_html($modulo_testo) . '</a>'
         . '</div></section>'
         // Guida del calcolatore (content/guide-calcolatori/<slug>.html): senza file lo shortcode non stampa nulla.
         . '[lanotte_guida_calcolatore slug="' . esc_attr($slug) . '"]'
-        . '<section class="lanotte-calc-seo-faq"><h2>Domande frequenti</h2>' . $faq . '<p><em>Strumento indicativo: non sostituisce la consulenza legale e va verificato sul caso concreto.</em></p><p><a class="btn btn-primary" data-lanotte-event="calc_contact" href="' . esc_url($contatti) . '">Richieda una verifica dello Studio</a></p></section>';
+        . '<section class="lanotte-calc-seo-faq"><h2>Domande frequenti</h2>' . $faq . '<p><em>Strumento indicativo: non sostituisce la consulenza legale e va verificato sul caso concreto.</em></p><p><a class="btn btn-primary" data-lanotte-event="' . ($successione ? 'preventivo_successione' : 'calc_contact') . '" href="' . esc_url($contatti) . '">' . esc_html($successione ? 'Richieda un preventivo per la successione' : 'Richieda una verifica dello Studio') . '</a></p></section>';
 }
 
 add_action('template_redirect', function() {
@@ -857,7 +870,7 @@ function lanotte_post_is_about_succession() {
 add_filter('the_content', function($content) {
     if (!in_the_loop() || !is_main_query()) return $content;
     if (is_page('avvocato-successioni-eredita') || lanotte_post_is_about_succession()) {
-        return $content . lanotte_successione_calcolatore_cta();
+        return $content . (is_singular('post') ? lanotte_succ_invito_articoli() : '') . lanotte_successione_calcolatore_cta();
     }
     return $content;
 }, 19);
