@@ -912,3 +912,38 @@ body:has(.cky-consent-container:not(.cky-hide)) .conversion-dock{display:none!im
 
 /* Pagina di pagamento dal collegamento dello Studio e conferma: stessi margini delle altre pagine */
 .woocommerce-order-pay .page-hero ~ * .woocommerce,.woocommerce-order-pay .page-hero ~ .woocommerce,.woocommerce-order-received .page-hero ~ * .woocommerce,.woocommerce-order-received .page-hero ~ .woocommerce{max-width:1100px;margin:40px auto 60px;padding:0 20px}
+
+/* Telefono, 28/12/2026: avviso sui cookie più basso (tre comandi su una riga, testo integro) e pulsanti di contatto più in
+   alto nelle pagine sulle successioni e in Contatti, così l'avviso non li copre. */
+@media (max-width:640px){
+  .cky-consent-container .cky-consent-bar{padding:8px 12px calc(6px + env(safe-area-inset-bottom))!important}
+  .cky-consent-container .cky-title{font-size:14px!important;margin:0 0 2px!important}
+  .cky-consent-container .cky-notice-des,.cky-consent-container .cky-notice-des *{line-height:1.35!important}
+  .cky-consent-container .cky-notice-des p{margin:0!important}
+  .cky-consent-container .cky-notice-btn-wrapper{flex-flow:row nowrap!important;gap:6px!important;margin-top:6px!important}
+  .cky-consent-container .cky-notice-btn-wrapper .cky-btn{font-size:13px!important;min-height:44px;padding:4px!important;white-space:nowrap}
+  .cky-consent-container .cky-btn-reject,.cky-consent-container .cky-btn-accept{flex:1 1 0!important;max-width:none!important}
+  .cky-consent-container .cky-btn-customize{order:0!important;flex:0 0 auto!important;max-width:none!important}
+  .succ-hero .succ-hero-in:has(>.succ-cta){display:flex;flex-direction:column}
+  .succ-hero .succ-hero-in:has(>.succ-cta)>p{order:2}
+  .succ-hero .succ-hero-in>.succ-cta{margin-top:4px}
+  .page-template-page-contatti .hero-internal{padding:18px 0 14px!important}
+  .page-template-page-contatti .hero-internal+section{padding:14px 0!important}
+}
+@media (max-width:374px){
+  .succ-hero .succ-hero-in:has(>.succ-cta){padding-top:8px}
+  .succ-hero-serv h1,.succ-hero-serv .succ-domanda{margin-bottom:6px}
+  .succ-hero .succ-hero-in>.succ-cta{gap:8px;margin-top:0}
+  .succ-hero .succ-hero-in>.succ-cta .succ-btn{padding:10px 4px;min-height:44px;line-height:1.5}
+}
+@media (max-width:359px){
+  .cky-consent-container .cky-consent-bar{padding-left:8px!important;padding-right:8px!important}
+  .cky-consent-container .cky-notice-btn-wrapper{gap:4px!important}
+  .cky-consent-container .cky-notice-btn-wrapper .cky-btn{padding:4px 1px!important;letter-spacing:0!important}
+}
+/* Sugli schermi più stretti, in Contatti, i pulsanti vengono prima del titolo. */
+@media (max-width:359px){
+  .page-template-page-contatti main{display:flex;flex-direction:column}
+  .page-template-page-contatti main>*{min-width:0;width:100%}
+  .page-template-page-contatti .hero-internal+section{order:-1}
+}
