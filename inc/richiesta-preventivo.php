@@ -117,7 +117,8 @@ add_action('template_redirect', function() {
             'Nessun pagamento è stato eseguito.');
         $oggetto = 'Richiesta di preventivo dal sito: ' . $v['nome'];
         set_transient($chiave . '_p', $prove + 1, HOUR_IN_SECONDS); // prima dell'invio, così due richieste insieme si contano
-        $inviata = wp_mail(lanotte_email(), $oggetto, implode("\n", $righe), [
+        // Anche direttamente al Gmail dello Studio, come il modulo Contatti: la posta di info@ vi arriva in ritardo.
+        $inviata = wp_mail(array_unique([lanotte_email(), 'studiolegalelanotte@gmail.com']), $oggetto, implode("\n", $righe), [
             'Content-Type: text/plain; charset=UTF-8',
             'Reply-To: ' . $v['email'],
         ]);
