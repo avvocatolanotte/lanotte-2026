@@ -123,12 +123,12 @@ function lanotte_seo_map() {
             'd' => 'Separazione e divorzio a Barletta e Trani, consensuali o giudiziali: ricorso congiunto, negoziazione assistita, figli e assegni. Preventivo scritto.',
         ],
         'dichiarazione-di-successione' => [
-            't' => 'Dichiarazione di successione a Barletta e in tutta Italia | LANOTTE',
-            'd' => 'Dichiarazione di successione e volture catastali a Barletta e in tutta Italia, anche per successioni internazionali. Documenti, imposte e preventivo scritto.',
+            't' => 'Dichiarazione di successione Barletta, Andria e Trani | LANOTTE',
+            'd' => 'Dichiarazione di successione e volture catastali per eredi di Barletta, Andria, Trani e tutta Italia. Documenti, imposte, termini e preventivo scritto.',
         ],
         'avvocato-successioni-eredita' => [
-            't' => 'Avvocato Successioni ed Eredità a Barletta | ' . $brand,
-            'd' => 'Assistenza legale per successioni, eredità, divisioni, testamenti e quote di legittima a Barletta e in tutta Italia. Consulenza su appuntamento.',
+            't' => 'Avvocato successioni a Barletta, Andria e Trani | LANOTTE',
+            'd' => 'Dichiarazione di successione, volture catastali, divisioni, testamenti e legittima a Barletta, Andria, Trani e in tutta Italia. Preventivo scritto.',
         ],
         'privacy' => [
             't' => 'Privacy Policy | Studio Legale ' . $brand,

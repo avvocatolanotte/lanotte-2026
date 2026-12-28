@@ -660,6 +660,22 @@ footer.site-footer{background:var(--navy-dark);color:#cbd5e1;padding:72px 0 0}
   body:has(.cky-consent-container:not(.cky-hide)) .trp-floating-switcher{display:none!important}
 }
 
+/* Avviso sui cookie: fascia bassa invece del riquadro, perché non copra «Chiami lo Studio» (28/12/2026). «Rifiuta» e «Accetta» uguali. */
+@media (min-width:641px){
+  .cky-consent-container.cky-box-bottom-left{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:100%!important}
+  .cky-consent-container .cky-consent-bar{padding:12px 24px!important;border-radius:0!important;border:0!important;border-top:3px solid #b89968!important;box-shadow:0 -4px 18px rgba(15,27,51,.16)!important}
+  .cky-consent-container .cky-notice{max-width:1200px;margin:0 auto!important}
+  .cky-consent-container .cky-title{font-size:15px!important;line-height:1.3!important;margin:0 0 2px!important}
+  .cky-consent-container .cky-notice-group{display:flex!important;align-items:center;gap:24px}
+  .cky-consent-container .cky-notice-des{flex:1 1 auto}
+  .cky-consent-container .cky-notice-des,.cky-consent-container .cky-notice-des *{font-size:13px!important;line-height:1.4!important}
+  .cky-consent-container .cky-notice-des p{display:inline!important;margin:0!important}
+  .cky-consent-container .cky-notice-btn-wrapper{display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;gap:8px!important;margin:0!important}
+  .cky-consent-container .cky-notice-btn-wrapper .cky-btn{margin:0!important;padding:12px 16px!important;min-height:44px;font-size:14px!important;line-height:1.2!important;width:auto!important;white-space:nowrap}
+  .cky-consent-container .cky-btn-reject,.cky-consent-container .cky-btn-accept{background:#14213d!important;border-color:#14213d!important;color:#fff!important}
+  .cky-consent-container .cky-btn-customize{border-color:transparent!important;background:transparent!important;color:#14213d!important;text-decoration:underline!important}
+}
+
 /* 25/10/2026, punto 4 del restyling: comandi fissi sul telefono.
    Selettore lingua di TranslatePress nascosto finché l'inglese non è pubblicato (sì dell'Avvocato): mostrava solo «Italian»
    e copriva il testo. Da togliere quando si pubblica l'inglese. */
@@ -861,6 +877,12 @@ body:has(.cky-consent-container:not(.cky-hide)) .conversion-dock{display:none!im
 .dsu .faq-a{font-size:17px;color:#1f2733}
 .dsu .succ-note{font-size:16px}
 .dsu-centro{justify-content:center}
+.succ-calc>div{display:flex;flex-direction:column}
+.succ-calc>div p:last-child{margin:auto 0 0}
+.succ-calc>div a{min-height:44px;display:flex;align-items:center;font-weight:600}
+.succ-dich .succ-wrap>section:last-child{border-bottom:0}
+.succ-dich .dsu-griglia+p,.succ-dich .succ-callout+.succ-note{margin-top:22px}
+@media (min-width:701px){.succ-calc{grid-template-columns:repeat(3,1fr)}}
 .lanotte-calc-invito-succ{font-size:16px}
 .lanotte-calc-invito-succ a{display:flex;align-items:center;justify-content:center;min-height:46px;margin:8px 0 0;padding:8px 12px;border:1px solid var(--gold);border-radius:3px;text-decoration:none;text-align:center}
 .lanotte-calc-invito-succ a:nth-of-type(1){background:var(--gold);color:var(--navy)}

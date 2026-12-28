@@ -39,8 +39,8 @@ function lanotte_succ_pagina_attiva() {
     return $si;
 }
 
-function lanotte_succ_contenuto_pagina() {
-    $file = LANOTTE_THEME_DIR . '/content/pagine/' . LANOTTE_SUCC_SLUG . '.html';
+function lanotte_succ_contenuto_pagina($nome = LANOTTE_SUCC_SLUG) {
+    $file = LANOTTE_THEME_DIR . '/content/pagine/' . $nome . '.html';
     $testo = is_readable($file) ? (string) file_get_contents($file) : '';
     if (trim($testo) === '') return '';
     $foto = @getimagesize(LANOTTE_THEME_DIR . '/assets/img/studio/sala-riunioni.jpg') ?: [900, 600];
@@ -51,6 +51,7 @@ function lanotte_succ_contenuto_pagina() {
         '{{NUMERO}}' => esc_html(trim(str_replace('+39', '', lanotte_phone()))),
         '{{PDF}}'    => esc_url(LANOTTE_THEME_URI . '/assets/pdf/checklist-dichiarazione-successione.pdf'),
         '{{TEMA}}'   => esc_url(LANOTTE_THEME_URI),
+        '{{PAGINA}}' => esc_url(lanotte_succ_link('pagina')),
         '{{CASA}}'   => esc_url(untrailingslashit(home_url('/'))),
         '{{FOTO_L}}' => (string) (int) $foto[0],
         '{{FOTO_A}}' => (string) (int) $foto[1],
@@ -111,27 +112,30 @@ add_action('init', function() {
 /** Prima schermata della pagina Successioni e due percorsi: sostituiscono l'intestazione salvata solo se è quella nota. */
 function lanotte_succ_intestazione() {
     $servizio = lanotte_succ_pagina_attiva();
-    $terzo = $servizio
-        ? '<a class="succ-btn succ-btn-ghost" href="' . esc_url(lanotte_succ_link('pagina')) . '">Documenti e preventivo</a>'
-        : '<a class="succ-btn succ-btn-ghost" href="' . esc_url(lanotte_succ_link('modulo')) . '" data-lanotte-event="preventivo_successione">Chieda un preventivo</a>';
-    $dove = $servizio ? lanotte_succ_link('pagina') : lanotte_succ_link('modulo');
+    $dove = $servizio ? '#dichiarazione' : lanotte_succ_link('modulo');
     return '<section class="succ-hero succ-hero-serv"><div class="succ-wrap succ-hero-in">'
-        . '<h1>Successioni ed eredità: assistenza legale a Barletta e in tutta Italia</h1>'
+        . '<h1>Successioni ed eredità: assistenza legale a Barletta, Andria, Trani e in tutta Italia</h1>'
         . '<h2 class="succ-domanda">Deve presentare la dichiarazione di successione?</h2>'
-        . '<p>Lo Studio Legale LANOTTE &amp; Partners assiste gli eredi in tutta Italia nella preparazione e nell’invio telematico della dichiarazione di successione all’Agenzia delle Entrate e nelle relative volture catastali. Segue anche successioni internazionali.</p>'
+        . '<p>Lo Studio Legale LANOTTE &amp; Partners la prepara, la invia all’Agenzia delle Entrate e segue le volture catastali quando ci sono immobili. Assiste gli eredi di Barletta, Andria e Trani, in tutta Italia e nelle successioni internazionali.</p>'
         . '<div class="succ-cta"><a class="succ-btn succ-btn-gold" href="' . esc_url(lanotte_succ_link('tel')) . '" data-lanotte-event="successione_telefono">Chiami lo Studio</a>'
         . '<a class="succ-btn succ-btn-ghost" href="' . esc_url(lanotte_succ_link('wa')) . '" target="_blank" rel="noopener" data-lanotte-event="successione_whatsapp">Chieda un preventivo su WhatsApp</a>'
-        . $terzo . '</div>'
+        . '<a class="succ-btn succ-btn-ghost" href="' . esc_url(lanotte_succ_link('modulo')) . '" data-lanotte-event="preventivo_successione">Preventivo dal modulo</a></div>'
         . '<p class="dsu-mini">Riceviamo su appuntamento a Barletta e in videochiamata.</p>'
         . '</div></section>'
         . '<section class="succ-percorsi" aria-label="Di che cosa ha bisogno?"><div class="succ-wrap">'
         . '<div class="succ-percorso"><h2>Devo presentare una dichiarazione di successione</h2>'
-        . '<p>Documenti, imposte, invio telematico all’Agenzia delle Entrate e volture catastali.</p>'
-        . '<a href="' . esc_url($dove) . '">Come affidarci la pratica</a></div>'
+        . '<p>Documenti, procedura, imposte e volture catastali.</p>'
+        . '<a href="' . esc_url($dove) . '">Documenti e procedura</a></div>'
         . '<div class="succ-percorso"><h2>Ho un problema con gli altri eredi</h2>'
         . '<p>Testamento contestato, quota di legittima, divisione dei beni, debiti, conti svuotati.</p>'
         . '<a href="#tutela-eredi">Come tuteliamo i Suoi diritti</a></div>'
         . '</div></section>';
+}
+
+/** Sezione sulla dichiarazione nella pagina Successioni: solo se la guida completa, a cui rimanda, è pubblicata. */
+function lanotte_succ_sezione() {
+    // Su una riga sola: wpautop trasformerebbe gli a capo in <br> e paragrafi vuoti.
+    return lanotte_succ_pagina_attiva() ? preg_replace('~>\s*\n\s*<~', '><', trim(lanotte_succ_contenuto_pagina('successioni-dichiarazione'))) : '';
 }
 
 /** In .succ-cta il telefono viene prima di WhatsApp ed è il pulsante pieno (regola del sito: telefono, WhatsApp, modulo). */
@@ -172,28 +176,39 @@ add_filter('the_content', function($content) {
         $content = lanotte_succ_intestazione() . substr($content, strlen($m[0]));
         // Il secondo percorso porta alla prima sezione del testo, che elenca divisione, legittima e contenzioso.
         $content = preg_replace('~<h2>(\s*Di cosa ci occupiamo)~', '<h2 id="tutela-eredi">$1', $content, 1) ?? $content;
-        if (lanotte_succ_pagina_attiva()) {
-            $content = preg_replace(
-                '~(<h2>\s*La dichiarazione di successione e le volture\s*</h2>.*?)(</section>)~s',
-                '$1<p><a href="' . esc_url(lanotte_succ_link('pagina')) . '">Dichiarazione di successione: documenti, termini e preventivo</a></p>$2',
-                $content, 1
-            ) ?? $content;
+        $content = strtr($content, [
+            '<span class="succ-tag">Competenza distintiva</span>' => '<span class="succ-tag">Italia ed estero</span>',
+            'in autoliquidazione (D.Lgs. 139/2024).' => 'in autoliquidazione (D.Lgs. 139/2024). Dal 1° gennaio 2027 le regole sono raccolte nel testo unico approvato con il D.Lgs. 123/2025: aliquote e franchigie restano quelle della tabella.',
+        ]);
+        // La sezione sulla dichiarazione (28/12/2026) sta subito dopo i due percorsi e prende il posto del vecchio paragrafo,
+        // che dava la voltura per sempre automatica.
+        $sezione = lanotte_succ_sezione();
+        if ($sezione !== '') {
+            $content = preg_replace('~<section>\s*<h2>\s*La dichiarazione di successione e le volture\s*</h2>.*?</section>~s', '', $content, 1) ?? $content;
+            $content = lanotte_succ_intestazione() . $sezione . substr($content, strlen(lanotte_succ_intestazione()));
         }
     }
     return $content;
 }, 4);
 
-/** Dati strutturati della pagina del servizio: Service e FAQPage dalle domande visibili. */
+/** Dati strutturati della pagina del servizio e della pagina Successioni: Service e FAQPage dalle domande visibili. */
 add_action('wp_head', function() {
-    if (!is_page(LANOTTE_SUCC_SLUG) || !lanotte_succ_pagina_attiva()) return;
+    $principale = is_page('avvocato-successioni-eredita');
+    if (!($principale || is_page(LANOTTE_SUCC_SLUG)) || !lanotte_succ_pagina_attiva()) return;
+    $testo = (string) get_post_field('post_content', get_queried_object_id());
+    if ($principale) {
+        // Le domande sono in pagina solo se l'intestazione salvata è quella nota (vedi il filtro qui sopra).
+        if (!preg_match('~^\s*<section[^>]*\bsucc-hero\b.*?</section>~s', $testo, $m) || !lanotte_succ_intestazione_nota($m[0])) return;
+        $testo = lanotte_succ_sezione();
+    }
     $dati = [[
         '@context'    => 'https://schema.org',
         '@type'       => 'Service',
-        '@id'         => get_permalink() . '#servizio',
+        '@id'         => lanotte_succ_link('pagina') . '#servizio',
         'name'        => 'Dichiarazione di successione e volture catastali',
         'serviceType' => 'Assistenza per la dichiarazione di successione',
         'description' => 'Preparazione e invio telematico della dichiarazione di successione all’Agenzia delle Entrate e relative volture catastali, in tutta Italia e per successioni internazionali.',
-        'url'         => get_permalink(),
+        'url'         => lanotte_succ_link('pagina'),
         'provider'    => ['@id' => home_url('/') . '#legalservice'],
         'areaServed'  => array_merge(
             array_map(function ($c) { return ['@type' => 'City', 'name' => $c]; }, ['Barletta', 'Andria', 'Trani']),
@@ -201,7 +216,7 @@ add_action('wp_head', function() {
         ),
     ]];
     $faq = [];
-    foreach (lanotte_faq_dal_contenuto((string) get_post_field('post_content', get_queried_object_id())) as $f) {
+    foreach (lanotte_faq_dal_contenuto($testo) as $f) {
         $faq[] = ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]];
     }
     if ($faq) $dati[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faq];
