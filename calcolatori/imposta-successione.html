@@ -43,7 +43,7 @@
         <div class="form-field">
           <label>2 · Passivita potenzialmente deducibili</label>
           <input type="number" id="imps-passivita" value="0" min="0" step="1000">
-          <p class="imps-help">Debiti, spese mediche e funerarie e altre passività sono deducibili solo nei limiti e con la documentazione prevista dagli artt. 20-24 D.Lgs. 346/1990.</p>
+          <p class="imps-help">Debiti, spese mediche e funerarie e altre passività sono deducibili solo nei limiti e con la documentazione prevista dagli artt. 20-24 D.Lgs. 346/1990 (dal 1° gennaio 2027 artt. 105-109 D.Lgs. 123/2025).</p>
         </div>
 
         <div class="form-field">
@@ -129,7 +129,7 @@
       <h2>Come funziona l'imposta</h2>
     </div>
     <div class="imps-docs">
-      <div><strong>Aliquote e franchigie</strong><span>4% oltre 1.000.000 € per coniuge e linea retta; 6% oltre 100.000 € per fratelli e sorelle; 6% e 8% senza franchigia per gli altri; 1.500.000 € per la persona con disabilità grave (art. 7 d.lgs. 346/1990, nel testo modificato dal d.lgs. 139/2024).</span></div>
+      <div><strong>Aliquote e franchigie</strong><span>4% oltre 1.000.000 € per coniuge e linea retta; 6% oltre 100.000 € per fratelli e sorelle; 6% e 8% senza franchigia per gli altri; 1.500.000 € per la persona con disabilità grave (art. 7 d.lgs. 346/1990, nel testo modificato dal d.lgs. 139/2024; dal 1° gennaio 2027 art. 93 d.lgs. 123/2025).</span></div>
       <div><strong>Immobili</strong><span>Ipotecaria 2% e catastale 1% sul valore catastale, minimo 200 € ciascuna; con benefici prima casa sono fisse: 200 € + 200 €.</span></div>
       <div><strong>Dichiarazione</strong><span>Entro 12 mesi dall'apertura della successione. Dal 2025 l'imposta è in autoliquidazione (D.Lgs. 139/2024), salvo controlli dell'Agenzia delle Entrate.</span></div>
     </div>
@@ -253,7 +253,7 @@ function apriAnteprimaReport(){
     ],
     totalLabel: 'Totale imposte stimate',
     total: txt('imps-totale'),
-    notes: 'SIMULAZIONE ESCLUSIVAMENTE INFORMATIVA per singolo beneficiario (D.Lgs. 346/1990; D.Lgs. 139/2024). Non costituisce liquidazione fiscale, dichiarazione di successione, preventivo o consulenza. Per una verifica sul caso concreto lo Studio Legale LANOTTE & Partners può esaminare la documentazione.'
+    notes: 'SIMULAZIONE ESCLUSIVAMENTE INFORMATIVA per singolo beneficiario (D.Lgs. 346/1990; D.Lgs. 139/2024; dal 1° gennaio 2027 D.Lgs. 123/2025). Non costituisce liquidazione fiscale, dichiarazione di successione, preventivo o consulenza. Per una verifica sul caso concreto lo Studio Legale LANOTTE & Partners può esaminare la documentazione.'
   });
 }
 document.getElementById('imps-quota').addEventListener('input', function(){ impsQuotaManuale = true; calcolaImposta(); });

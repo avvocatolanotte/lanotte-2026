@@ -303,7 +303,7 @@ function lanotte_render_section_situazioni() {
 function lanotte_render_section_metodo() {
     $passi = [
         ['Ci racconta il problema', 'Per telefono, su WhatsApp o con il modulo dei contatti.'],
-        ['Esaminiamo i documenti', 'In sede a Barletta o in videoconsulenza. Se c’è un termine che corre, si parte da quello.'],
+        ['Esaminiamo i documenti', 'Fissato l’incontro, ci invia quelli essenziali: li leggiamo prima di vederci, in sede a Barletta o in video. Se c’è un termine che corre, si parte da quello.'],
         ['Riceve un preventivo scritto', 'Prima dell’incarico, con le voci di costo.'],
         ['Si decide insieme', 'Prima la soluzione negoziata, quando è possibile. Altrimenti la causa, spiegando tempi, costi e rischi.'],
     ]; $img = LANOTTE_THEME_URI . '/assets/img/studio/sala-riunioni'; ?>

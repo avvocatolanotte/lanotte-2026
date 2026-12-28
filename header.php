@@ -66,7 +66,7 @@ html,body{overflow-x:clip}
 }
 @media (max-width:600px){
   .topbar-right{display:none}
-  .header-cart{width:36px;height:36px}
+  .header-cart{width:44px;height:44px}
   .brand-logo{height:38px !important;max-width:160px !important}
 }
 
@@ -207,8 +207,8 @@ html,body{overflow-x:clip}
       <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" <?php if (is_page('contatti')) echo 'class="active"'; ?>>Contatti</a>
     </nav>
     <div class="header-actions">
-      <a href="<?php echo esc_url(home_url('/carrello/')); ?>" class="header-cart" aria-label="Carrello servizi online">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>
+      <a href="<?php echo esc_url(home_url('/carrello/')); ?>" class="header-cart" id="headerRichiesta" aria-label="La Sua richiesta" title="La Sua richiesta" hidden>
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
         <span class="cart-count" data-cart-count>0</span>
       </a>
       <?php $cta_url = lanotte_acf_option('cta_principale_url', get_permalink(get_page_by_path('contatti'))); ?>
@@ -338,6 +338,7 @@ html,body{overflow-x:clip}
     <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('calcolatori')) ?: home_url('/calcolatori/')); ?>"><?php echo lanotte_icona('grafico'); ?>Calcolatori</a></li>
     <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>"><?php echo lanotte_icona('telefono'); ?>Contatti</a></li>
   </ul>
+  <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="md-cta">Richieda una consulenza</a>
   <div class="md-section">Approfondimenti</div>
   <ul>
     <li><a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>"><?php echo lanotte_icona('giornale'); ?>Rassegna giuridica</a></li>
@@ -362,7 +363,6 @@ html,body{overflow-x:clip}
     <li><a href="<?php echo esc_url(home_url('/calcolatori/mantenimento-orientativo/')); ?>"><?php echo lanotte_icona('famiglia'); ?>Stima Mantenimento Figli</a></li>
     <li><a href="<?php echo esc_url(home_url('/calcolatori/inail/')); ?>"><?php echo lanotte_icona('elmetto'); ?>Indennizzo INAIL</a></li>
   </ul>
-  <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="md-cta">RICHIEDA UNA CONSULENZA</a>
   <a href="tel:<?php echo esc_attr(lanotte_phone(true)); ?>" class="md-cta" style="background:#0f172a;margin-top:8px"><?php echo lanotte_icona('telefono'); ?>Telefoni allo Studio</a>
 </aside>
 
@@ -370,11 +370,23 @@ html,body{overflow-x:clip}
 <script>
 (function(){
   try{
-    var c=JSON.parse(localStorage.getItem('lanotte_cart_v1'))||[];
-    var n=c.length;
-    document.querySelectorAll('[data-cart-count]').forEach(function(el){
-      el.textContent=n;el.setAttribute('data-cart-count',n);
-    });
+    // Servizi della richiesta: quelli scelti in «Onorari» (browser) più quelli del negozio. Il negozio si interroga solo
+    // se WooCommerce ha segnato con il suo cookie che il carrello non è vuoto. L'icona compare solo con almeno un servizio
+    // scelto (28/12/2026); se il negozio non risponde compare senza numero, così la richiesta resta raggiungibile.
+    var negozio=0,incerto=false,icona=document.getElementById('headerRichiesta');
+    window.lanotteConta=function(){
+      var c=[];try{c=JSON.parse(localStorage.getItem('lanotte_cart_v1'))||[];}catch(e){}
+      var n=c.length+negozio;
+      document.querySelectorAll('[data-cart-count]').forEach(function(el){el.textContent=n;el.setAttribute('data-cart-count',n);});
+      if(icona){icona.hidden=!n&&!incerto;icona.setAttribute('aria-label','La Sua richiesta'+(n?': '+n+(n===1?' servizio scelto':' servizi scelti'):''));}
+    };
+    var leggiNegozio=function(){
+      if(document.cookie.indexOf('woocommerce_items_in_cart=')<0){negozio=0;incerto=false;window.lanotteConta();return;}
+      fetch(<?php echo wp_json_encode(rest_url('wc/store/v1/cart')); ?>,{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;})
+        .then(function(d){incerto=!(d&&d.items);if(!incerto)negozio=d.items.length;window.lanotteConta();}).catch(function(){incerto=true;window.lanotteConta();});
+    };
+    window.lanotteConta();leggiNegozio();
+    document.addEventListener('DOMContentLoaded',function(){if(window.jQuery)jQuery(document.body).on('added_to_cart removed_from_cart',leggiNegozio);});
   }catch(e){}
   (function(){
     var menus=[

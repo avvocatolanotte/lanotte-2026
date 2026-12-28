@@ -52,7 +52,7 @@ $icon_colors = [
       <span style="color:#b89968">Servizi online</span>
     </nav>
     <h1 style="font-family:var(--serif);font-size:54px;font-weight:600;line-height:1.05;margin:0 0 22px;letter-spacing:-.5px">Servizi legali<br><em style="font-style:italic;color:#d4b87f">a richiesta online</em></h1>
-    <p style="font-size:18px;line-height:1.6;color:#cbd5e1;max-width:580px;margin:0">Selezioni i servizi di interesse e li aggiunga alla richiesta. Riceverà un <strong style="color:#fff">preventivo scritto personalizzato</strong> entro 48 ore lavorative (art. 11 D.Lgs. 216/2026).</p>
+    <p style="font-size:18px;line-height:1.6;color:#cbd5e1;max-width:580px;margin:0">Selezioni i servizi di interesse e li aggiunga alla richiesta. Riceverà un <strong style="color:#fff">preventivo scritto personalizzato</strong> (art. 11 D.Lgs. 216/2026). Di regola rispondiamo entro 24 ore lavorative.</p>
   </div>
 </section>
 
@@ -192,7 +192,7 @@ $icon_colors = [
   function setCart(arr){localStorage.setItem(CART_KEY,JSON.stringify(arr));renderCount();renderWidget();renderCardStates();}
   function addItem(sku,name){const c=getCart();if(c.find(i=>i.sku===sku))return;c.push({sku,name,addedAt:Date.now()});setCart(c);}
   function removeItem(sku){setCart(getCart().filter(i=>i.sku!==sku));}
-  function renderCount(){const n=getCart().length;document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=n;el.setAttribute('data-cart-count',n);});}
+  function renderCount(){if(window.lanotteConta)return window.lanotteConta();const n=getCart().length;document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=n;el.setAttribute('data-cart-count',n);});}
   function renderCardStates(){
     const cart=getCart();
     document.querySelectorAll('.srv-card').forEach(card=>{

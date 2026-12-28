@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) exit;
 /** Argomenti che il sito mette davvero nell'indirizzo (?argomento=): i soli che la statistica può ricevere. */
 function lanotte_argomenti_contatti() {
     $calc = function_exists('lanotte_calcolatori_map') ? array_keys(lanotte_calcolatori_map()) : [];
-    return array_merge($calc, ['deposito-marchio', 'marchio-internazionale', 'marchi', 'locazioni', 'lavoro', 'condominio', 'infortunistica-malasanita', 'diritto-civile', 'dichiarazione-successione']);
+    return array_merge($calc, ['deposito-marchio', 'marchio-internazionale', 'marchi', 'parere-scritto', 'parere-marchi', 'locazioni', 'lavoro', 'condominio', 'infortunistica-malasanita', 'diritto-civile', 'dichiarazione-successione']);
 }
 
 add_action('wp_footer', function() {
@@ -37,6 +37,14 @@ window.LANOTTE_ARGOMENTI = <?php echo wp_json_encode(lanotte_argomenti_contatti(
     'marchio-internazionale': {
       s: 'Preventivo per un marchio internazionale',
       m: 'Marchio di base (numero e ufficio: UIBM o EUIPO):\nPaesi o organizzazioni da designare:\nProdotti o servizi e classi:\n'
+    },
+    'parere-scritto': {
+      s: 'Preventivo per un parere scritto',
+      m: 'Quesito, in poche righe:\nMateria:\nNumero di documenti e di pagine da esaminare:\nScadenze note:\n'
+    },
+    'parere-marchi': {
+      s: 'Preventivo per un parere su marchi o proprietà intellettuale',
+      m: 'Quesito, in poche righe:\nMarchio, brevetto o opera interessata:\nNumero di documenti e di pagine da esaminare:\nScadenze note:\n'
     },
     'marchi': {
       s: 'Marchi: richiesta di esame del caso',

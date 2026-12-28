@@ -1407,4 +1407,11 @@ return [
             'cerca' => "D'Elia (PD):",
             'sostituisci' => "D'ELIA (PD):"],
     ],
+    // Testo unico dal 1° gennaio 2027 (D.Lgs. 123/2025, artt. 93, 116, 204 e 205, letti il 28/12/2026): la risposta
+    // vale prima e dopo quella data. Stesso testo in content/pagine/dichiarazione-di-successione.html.
+    'lanotte_correzioni_20261228_testo_unico' => [
+        't01' => ['tipo' => 'page', 'slug' => 'dichiarazione-di-successione', 'campo' => 'post_content',
+            'cerca' => 'Le regole sull’imposta di successione passano nel nuovo testo unico (D.Lgs. 123/2025), che ne riordina gli articoli. Aliquote, franchigie e termine di dodici mesi indicati in questa pagina sono confermati nel testo letto il 26 dicembre 2026.',
+            'sostituisci' => 'Le regole sull’imposta di successione sono raccolte nel testo unico approvato con il D.Lgs. 123/2025, che si applica da quella data e riprende gli articoli del D.Lgs. 346/1990 con una nuova numerazione. Aliquote, franchigie e termine di dodici mesi restano quelli indicati in questa pagina (artt. 93 e 116 del testo unico).'],
+    ],
 ];

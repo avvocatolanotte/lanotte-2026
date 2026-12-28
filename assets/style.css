@@ -76,6 +76,7 @@ header.site-header{position:sticky}
 .header-actions{display:flex;align-items:center;gap:16px}
 .header-cart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #e5e7eb;border-radius:50%;color:var(--navy);transition:border-color .2s,background .2s,transform .2s}
 .header-cart:hover{border-color:var(--gold);background:#faf8f3;transform:translateY(-1px)}
+.header-cart[hidden]{display:none}
 .cart-count{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;background:var(--gold);color:#fff;font-size:11px;font-weight:700;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;line-height:1;border:2px solid #fff}
 .cart-count[data-cart-count="0"]{display:none}
 
@@ -392,7 +393,7 @@ section.block-sm{padding:64px 0}
 .tariff{background:#fff;border:1px solid var(--border);padding:36px 28px;text-align:center;transition:all .3s;position:relative;overflow:hidden}
 .tariff:hover{box-shadow:0 20px 40px -16px rgba(14,26,51,.18);transform:translateY(-4px)}
 .tariff.featured{border-color:var(--gold);box-shadow:0 24px 50px -20px rgba(184,153,104,.4)}
-.tariff.featured::before{content:"Più richiesto";position:absolute;top:14px;right:14px;background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:2px}
+.tariff.featured::before{content:"Primo passo";position:absolute;top:14px;right:14px;background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:2px}
 .tariff h3{font-family:var(--serif);font-size:24px;color:var(--navy);font-weight:600;margin-bottom:6px}
 .tariff .price{font-family:var(--serif);font-size:42px;color:var(--gold);font-weight:600;line-height:1.1;margin:18px 0 6px}
 .tariff .price-note{font-size:12px;color:var(--text-muted);letter-spacing:.04em;margin-bottom:18px}
@@ -578,7 +579,7 @@ footer.site-footer{background:var(--navy-dark);color:#cbd5e1;padding:72px 0 0}
   nav.primary{display:none}
   .nav-mega-panel{display:none}
   .header-actions{gap:10px}
-  .header-cart{width:36px;height:36px}
+  .header-cart{width:44px;height:44px}
   section.block{padding:64px 0}
   .studio-img-badge{left:0}
   .ctastrip-inner{flex-direction:column;align-items:flex-start;text-align:left;padding:48px 24px}
@@ -886,3 +887,6 @@ body:has(.cky-consent-container:not(.cky-hide)) .conversion-dock{display:none!im
 .succ-body a.succ-btn-ghost{color:#fff}
 .succ-body .succ-callout .succ-btn{text-decoration:none}
 .succ-cta.dsu-centro{justify-content:center}
+
+/* Pagina di pagamento dal collegamento dello Studio e conferma: stessi margini delle altre pagine */
+.woocommerce-order-pay .page-hero ~ * .woocommerce,.woocommerce-order-pay .page-hero ~ .woocommerce,.woocommerce-order-received .page-hero ~ * .woocommerce,.woocommerce-order-received .page-hero ~ .woocommerce{max-width:1100px;margin:40px auto 60px;padding:0 20px}

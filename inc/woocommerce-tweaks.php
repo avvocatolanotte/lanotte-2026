@@ -44,6 +44,31 @@ function lanotte_servizi_su_preventivo() {
             'whatsapp'  => 'Buongiorno, vorrei un preventivo per un marchio internazionale.',
             'nota'      => 'Ogni marchio ha la sua storia: il compenso si definisce dopo l\'esame del marchio di base, dei Paesi da designare e delle classi.',
         ],
+        // Pareri: il compenso fisso contraddiceva «Onorari» (decisione dell'Avvocato del 26/12/2026: pareri su preventivo).
+        392 => [
+            'etichetta' => 'Su preventivo',
+            'argomento' => 'parere-scritto',
+            'whatsapp'  => 'Buongiorno, vorrei un preventivo per un parere scritto.',
+            'nota'      => 'Ogni parere richiede un lavoro diverso: il compenso si concorda per iscritto prima di iniziare.',
+        ],
+        401 => [
+            'etichetta' => 'Su preventivo',
+            'argomento' => 'parere-scritto',
+            'whatsapp'  => 'Buongiorno, vorrei un preventivo per un parere scritto.',
+            'nota'      => 'Ogni parere richiede un lavoro diverso: il compenso si concorda per iscritto prima di iniziare.',
+        ],
+        402 => [
+            'etichetta' => 'Su preventivo',
+            'argomento' => 'parere-scritto',
+            'whatsapp'  => 'Buongiorno, vorrei un preventivo per un parere scritto.',
+            'nota'      => 'Ogni parere richiede un lavoro diverso: il compenso si concorda per iscritto prima di iniziare.',
+        ],
+        409 => [
+            'etichetta' => 'Su preventivo',
+            'argomento' => 'parere-marchi',
+            'whatsapp'  => 'Buongiorno, vorrei un preventivo per un parere su marchi o proprietà intellettuale.',
+            'nota'      => 'Ogni parere richiede un lavoro diverso: il compenso si concorda per iscritto prima di iniziare.',
+        ],
     ];
 }
 
@@ -57,6 +82,12 @@ function lanotte_is_servizio_su_preventivo($product) {
 
 add_filter('woocommerce_is_purchasable', function($purchasable, $product) {
     return lanotte_is_servizio_su_preventivo($product) ? false : $purchasable;
+}, 10, 2);
+
+// I tre pareri distinti per numero di pagine diventano uno: nell'elenco resta il 392. Le altre due schede non sono
+// cancellate e si aprono ancora dal loro indirizzo.
+add_filter('woocommerce_product_is_visible', function($visibile, $id) {
+    return in_array((int) $id, [401, 402], true) ? false : $visibile;
 }, 10, 2);
 
 add_filter('woocommerce_get_price_html', function($price_html, $product) {
@@ -86,10 +117,11 @@ add_action('woocommerce_single_product_summary', function() {
     $whatsapp .= (strpos($whatsapp, '?') === false ? '?' : '&')
         . 'text=' . rawurlencode($dati['whatsapp']);
 
+    $evento = strpos($dati['argomento'], 'parere') === 0 ? 'preventivo_parere' : 'preventivo_marchio'; // nome per le statistiche
     echo '<div class="lanotte-preventivo-cta">'
         . '<p>' . esc_html($dati['nota']) . '</p>'
-        . '<p><a class="btn btn-primary" data-lanotte-event="preventivo_marchio" href="' . esc_url($contatti) . '">Richieda un preventivo personalizzato</a> '
-        . '<a class="btn btn-ghost" data-lanotte-event="preventivo_marchio_whatsapp" href="' . esc_url($whatsapp) . '" target="_blank" rel="noopener">Scriva su WhatsApp</a></p>'
+        . '<p><a class="btn btn-primary" data-lanotte-event="' . $evento . '" href="' . esc_url($contatti) . '">Richieda un preventivo personalizzato</a> '
+        . '<a class="btn btn-ghost" data-lanotte-event="' . $evento . '_whatsapp" href="' . esc_url($whatsapp) . '" target="_blank" rel="noopener">Scriva su WhatsApp</a></p>'
         . '</div>';
 }, 31);
 
@@ -97,7 +129,11 @@ add_action('woocommerce_single_product_summary', function() {
 // l'art. 13 L. 247/2012. Dal D.Lgs. 216/2026 la norma è l'art. 11. Si corregge la sola citazione, qui, dove
 // lo snippet la stampa (priorità 5 e the_content); quando lo snippet sarà aggiornato questa funzione non trova nulla e non cambia nulla.
 function lanotte_avvertenza_compensi($html) {
-    return str_replace('art. 13 della Legge professionale n. 247/2012', 'art. 11 del D.Lgs. 216/2026', (string) $html);
+    return str_replace(
+        ['art. 13 della Legge professionale n. 247/2012', 'versato in sede di prenotazione on-line si imputa'],
+        ['art. 11 del D.Lgs. 216/2026', 'versato dopo l’accettazione del preventivo si imputa'],
+        (string) $html
+    );
 }
 foreach (['woocommerce_archive_description', 'woocommerce_before_shop_loop'] as $lanotte_gancio) {
     add_action($lanotte_gancio, function() { ob_start('lanotte_avvertenza_compensi'); }, 4);

@@ -13,7 +13,7 @@ get_header();
     <nav style="font-size:13px;color:#cbd5e1;margin-bottom:18px"><a href="<?php echo esc_url(home_url('/')); ?>" style="color:#cbd5e1">Home</a> <span style="opacity:.5">›</span> <span style="color:#b89968">Onorari e Servizi</span></nav>
     <span style="display:inline-block;padding:6px 14px;background:rgba(184,153,104,.18);border:1px solid rgba(184,153,104,.4);border-radius:2px;font-size:11px;letter-spacing:.14em;color:#d4b87f;font-weight:600;text-transform:uppercase;margin-bottom:18px">Trasparenza · Preventivo scritto · art. 11 D.Lgs. 216/2026</span>
     <h1 style="font-family:var(--serif);font-size:48px;font-weight:600;line-height:1.1;margin:0 0 18px;color:#fff">Onorari trasparenti<br><em style="font-style:italic;color:#d4b87f">e catalogo servizi online</em></h1>
-    <p style="font-size:17px;color:#cbd5e1;max-width:780px;margin:0;line-height:1.6">Lo Studio applica gli onorari secondo i parametri <strong style="color:#fff">DM 55/2014</strong> e consegna un <strong style="color:#fff">preventivo scritto sin dal primo incontro</strong>. Non applichiamo patti di quota lite (art. 25 c.d.f.).</p>
+    <p style="font-size:17px;color:#cbd5e1;max-width:780px;margin:0;line-height:1.6">Lo Studio applica gli onorari secondo i parametri <strong style="color:#fff">DM 55/2014</strong> e consegna un <strong style="color:#fff">preventivo scritto prima di ogni incarico</strong>. Non applichiamo patti di quota lite (art. 25 c.d.f.).</p>
     <div style="display:flex;gap:14px;margin-top:28px;flex-wrap:wrap">
       <a href="#modalita" class="btn btn-primary">Modalità di consulenza</a>
       <a href="#servizi-online" class="btn btn-ghost" style="border-color:rgba(255,255,255,.4);color:#fff">Catalogo servizi online ↓</a>
@@ -26,40 +26,41 @@ get_header();
     <div class="section-title">
       <div class="divider-dot"></div>
       <div class="section-eyebrow">Modalità di consulenza</div>
-      <h2>Tre formule, una sola qualità</h2>
-      <p>Scelga la modalità più comoda. La consulenza in videocall è indicata per chi vive fuori Puglia o per un primo orientamento.</p>
+      <h2>Prima si studia il caso, poi si decide</h2>
+      <p>Si parte da una consulenza con l’avvocato, in studio o in video. Il lavoro successivo ha un preventivo scritto.</p>
     </div>
     <div style="max-width:860px;margin:0 auto 34px;background:#fdf6e3;border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:6px;padding:22px 28px;display:flex;gap:18px;align-items:flex-start">
       <span style="font-size:28px;line-height:1;flex-shrink:0"><?php echo lanotte_icona('euro'); ?></span>
       <div>
         <strong style="color:var(--navy);font-size:16.5px">Costo del primo colloquio</strong>
-        <p style="margin:7px 0 0;font-size:15px;color:#475569;line-height:1.65">Non sono previste consulenze gratuite. La consulenza in studio, <strong>primo incontro incluso</strong>, ha un <strong>costo fisso di € 150</strong> (oltre IVA e CPA); la <strong>videoconsulenza</strong> acquistabile online costa <strong>€ 100, IVA inclusa</strong>. In quella sede riceverà un parere strutturato e, per l'eventuale incarico, il <strong>preventivo scritto</strong> (art. 11 D.Lgs. 216/2026).</p>
+        <p style="margin:7px 0 0;font-size:15px;color:#475569;line-height:1.65">La prima consulenza è lavoro professionale e ha un compenso di <strong>€ 150</strong>, spese generali comprese, oltre CPA e IVA: <strong>€ 190,32 in totale</strong>. Il costo è lo stesso <strong>in studio e in video</strong> e Le viene comunicato per iscritto prima dell’appuntamento. Dopo la consulenza è libero di decidere se affidarci l’incarico.</p>
+        <p style="margin:10px 0 0;font-size:15px;color:#475569;line-height:1.65"><strong>I documenti li leggiamo prima.</strong> Nel compenso è compreso l’esame di <strong>3 documenti al massimo, per 15 pagine in tutto</strong>, ricevuti almeno <strong>2 giorni lavorativi prima</strong> dell’incontro. Se sono di più, Le mandiamo prima un preventivo a parte. Li invii solo dopo la nostra conferma scritta dell’appuntamento: prima verifichiamo di poter assumere il caso.</p>
       </div>
     </div>
     <div class="tariff-grid">
-      <div class="tariff">
-        <h3>Consulenza in studio</h3>
-        <div class="price" style="font-size:24px">€ 150</div>
-        <div class="price-note">Primo colloquio · oltre IVA e CPA</div>
-        <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px">Colloquio in presenza presso la sede di Barletta. Ideale per pratiche complesse e per la consegna documenti.</p>
-        <ul><li>Analisi del caso e documentale</li><li>Parere verbale strutturato</li><li>Preventivo scritto ex art. 11 D.Lgs. 216/2026</li></ul>
-        <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="btn btn-outline">Prenoti un appuntamento</a>
-      </div>
       <div class="tariff featured">
-        <h3>Videoconsulenza</h3>
-        <div class="price" style="font-size:24px">€ 100</div>
-        <div class="price-note">Primo colloquio · IVA inclusa</div>
-        <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px">Colloquio in videocall (Google Meet, Zoom o Teams). Ottima per chi vive fuori provincia.</p>
-        <ul><li>Analisi del caso a distanza</li><li>Documenti via email o cloud sicuro</li><li>Preventivo scritto ex art. 11 D.Lgs. 216/2026</li></ul>
-        <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="btn btn-primary">Prenoti la videoconsulenza</a>
+        <h3>Prima consulenza</h3>
+        <div class="price" style="font-size:24px">€ 150</div>
+        <div class="price-note">In studio o in video · oltre CPA e IVA (€ 190,32 in totale)</div>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px">Fino a 60 minuti con l’avvocato, a Barletta o in videochiamata, per capire la situazione e decidere come procedere.</p>
+        <ul><li>Documenti letti prima dell’incontro: fino a 3, per 15 pagine in tutto</li><li>Parere a voce su possibilità, rischi e tempi</li><li>Preventivo scritto per l’eventuale incarico</li></ul>
+        <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="btn btn-primary">Chieda un appuntamento</a>
       </div>
       <div class="tariff">
         <h3>Parere scritto</h3>
-        <div class="price" style="font-size:24px">Da € 200</div>
-        <div class="price-note">Pareri online · IVA inclusa</div>
-        <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px">Parere motivato per iscritto, citante norme e giurisprudenza, su quesito specifico.</p>
-        <ul><li>Sintetico, fino a 2 pagine: € 200</li><li>Motivato, fino a 6 pagine: € 300</li><li>Motivato, da 7 a 12 pagine: € 600</li><li>Questioni più ampie: preventivo scritto</li></ul>
-        <a href="<?php echo esc_url(home_url('/servizi-online/')); ?>" class="btn btn-outline">Scelga il parere</a>
+        <div class="price" style="font-size:24px">Su preventivo</div>
+        <div class="price-note">Compenso concordato prima di iniziare</div>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px">Risposta motivata a un quesito preciso, con le norme e le sentenze che la sostengono.</p>
+        <ul><li>Esame dei documenti</li><li>Norme e giurisprudenza verificate</li><li>Conclusioni e passi da compiere</li></ul>
+        <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="btn btn-outline">Chieda un parere</a>
+      </div>
+      <div class="tariff">
+        <h3>Casi complessi</h3>
+        <div class="price" style="font-size:24px">Su preventivo</div>
+        <div class="price-note">Dopo la prima consulenza</div>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px">Cause, trattative e pratiche con molti documenti o più parti: il compenso dipende dal lavoro necessario.</p>
+        <ul><li>Attività previste, fase per fase</li><li>Compenso, spese e oneri distinti</li><li>Nessun lavoro prima della Sua accettazione</li></ul>
+        <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="btn btn-outline">Ci esponga il caso</a>
       </div>
     </div>
   </div>
@@ -87,7 +88,7 @@ get_header();
   <div class="container">
     <span style="display:inline-block;padding:6px 14px;background:rgba(184,153,104,.18);border:1px solid rgba(184,153,104,.4);border-radius:2px;font-size:11px;letter-spacing:.14em;color:#d4b87f;font-weight:600;text-transform:uppercase;margin-bottom:18px">Catalogo prestazioni · Preventivo a richiesta</span>
     <h2 style="font-family:var(--serif);font-size:42px;font-weight:600;margin:0 0 20px;color:#fff">Servizi legali <em style="font-style:italic;color:#d4b87f">a richiesta online</em></h2>
-    <p style="font-size:16px;color:#cbd5e1;max-width:680px;margin:0">Selezioni i servizi di interesse e li aggiunga alla richiesta. Riceverà un <strong style="color:#fff">preventivo scritto personalizzato entro 48 ore lavorative</strong>.</p>
+    <p style="font-size:16px;color:#cbd5e1;max-width:680px;margin:0">Selezioni i servizi di interesse e li aggiunga alla richiesta. Riceverà un <strong style="color:#fff">preventivo scritto personalizzato</strong>. Di regola rispondiamo entro 24 ore lavorative.</p>
   </div>
 </section>
 
@@ -118,18 +119,18 @@ get_header();
     <div class="srv-grid">
       <?php
       $servizi = [
-        ['cat'=>'consulenza','sku'=>'cons-videocall','nome'=>'Consulenza in videocall','badge'=>'Consulenza','grad'=>'linear-gradient(135deg,#0f172a,#1e293b)','desc'=>'Colloquio di 30 minuti con l\'avvocato per inquadramento, parere preliminare e piano d\'azione.','feat'=>['Verbalizzazione scritta','Google Meet o Zoom','Documenti preparati']],
-        ['cat'=>'consulenza','sku'=>'cons-studio','nome'=>'Consulenza in studio','badge'=>'Consulenza','grad'=>'linear-gradient(135deg,#0f172a,#1e293b)','desc'=>'Incontro di 60 minuti presso lo studio di Barletta. Analisi approfondita, strategia.','feat'=>['Sede: Viale Falcone 75','Accesso disabili','Art. 28 c.d.f. segreto']],
+        ['cat'=>'consulenza','sku'=>'cons-videocall','nome'=>'Consulenza in videocall','badge'=>'Consulenza','grad'=>'linear-gradient(135deg,#0f172a,#1e293b)','desc'=>'Fino a 60 minuti in videochiamata con l\'avvocato: esame del caso, parere a voce e passi da compiere. € 150 oltre CPA e IVA.','feat'=>['Google Meet o Zoom','Fino a 3 documenti (15 pagine) letti prima','Preventivo per l\'eventuale incarico']],
+        ['cat'=>'consulenza','sku'=>'cons-studio','nome'=>'Consulenza in studio','badge'=>'Consulenza','grad'=>'linear-gradient(135deg,#0f172a,#1e293b)','desc'=>'Fino a 60 minuti nella sede di Barletta: esame del caso, parere a voce e passi da compiere. € 150 oltre CPA e IVA.','feat'=>['Sede: Viale Falcone 75','Fino a 3 documenti (15 pagine) letti prima','Accesso disabili','Art. 28 c.d.f. segreto']],
         ['cat'=>'consulenza','sku'=>'cons-parere','nome'=>'Parere legale scritto','badge'=>'Consulenza','grad'=>'linear-gradient(135deg,#0f172a,#1e293b)','desc'=>'Parere motivato con norme, giurisprudenza aggiornata, conclusioni operative.','feat'=>['Citazioni complete','Massime giurisprudenziali','PDF firmato']],
         ['cat'=>'civile','sku'=>'civ-diffida','nome'=>'Diffida / Messa in mora','badge'=>'Civile','grad'=>'linear-gradient(135deg,#7c2d12,#9a3412)','desc'=>'Lettera ex art. 1219 c.c. per interrompere prescrizione o intimare adempimento.','feat'=>['Invio PEC','Prova di consegna','Effetto interruttivo']],
-        ['cat'=>'civile','sku'=>'civ-recupero','nome'=>'Recupero crediti','badge'=>'Civile','grad'=>'linear-gradient(135deg,#7c2d12,#9a3412)','desc'=>'Iter completo: diffida, decreto ingiuntivo ex art. 633 c.p.c., precetto, pignoramento.','feat'=>['Visura camerale','Interessi legali e moratori','Anticipazione spese']],
-        ['cat'=>'civile','sku'=>'civ-risarcimento','nome'=>'Risarcimento danni sinistro','badge'=>'Civile','grad'=>'linear-gradient(135deg,#7c2d12,#9a3412)','desc'=>'Pratica danni stradali: trattativa assicurazione, eventuale azione giudiziaria.','feat'=>['Patrocinio medico-legale','Calcolo punto IP','Anticipazione CTU']],
+        ['cat'=>'civile','sku'=>'civ-recupero','nome'=>'Recupero crediti','badge'=>'Civile','grad'=>'linear-gradient(135deg,#7c2d12,#9a3412)','desc'=>'Iter completo: diffida, decreto ingiuntivo ex art. 633 c.p.c., precetto, pignoramento.','feat'=>['Visura camerale','Interessi legali e moratori','Spese indicate nel preventivo']],
+        ['cat'=>'civile','sku'=>'civ-risarcimento','nome'=>'Risarcimento danni sinistro','badge'=>'Civile','grad'=>'linear-gradient(135deg,#7c2d12,#9a3412)','desc'=>'Pratica danni stradali: trattativa assicurazione, eventuale azione giudiziaria.','feat'=>['Patrocinio medico-legale','Calcolo punto IP','Costi di perizia indicati prima']],
         ['cat'=>'contratti','sku'=>'con-revisione','nome'=>'Revisione contratto','badge'=>'Contratti','grad'=>'linear-gradient(135deg,#1e3a8a,#1e40af)','desc'=>'Analisi critica: rischi, clausole vessatorie ex art. 1341 c.c., proposte di modifica.','feat'=>['Relazione punto-punto','Track changes','Confronto orale']],
         ['cat'=>'contratti','sku'=>'con-redazione','nome'=>'Redazione contratto','badge'=>'Contratti','grad'=>'linear-gradient(135deg,#1e3a8a,#1e40af)','desc'=>'Contratto personalizzato: compravendita, locazione, opera, NDA, distribuzione.','feat'=>['Brief esigenze','Prima bozza 7 giorni','Revisione finale']],
         ['cat'=>'contratti','sku'=>'con-disdetta','nome'=>'Disdetta locazione','badge'=>'Contratti','grad'=>'linear-gradient(135deg,#1e3a8a,#1e40af)','desc'=>'Lettera disdetta L. 431/1998 o L. 392/1978 nel rispetto dei termini.','feat'=>['Verifica preavviso','Data cessazione','Cause legittime']],
         ['cat'=>'impresa','sku'=>'imp-costituzione','nome'=>'Costituzione società/ETS','badge'=>'Impresa','grad'=>'linear-gradient(135deg,#064e3b,#065f46)','desc'=>'Costituzione SRL, SAS, associazione, fondazione, ETS. Statuto, RUNTS.','feat'=>['Statuto su misura','Coordinamento notaio','Iscrizione RUNTS']],
         ['cat'=>'impresa','sku'=>'imp-noprofit','nome'=>'Consulenza Terzo Settore','badge'=>'Impresa','grad'=>'linear-gradient(135deg,#064e3b,#065f46)','desc'=>'Adempimenti CTS D.Lgs. 117/2017: RUNTS, ODV/APS, 5x1000.','feat'=>['Assistenza a enti del Terzo settore','Coordinamento commercialista','Modulistica']],
-        ['cat'=>'ip','sku'=>'ip-marchio-it','nome'=>'Marchio italiano UIBM','badge'=>'Marchi &amp; IP','grad'=>'linear-gradient(135deg,#581c87,#6b21a8)','desc'=>'Deposito marchio nazionale UIBM: anteriorità, Nizza, monitoraggio.','feat'=>['Ricerca anteriorità','Classi Nizza fino a 3','Tutela 10 anni rinnovabile']],
+        ['cat'=>'ip','sku'=>'ip-marchio-it','nome'=>'Marchio italiano UIBM','badge'=>'Marchi &amp; IP','grad'=>'linear-gradient(135deg,#581c87,#6b21a8)','desc'=>'Deposito marchio nazionale UIBM: ricerca di anteriorità, classi, domanda.','feat'=>['Ricerca anteriorità','Scelta delle classi di Nizza','Tutela 10 anni rinnovabile']],
         ['cat'=>'ip','sku'=>'ip-marchio-eu','nome'=>'Marchio UE (EUIPO)','badge'=>'Marchi &amp; IP','grad'=>'linear-gradient(135deg,#581c87,#6b21a8)','desc'=>'Marchio UE con effetto in 27 Stati membri. Deposito EUIPO, opposizioni.','feat'=>['Tutela in 27 Paesi UE','Procedura telematica','Esperienza diretta EUIPO']],
         ['cat'=>'famiglia','sku'=>'fam-separazione','nome'=>'Separazione consensuale','badge'=>'Famiglia','grad'=>'linear-gradient(135deg,#9d174d,#be185d)','desc'=>'Separazione consensuale con domanda congiunta (art. 473-bis.51 c.p.c.) o negoziazione assistita (art. 6 D.L. 132/2014).','feat'=>['Negoziazione o ricorso','Tutela bigenitorialità','Nulla osta o autorizzazione del PM (negoziazione)']],
         ['cat'=>'famiglia','sku'=>'fam-successione','nome'=>'Pratica successoria','badge'=>'Famiglia','grad'=>'linear-gradient(135deg,#9d174d,#be185d)','desc'=>'Dichiarazione di successione e volture catastali; divisione ereditaria e azione di riduzione.','feat'=>['Volture catastali','Coordinamento Agenzia Entrate','Contenziosi eredi']],
@@ -165,7 +166,7 @@ get_header();
   <div class="container" style="max-width:880px">
     <div class="section-title"><div class="divider-dot"></div><div class="section-eyebrow">Trasparenza</div><h2>Quattro impegni di chiarezza</h2></div>
     <div class="faq">
-      <div class="faq-item"><div class="faq-q">Preventivo scritto sin dal primo incontro</div><div class="faq-a">Art. 11 D.Lgs. 216/2026: prima dell'accettazione del mandato consegniamo un preventivo scritto con voci di compenso, spese di domiciliazione, anticipazioni e oneri tributari.</div></div>
+      <div class="faq-item"><div class="faq-q">Preventivo scritto prima di ogni incarico</div><div class="faq-a">Art. 11 D.Lgs. 216/2026: prima dell'accettazione del mandato consegniamo un preventivo scritto con voci di compenso, spese di domiciliazione, anticipazioni e oneri tributari.</div></div>
       <div class="faq-item"><div class="faq-q">Niente patti di quota lite</div><div class="faq-a">Lo Studio non stipula patti con cui l'avvocato riceva come compenso una quota del bene oggetto della prestazione o della ragione litigiosa, vietati dall'art. 11, comma 3, D.Lgs. 216/2026 e dall'art. 25, comma 2, del codice deontologico forense.</div></div>
       <div class="faq-item"><div class="faq-q">Onorari fissi o orari, mai a sorpresa</div><div class="faq-a">Onorari fissi (attività ben definite) o tariffe orarie. Le ore vengono rendicontate periodicamente.</div></div>
       <div class="faq-item"><div class="faq-q">Ricevuta e fattura elettronica</div><div class="faq-a">Tutti i pagamenti sono fatturati elettronicamente. Rateizzazione per pratiche lunghe.</div></div>
@@ -214,7 +215,7 @@ get_header();
   function s(a){localStorage.setItem(K,JSON.stringify(a));rc();rw();rs();}
   function add(sku,name){const c=g();if(c.find(i=>i.sku===sku))return;c.push({sku,name,addedAt:Date.now()});s(c);}
   function rem(sku){s(g().filter(i=>i.sku!==sku));}
-  function rc(){const n=g().length;document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=n;el.setAttribute('data-cart-count',n);});}
+  function rc(){if(window.lanotteConta)return window.lanotteConta();const n=g().length;document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=n;el.setAttribute('data-cart-count',n);});}
   function rs(){const c=g();document.querySelectorAll('.srv-card').forEach(card=>{const sku=card.dataset.sku,ic=c.some(i=>i.sku===sku);card.classList.toggle('is-added',ic);const b=card.querySelector('.srv-add');if(ic){b.classList.add('added');b.innerHTML='✓ Aggiunto alla richiesta';}else{b.classList.remove('added');b.innerHTML='Aggiunga alla richiesta';}});}
   function rw(){const w=document.getElementById('srvCartWidget');if(!w)return;const c=g(),l=document.getElementById('cwList');if(c.length===0){w.style.display='none';return;}w.style.display='block';l.innerHTML=c.map(i=>`<li><span>${i.name}</span><button data-rm="${i.sku}">×</button></li>`).join('');l.querySelectorAll('button[data-rm]').forEach(b=>b.onclick=()=>rem(b.dataset.rm));}
   document.querySelectorAll('.srv-filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.srv-filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;document.querySelectorAll('.srv-card').forEach(c=>{c.style.display=(f==='all'||c.dataset.cat===f)?'flex':'none';});}));
